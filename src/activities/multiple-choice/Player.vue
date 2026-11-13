@@ -3,6 +3,7 @@
 // so this component can be bundled alone into an exported HTML file.
 import { computed, ref, watch } from 'vue'
 import { resolveText } from '@/core/activity'
+import { shuffled } from '@/core/shuffle'
 import type { Activity, Locale } from '@/core/types'
 import type { PlayerStrings } from '@/player/strings'
 
@@ -19,15 +20,6 @@ const selected = ref<string[]>([])
 const checked = ref(false)
 const score = ref(0)
 const finished = ref(false)
-
-function shuffled<T>(items: T[]): T[] {
-  const result = [...items]
-  for (let i = result.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1))
-    ;[result[i], result[j]] = [result[j], result[i]]
-  }
-  return result
-}
 
 function restart() {
   const { questions, shuffle } = props.activity.content
@@ -111,19 +103,19 @@ function advance() {
 
 <template>
   <div class="mc">
-    <p v-if="total === 0 || !question" class="mc-hint">{{ strings.empty }}</p>
+    <p v-if="total === 0 || !question" class="ap-hint">{{ strings.empty }}</p>
 
     <div v-else-if="finished" class="mc-result">
-      <p class="mc-score" role="status">{{ strings.score(score, total) }}</p>
-      <button type="button" class="mc-button" @click="restart">{{ strings.retry }}</button>
+      <p class="ap-score" role="status">{{ strings.score(score, total) }}</p>
+      <button type="button" class="ap-button" @click="restart">{{ strings.retry }}</button>
     </div>
 
     <form v-else @submit.prevent="advance">
-      <p class="mc-progress">{{ strings.progress(index + 1, total) }}</p>
+      <p class="ap-hint">{{ strings.progress(index + 1, total) }}</p>
       <fieldset class="mc-question">
         <legend class="mc-prompt">{{ resolveText(question.prompt, locale) }}</legend>
-        <img v-if="question.image" class="mc-image" :src="question.image" alt="" />
-        <p class="mc-hint">{{ allowsMany ? strings.chooseMany : strings.chooseOne }}</p>
+        <img v-if="question.image" class="ap-image" :src="question.image" alt="" />
+        <p class="ap-hint">{{ allowsMany ? strings.chooseMany : strings.chooseOne }}</p>
 
         <label
           v-for="option in question.options"
@@ -153,13 +145,13 @@ function advance() {
         </label>
       </fieldset>
 
-      <p class="mc-feedback" :class="answeredCorrectly ? 'is-correct' : 'is-wrong'" role="status">
+      <p class="ap-feedback" :class="answeredCorrectly ? 'is-correct' : 'is-wrong'" role="status">
         <template v-if="checked">
           {{ answeredCorrectly ? strings.correct : strings.incorrect }}
         </template>
       </p>
 
-      <button type="submit" class="mc-button" :disabled="!checked && selected.length === 0">
+      <button type="submit" class="ap-button" :disabled="!checked && selected.length === 0">
         {{ !checked ? strings.check : isLast ? strings.finish : strings.next }}
       </button>
     </form>
@@ -167,13 +159,6 @@ function advance() {
 </template>
 
 <style scoped>
-.mc-progress,
-.mc-hint {
-  margin: 0 0 0.75rem;
-  color: var(--player-muted, #475569);
-  font-size: 0.875rem;
-}
-
 .mc-question {
   margin: 0;
   padding: 0;
@@ -187,14 +172,6 @@ function advance() {
   font-size: 1.125rem;
   font-weight: 600;
   overflow-wrap: anywhere;
-}
-
-.mc-image {
-  display: block;
-  max-width: 100%;
-  max-height: 18rem;
-  margin: 0 0 0.75rem;
-  border-radius: 0.5rem;
 }
 
 .mc-option {
@@ -248,46 +225,5 @@ function advance() {
 .mc-mark {
   flex: none;
   font-weight: 700;
-}
-
-.mc-feedback {
-  min-height: 1.5rem;
-  margin: 0.75rem 0;
-  font-weight: 600;
-}
-
-.mc-feedback.is-correct {
-  color: var(--player-correct, #15803d);
-}
-
-.mc-feedback.is-wrong {
-  color: var(--player-wrong, #b91c1c);
-}
-
-.mc-score {
-  margin: 0 0 1rem;
-  font-size: 1.25rem;
-  font-weight: 700;
-}
-
-.mc-button {
-  padding: 0.625rem 1.25rem;
-  border: 0;
-  border-radius: 0.5rem;
-  color: #fff;
-  background: var(--player-accent, #4f46e5);
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.mc-button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.mc-button:focus-visible {
-  outline: 2px solid var(--player-accent, #4f46e5);
-  outline-offset: 2px;
 }
 </style>

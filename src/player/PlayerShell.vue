@@ -66,3 +66,73 @@ defineProps<{
   white-space: pre-line;
 }
 </style>
+
+<!-- Shared by every activity player. Unscoped on purpose: the "ap-" prefix keeps them apart. -->
+<style>
+.ap-hint {
+  margin: 0 0 0.75rem;
+  color: var(--player-muted);
+  font-size: 0.875rem;
+}
+
+.ap-image {
+  display: block;
+  max-width: 100%;
+  max-height: 18rem;
+  margin: 0 0 0.75rem;
+  border-radius: 0.5rem;
+}
+
+.ap-feedback {
+  min-height: 1.5rem;
+  margin: 0.75rem 0;
+  font-weight: 600;
+}
+
+.ap-feedback.is-correct {
+  color: var(--player-correct);
+}
+
+.ap-feedback.is-wrong {
+  color: var(--player-wrong);
+}
+
+.ap-score {
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.ap-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.ap-button {
+  padding: 0.625rem 1.25rem;
+  border: 2px solid var(--player-accent);
+  border-radius: 0.5rem;
+  color: #fff;
+  background: var(--player-accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ap-button.is-secondary {
+  color: var(--player-accent);
+  background: transparent;
+}
+
+.ap-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ap-button:focus-visible {
+  outline: 2px solid var(--player-accent);
+  outline-offset: 2px;
+}
+</style>

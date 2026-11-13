@@ -76,8 +76,96 @@ describe('validateActivity', () => {
     input.content.questions[0].prompt = { fr: 'Capitale de la France' } as never
     expect(issuesOf(input)[0]).toMatch(/^content\.questions\.0\.prompt/)
   })
+})
 
-  it('accepts object content for types not yet defined', () => {
-    expect(validateActivity(multipleChoice({ type: 'crossword', content: {} })).ok).toBe(true)
+// One well-formed sample per type, and one way each can be malformed.
+const samples: Record<string, { valid: unknown; invalid: unknown }> = {
+  'true-false': {
+    valid: {
+      shuffle: true,
+      statements: [{ id: 's1', text: { es: 'El sol es una estrella' }, answer: true }],
+    },
+    invalid: { shuffle: true, statements: [{ id: 's1', text: {}, answer: 'yes' }] },
+  },
+  matching: {
+    valid: {
+      pairs: [{ id: 'p1', prompt: { es: 'Perro' }, image: 'data:,', match: { es: 'Dog' } }],
+    },
+    invalid: { pairs: [{ id: 'p1', prompt: { es: 'Perro' } }] },
+  },
+  memory: {
+    valid: {
+      pairs: [{ id: 'p1', first: { text: { es: 'Gato' } }, second: { text: {}, image: 'data:,' } }],
+    },
+    invalid: { pairs: [{ id: 'p1', first: { text: { es: 'Gato' } } }] },
+  },
+  grouping: {
+    valid: {
+      groups: [{ id: 'g1', name: { es: 'Frutas' }, items: [{ id: 'i1', text: { es: 'Pera' } }] }],
+    },
+    invalid: { groups: [{ id: 'g1', name: { es: 'Frutas' }, items: 'Pera' }] },
+  },
+  'word-search': {
+    valid: {
+      words: [{ id: 'w1', text: { es: 'sol' } }],
+      size: 3,
+      diagonals: false,
+      backwards: false,
+      grids: {
+        es: {
+          rows: ['SOL', 'ABC', 'DEF'],
+          placements: [{ word: 'SOL', row: 0, col: 0, dRow: 0, dCol: 1 }],
+        },
+      },
+    },
+    invalid: {
+      words: [],
+      size: 3,
+      diagonals: false,
+      backwards: false,
+      grids: {
+        es: { rows: ['SOL'], placements: [{ word: 'SOL', row: 0, col: 0, dRow: 0, dCol: 2 }] },
+      },
+    },
+  },
+  crossword: {
+    valid: {
+      entries: [{ id: 'e1', answer: { es: 'sol' }, clue: { es: 'Estrella cercana' } }],
+      layouts: {
+        es: {
+          width: 3,
+          height: 1,
+          placements: [
+            { entryId: 'e1', answer: 'SOL', row: 0, col: 0, direction: 'across', number: 1 },
+          ],
+        },
+      },
+    },
+    invalid: {
+      entries: [],
+      layouts: {
+        es: {
+          width: 3,
+          height: 1,
+          placements: [
+            { entryId: 'e1', answer: 'SOL', row: 0, col: 0, direction: 'sideways', number: 1 },
+          ],
+        },
+      },
+    },
+  },
+}
+
+describe.each(Object.entries(samples))('validateActivity: %s', (type, { valid, invalid }) => {
+  it('accepts well-formed content', () => {
+    expect(issuesOf(multipleChoice({ type, content: valid }))).toEqual([])
+  })
+
+  it('rejects malformed content', () => {
+    expect(issuesOf(multipleChoice({ type, content: invalid }))[0]).toMatch(/^content\./)
+  })
+
+  it('rejects content that is not an object', () => {
+    expect(validateActivity(multipleChoice({ type, content: 'nope' })).ok).toBe(false)
   })
 })

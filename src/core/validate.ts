@@ -8,27 +8,31 @@ import {
   type ActivityType,
 } from './types'
 
-const LocalizedTextSchema = v.strictObject({
+// Schemas check shape only. Unfinished work (a question with no correct
+// option, an empty pair) is valid: stored work must always stay readable.
+
+const Id = v.pipe(v.string(), v.nonEmpty())
+const Index = v.pipe(v.number(), v.integer(), v.minValue(0))
+const Step = v.picklist([-1, 0, 1])
+const Image = v.optional(v.string())
+
+const LocalizedText = v.strictObject({
   es: v.optional(v.string()),
   en: v.optional(v.string()),
 })
 
-const MultipleChoiceContentSchema = v.object({
+/** One optional value per supported language. */
+const perLocale = <T extends v.GenericSchema>(schema: T) =>
+  v.strictObject({ es: v.optional(schema), en: v.optional(schema) })
+
+const MultipleChoiceContent = v.object({
   questions: v.array(
     v.object({
-      id: v.pipe(v.string(), v.nonEmpty()),
-      prompt: LocalizedTextSchema,
-      image: v.optional(v.string()),
+      id: Id,
+      prompt: LocalizedText,
+      image: Image,
       options: v.pipe(
-        v.array(
-          v.object({
-            id: v.pipe(v.string(), v.nonEmpty()),
-            text: LocalizedTextSchema,
-            correct: v.boolean(),
-          }),
-        ),
-        // Only shape is checked here. A question with no correct option yet is
-        // work in progress, and stored work must stay readable.
+        v.array(v.object({ id: Id, text: LocalizedText, correct: v.boolean() })),
         v.minLength(2, 'A question needs at least two options'),
       ),
     }),
@@ -36,17 +40,74 @@ const MultipleChoiceContentSchema = v.object({
   shuffle: v.boolean(),
 })
 
-// Types without a defined content shape yet only need to be an object.
-const PendingContentSchema = v.record(v.string(), v.unknown())
+const TrueFalseContent = v.object({
+  statements: v.array(v.object({ id: Id, text: LocalizedText, image: Image, answer: v.boolean() })),
+  shuffle: v.boolean(),
+})
+
+const MatchingContent = v.object({
+  pairs: v.array(v.object({ id: Id, prompt: LocalizedText, image: Image, match: LocalizedText })),
+})
+
+const CardFace = v.object({ text: LocalizedText, image: Image })
+
+const MemoryContent = v.object({
+  pairs: v.array(v.object({ id: Id, first: CardFace, second: CardFace })),
+})
+
+const GroupingContent = v.object({
+  groups: v.array(
+    v.object({
+      id: Id,
+      name: LocalizedText,
+      items: v.array(v.object({ id: Id, text: LocalizedText, image: Image })),
+    }),
+  ),
+})
+
+const WordSearchContent = v.object({
+  words: v.array(v.object({ id: Id, text: LocalizedText })),
+  size: v.pipe(v.number(), v.integer(), v.minValue(1)),
+  diagonals: v.boolean(),
+  backwards: v.boolean(),
+  grids: perLocale(
+    v.object({
+      rows: v.array(v.string()),
+      placements: v.array(
+        v.object({ word: v.string(), row: Index, col: Index, dRow: Step, dCol: Step }),
+      ),
+    }),
+  ),
+})
+
+const CrosswordContent = v.object({
+  entries: v.array(v.object({ id: Id, answer: LocalizedText, clue: LocalizedText })),
+  layouts: perLocale(
+    v.object({
+      width: Index,
+      height: Index,
+      placements: v.array(
+        v.object({
+          entryId: Id,
+          answer: v.string(),
+          row: Index,
+          col: Index,
+          direction: v.picklist(['across', 'down']),
+          number: v.pipe(v.number(), v.integer(), v.minValue(1)),
+        }),
+      ),
+    }),
+  ),
+})
 
 const contentSchemas: Record<ActivityType, v.GenericSchema> = {
-  'multiple-choice': MultipleChoiceContentSchema,
-  'true-false': PendingContentSchema,
-  matching: PendingContentSchema,
-  memory: PendingContentSchema,
-  grouping: PendingContentSchema,
-  'word-search': PendingContentSchema,
-  crossword: PendingContentSchema,
+  'multiple-choice': MultipleChoiceContent,
+  'true-false': TrueFalseContent,
+  matching: MatchingContent,
+  memory: MemoryContent,
+  grouping: GroupingContent,
+  'word-search': WordSearchContent,
+  crossword: CrosswordContent,
 }
 
 const EnvelopeSchema = v.object({
