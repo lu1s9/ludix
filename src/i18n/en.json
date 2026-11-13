@@ -67,6 +67,33 @@
     "false": "False",
     "shuffle": "Shuffle the order of the statements when playing"
   },
+  "matching": {
+    "pair": "Pair {n}",
+    "prompt": "Item (text, image or both)",
+    "promptPlaceholder": "For example: Dog",
+    "match": "Its match",
+    "matchPlaceholder": "For example: Perro",
+    "remove": "Remove pair",
+    "add": "+ Add pair"
+  },
+  "memory": {
+    "hint": "Each pair is two cards. Leave the second one empty to use two identical cards.",
+    "pair": "Pair {n}",
+    "first": "Card 1",
+    "second": "Card 2",
+    "textPlaceholder": "Card text",
+    "remove": "Remove pair",
+    "add": "+ Add pair"
+  },
+  "grouping": {
+    "group": "Group {n}",
+    "namePlaceholder": "Group name",
+    "itemPlaceholder": "Item {n}",
+    "addItem": "+ Add item",
+    "removeItem": "Remove item {n}",
+    "removeGroup": "Remove group",
+    "addGroup": "+ Add group"
+  },
   "multipleChoice": {
     "question": "Question {n}",
     "promptPlaceholder": "Write the question",

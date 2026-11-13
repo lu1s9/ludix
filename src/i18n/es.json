@@ -67,6 +67,33 @@
     "false": "Falsa",
     "shuffle": "Mezclar el orden de las afirmaciones al jugar"
   },
+  "matching": {
+    "pair": "Pareja {n}",
+    "prompt": "Elemento (texto, imagen o ambos)",
+    "promptPlaceholder": "Por ejemplo: Perro",
+    "match": "Su pareja",
+    "matchPlaceholder": "Por ejemplo: Dog",
+    "remove": "Quitar pareja",
+    "add": "+ Agregar pareja"
+  },
+  "memory": {
+    "hint": "Cada pareja son dos cartas. Deja la segunda vacía para usar dos cartas iguales.",
+    "pair": "Pareja {n}",
+    "first": "Carta 1",
+    "second": "Carta 2",
+    "textPlaceholder": "Texto de la carta",
+    "remove": "Quitar pareja",
+    "add": "+ Agregar pareja"
+  },
+  "grouping": {
+    "group": "Grupo {n}",
+    "namePlaceholder": "Nombre del grupo",
+    "itemPlaceholder": "Elemento {n}",
+    "addItem": "+ Agregar elemento",
+    "removeItem": "Quitar el elemento {n}",
+    "removeGroup": "Quitar grupo",
+    "addGroup": "+ Agregar grupo"
+  },
   "multipleChoice": {
     "question": "Pregunta {n}",
     "promptPlaceholder": "Escribe la pregunta",

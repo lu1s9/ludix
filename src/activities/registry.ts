@@ -1,5 +1,14 @@
 import type { Component } from 'vue'
 import type { ActivityType, ContentByType } from '@/core/types'
+import { createDefaultContent as matchingDefaults } from './matching/defaults'
+import MatchingEditor from './matching/Editor.vue'
+import MatchingPlayer from './matching/Player.vue'
+import { createDefaultContent as memoryDefaults } from './memory/defaults'
+import MemoryEditor from './memory/Editor.vue'
+import MemoryPlayer from './memory/Player.vue'
+import { createDefaultContent as groupingDefaults } from './grouping/defaults'
+import GroupingEditor from './grouping/Editor.vue'
+import GroupingPlayer from './grouping/Player.vue'
 import { createDefaultContent as multipleChoiceDefaults } from './multiple-choice/defaults'
 import MultipleChoiceEditor from './multiple-choice/Editor.vue'
 import MultipleChoicePlayer from './multiple-choice/Player.vue'
@@ -27,5 +36,20 @@ export const registry: { [T in ActivityType]?: ActivityDefinition<T> } = {
     Editor: TrueFalseEditor,
     Player: TrueFalsePlayer,
     createDefaultContent: trueFalseDefaults,
+  },
+  matching: {
+    Editor: MatchingEditor,
+    Player: MatchingPlayer,
+    createDefaultContent: matchingDefaults,
+  },
+  memory: {
+    Editor: MemoryEditor,
+    Player: MemoryPlayer,
+    createDefaultContent: memoryDefaults,
+  },
+  grouping: {
+    Editor: GroupingEditor,
+    Player: GroupingPlayer,
+    createDefaultContent: groupingDefaults,
   },
 }
