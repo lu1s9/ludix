@@ -1,18 +1,23 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
+import { onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { iconOf } from '@/activities/catalog'
-import { storage } from '@/core/storage'
 import type { Activity } from '@/core/types'
+import { activeStorage, cloudStorage, deviceStorage, user } from '@/session'
 
 const { t, locale } = useI18n()
 
 const activities = ref<Activity[]>()
 const failed = ref(false)
+/** Activities still on this device while signed in to an account. */
+const onDevice = ref<Activity[]>([])
+const moveState = ref<'idle' | 'working' | 'error'>('idle')
 
 async function load() {
+  failed.value = false
   try {
-    activities.value = await storage.list()
+    activities.value = await (await activeStorage()).list()
+    onDevice.value = cloudStorage.value ? await deviceStorage.list() : []
   } catch {
     failed.value = true
   }
@@ -21,7 +26,26 @@ async function load() {
 async function remove(activity: Activity) {
   const title = activity.title || t('common.untitled')
   if (!window.confirm(t('library.confirmDelete', { title }))) return
-  await storage.remove(activity.id)
+  await (await activeStorage()).remove(activity.id)
+  await load()
+}
+
+/** Copies the device's activities to the account, removing each once it is safely there. */
+async function moveToAccount() {
+  const cloud = cloudStorage.value
+  if (!cloud) return
+  moveState.value = 'working'
+  try {
+    for (const activity of onDevice.value) {
+      // Same activity already in the account and at least as recent: keep that one.
+      const existing = await cloud.get(activity.id)
+      if (!existing || existing.updatedAt < activity.updatedAt) await cloud.save(activity)
+      await deviceStorage.remove(activity.id)
+    }
+    moveState.value = 'idle'
+  } catch {
+    moveState.value = 'error'
+  }
   await load()
 }
 
@@ -29,7 +53,9 @@ function formatDate(iso: string): string {
   return new Date(iso).toLocaleDateString(locale.value, { dateStyle: 'medium' })
 }
 
+// Signing in or out switches between the device and the account.
 onMounted(load)
+watch(() => user.value?.id, load)
 
 const actionClass =
   'rounded px-2 py-1 text-sm font-medium hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600'
@@ -37,6 +63,27 @@ const actionClass =
 
 <template>
   <h1 class="text-2xl font-bold tracking-tight">{{ t('library.title') }}</h1>
+  <p v-if="user" class="mt-1 text-sm text-slate-500">
+    {{ t('library.inAccount', { email: user.email }) }}
+  </p>
+
+  <div
+    v-if="onDevice.length > 0"
+    class="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-indigo-200 bg-indigo-50 p-4"
+  >
+    <p class="text-sm">{{ t('library.onDevice', onDevice.length) }}</p>
+    <button
+      type="button"
+      class="rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 disabled:cursor-wait disabled:opacity-60"
+      :disabled="moveState === 'working'"
+      @click="moveToAccount"
+    >
+      {{ t('library.moveToAccount') }}
+    </button>
+    <p v-if="moveState === 'error'" class="w-full text-sm text-red-700" role="alert">
+      {{ t('library.moveError') }}
+    </p>
+  </div>
 
   <p v-if="failed" class="mt-6 text-red-700" role="alert">{{ t('library.loadError') }}</p>
   <p v-else-if="!activities" class="mt-6 text-slate-600">{{ t('common.loading') }}</p>

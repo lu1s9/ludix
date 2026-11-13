@@ -1,0 +1,63 @@
+import { describe, expect, it } from 'vitest'
+import { isDataImage, isRemoteImage, mapImages } from './imageRefs'
+
+const upper = async (image: string) => image.toUpperCase()
+
+describe('mapImages', () => {
+  it('replaces image properties at any depth', async () => {
+    const input = {
+      questions: [{ id: 'q1', image: 'a' }],
+      pairs: [{ first: { text: { es: 'x' }, image: 'b' }, second: { text: {} } }],
+    }
+    expect(await mapImages(input, upper)).toEqual({
+      questions: [{ id: 'q1', image: 'A' }],
+      pairs: [{ first: { text: { es: 'x' }, image: 'B' }, second: { text: {} } }],
+    })
+  })
+
+  it('leaves every other string alone, even if it looks like an image', async () => {
+    const input = { title: 'data:image/png;base64,AAAA', text: { es: 'https://example.org/a.jpg' } }
+    expect(await mapImages(input, upper)).toEqual(input)
+  })
+
+  it('keeps numbers, booleans, nulls and missing images as they are', async () => {
+    const input = { size: 10, shuffle: false, nothing: null, image: undefined }
+    expect(await mapImages(input, upper)).toEqual(input)
+  })
+
+  it('does not modify the original', async () => {
+    const input = { items: [{ image: 'a' }] }
+    await mapImages(input, upper)
+    expect(input).toEqual({ items: [{ image: 'a' }] })
+  })
+
+  it('converts a repeated image only once', async () => {
+    const calls: string[] = []
+    const result = await mapImages(
+      { items: [{ image: 'a' }, { image: 'a' }, { image: 'b' }] },
+      async (image) => {
+        calls.push(image)
+        return `${image}!`
+      },
+    )
+    expect(calls.sort()).toEqual(['a', 'b'])
+    expect(result).toEqual({ items: [{ image: 'a!' }, { image: 'a!' }, { image: 'b!' }] })
+  })
+
+  it('rejects when a conversion fails, instead of dropping the image', async () => {
+    await expect(
+      mapImages({ image: 'a' }, async () => {
+        throw new Error('upload failed')
+      }),
+    ).rejects.toThrow('upload failed')
+  })
+})
+
+describe('image kinds', () => {
+  it('tells data URIs and remote URLs apart', () => {
+    expect(isDataImage('data:image/jpeg;base64,AAAA')).toBe(true)
+    expect(isDataImage('https://example.org/a.jpg')).toBe(false)
+    expect(isRemoteImage('https://example.org/a.jpg')).toBe(true)
+    expect(isRemoteImage('data:image/jpeg;base64,AAAA')).toBe(false)
+  })
+})

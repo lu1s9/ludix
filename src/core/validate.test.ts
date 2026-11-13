@@ -78,6 +78,47 @@ describe('validateActivity', () => {
   })
 })
 
+describe('validateActivity: limits on shared content', () => {
+  const withImage = (image: string) => {
+    const input = multipleChoice()
+    Object.assign(input.content.questions[0], { image })
+    return input
+  }
+
+  it.each(['data:image/jpeg;base64,AAAA', 'https://example.org/a.jpg', ''])(
+    'accepts %j as an image',
+    (image) => {
+      expect(validateActivity(withImage(image)).ok).toBe(true)
+    },
+  )
+
+  it.each(['javascript:alert(1)', 'data:text/html,<script>1</script>', 'file:///etc/passwd'])(
+    'rejects %j as an image',
+    (image) => {
+      expect(issuesOf(withImage(image))[0]).toMatch(/^content\.questions\.0\.image/)
+    },
+  )
+
+  it('rejects a crossword too large to draw', () => {
+    const content = {
+      entries: [],
+      layouts: { es: { width: 100000, height: 100000, placements: [] } },
+    }
+    expect(validateActivity(multipleChoice({ type: 'crossword', content })).ok).toBe(false)
+  })
+
+  it('rejects a word search too large to draw', () => {
+    const content = {
+      words: [],
+      size: 5000,
+      diagonals: false,
+      backwards: false,
+      grids: { es: { rows: Array.from({ length: 5000 }, () => 'A'), placements: [] } },
+    }
+    expect(validateActivity(multipleChoice({ type: 'word-search', content })).ok).toBe(false)
+  })
+})
+
 // One well-formed sample per type, and one way each can be malformed.
 const samples: Record<string, { valid: unknown; invalid: unknown }> = {
   'true-false': {
@@ -89,13 +130,26 @@ const samples: Record<string, { valid: unknown; invalid: unknown }> = {
   },
   matching: {
     valid: {
-      pairs: [{ id: 'p1', prompt: { es: 'Perro' }, image: 'data:,', match: { es: 'Dog' } }],
+      pairs: [
+        {
+          id: 'p1',
+          prompt: { es: 'Perro' },
+          image: 'data:image/png;base64,AAAA',
+          match: { es: 'Dog' },
+        },
+      ],
     },
     invalid: { pairs: [{ id: 'p1', prompt: { es: 'Perro' } }] },
   },
   memory: {
     valid: {
-      pairs: [{ id: 'p1', first: { text: { es: 'Gato' } }, second: { text: {}, image: 'data:,' } }],
+      pairs: [
+        {
+          id: 'p1',
+          first: { text: { es: 'Gato' } },
+          second: { text: {}, image: 'data:image/png;base64,AAAA' },
+        },
+      ],
     },
     invalid: { pairs: [{ id: 'p1', first: { text: { es: 'Gato' } } }] },
   },

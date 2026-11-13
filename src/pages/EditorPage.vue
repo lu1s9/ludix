@@ -3,9 +3,11 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { registry } from '@/activities/registry'
 import ExportPanel from '@/components/ExportPanel.vue'
-import { storage } from '@/core/storage'
+import SharePanel from '@/components/SharePanel.vue'
+import type { ActivityStorage } from '@/core/storage'
 import type { Activity } from '@/core/types'
 import PlayerShell from '@/player/PlayerShell.vue'
+import { activeStorage } from '@/session'
 
 const AUTOSAVE_DELAY_MS = 600
 
@@ -22,6 +24,9 @@ const definition = computed(() => activity.value && registry[activity.value.type
 // Until bilingual editing exists, an activity is written in its first language.
 const locale = computed(() => activity.value?.locales[0] ?? 'es')
 
+// Where this activity was loaded from. Edits go back there even if the
+// person signs out meanwhile, so account data never lands on the device.
+let store: ActivityStorage | undefined
 let tracking = false
 let timer: ReturnType<typeof setTimeout> | undefined
 
@@ -33,7 +38,8 @@ async function save() {
   const snapshot: Activity = JSON.parse(JSON.stringify(activity.value))
   snapshot.updatedAt = new Date().toISOString()
   try {
-    await storage.save(snapshot)
+    if (!store) throw new Error('Nothing loaded')
+    await store.save(snapshot)
     // A newer edit may already be waiting; then the state stays "saving".
     if (!timer) saveState.value = 'saved'
   } catch {
@@ -62,7 +68,8 @@ function onVisibilityChange() {
 
 onMounted(async () => {
   document.addEventListener('visibilitychange', onVisibilityChange)
-  const found = await storage.get(props.id)
+  store = await activeStorage()
+  const found = await store.get(props.id).catch(() => undefined)
   if (!found || !registry[found.type]) {
     loadState.value = 'missing'
     return
@@ -119,6 +126,7 @@ const tabClass =
     </div>
 
     <ExportPanel :activity="activity" class="mt-4" />
+    <SharePanel :activity="activity" class="mt-3" />
 
     <div class="mt-4 flex gap-1 rounded-lg bg-slate-200 p-1 lg:hidden">
       <button

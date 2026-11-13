@@ -11,7 +11,9 @@
     "create": "Crear"
   },
   "nav": {
-    "myActivities": "Mis actividades"
+    "myActivities": "Mis actividades",
+    "signIn": "Iniciar sesión",
+    "signOut": "Cerrar sesión"
   },
   "common": {
     "loading": "Cargando…",
@@ -28,7 +30,11 @@
     "createFirst": "Crear mi primera actividad",
     "updated": "Editada el {date}",
     "confirmDelete": "¿Borrar «{title}»? Esta acción no se puede deshacer.",
-    "loadError": "No se pudieron cargar tus actividades."
+    "loadError": "No se pudieron cargar tus actividades.",
+    "inAccount": "Guardadas en tu cuenta ({email}).",
+    "onDevice": "Tienes 1 actividad guardada solo en este dispositivo. | Tienes {n} actividades guardadas solo en este dispositivo.",
+    "moveToAccount": "Pasarlas a mi cuenta",
+    "moveError": "No se pudieron pasar todas. Las que faltan siguen en este dispositivo."
   },
   "editor": {
     "title": "Título",
@@ -40,6 +46,31 @@
     "saving": "Guardando…",
     "saved": "Guardado",
     "error": "No se pudo guardar"
+  },
+  "login": {
+    "title": "Iniciar sesión",
+    "intro": "La cuenta es opcional. Sirve para guardar tus actividades en la nube, abrirlas en otros dispositivos y compartirlas con un enlace.",
+    "unavailable": "Las cuentas no están disponibles en esta instalación. Todo lo demás funciona sin cuenta.",
+    "email": "Correo electrónico",
+    "sendLink": "Enviarme un enlace de acceso",
+    "noPassword": "Sin contraseña: te enviamos un enlace para entrar.",
+    "google": "Continuar con Google",
+    "sentTitle": "Revisa tu correo",
+    "sentBody": "Enviamos un enlace de acceso a {email}. Ábrelo en este dispositivo para entrar.",
+    "error": "No se pudo iniciar sesión. Inténtalo de nuevo en unos minutos."
+  },
+  "share": {
+    "title": "Compartir con un enlace",
+    "signInFirst": "Para compartir con un enlace necesitas una cuenta.",
+    "toggle": "Cualquier persona con el enlace puede jugar",
+    "link": "Enlace para jugar",
+    "copyLink": "Copiar enlace",
+    "embed": "Código para insertarla en otra página",
+    "error": "No se pudo cambiar. Inténtalo de nuevo."
+  },
+  "play": {
+    "unavailable": "Esta actividad no está disponible.",
+    "goHome": "Ir al inicio"
   },
   "export": {
     "download": "Descargar HTML",

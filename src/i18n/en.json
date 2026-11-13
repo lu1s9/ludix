@@ -11,7 +11,9 @@
     "create": "Create"
   },
   "nav": {
-    "myActivities": "My activities"
+    "myActivities": "My activities",
+    "signIn": "Sign in",
+    "signOut": "Sign out"
   },
   "common": {
     "loading": "Loading…",
@@ -28,7 +30,11 @@
     "createFirst": "Create my first activity",
     "updated": "Edited on {date}",
     "confirmDelete": "Delete \"{title}\"? This cannot be undone.",
-    "loadError": "Your activities could not be loaded."
+    "loadError": "Your activities could not be loaded.",
+    "inAccount": "Saved in your account ({email}).",
+    "onDevice": "You have 1 activity saved only on this device. | You have {n} activities saved only on this device.",
+    "moveToAccount": "Move them to my account",
+    "moveError": "Not all of them could be moved. The rest are still on this device."
   },
   "editor": {
     "title": "Title",
@@ -40,6 +46,31 @@
     "saving": "Saving…",
     "saved": "Saved",
     "error": "Could not save"
+  },
+  "login": {
+    "title": "Sign in",
+    "intro": "An account is optional. It saves your activities to the cloud, so you can open them on other devices and share them with a link.",
+    "unavailable": "Accounts are not available in this installation. Everything else works without one.",
+    "email": "Email",
+    "sendLink": "Email me a sign-in link",
+    "noPassword": "No password: we email you a link to sign in.",
+    "google": "Continue with Google",
+    "sentTitle": "Check your email",
+    "sentBody": "We sent a sign-in link to {email}. Open it on this device to sign in.",
+    "error": "Could not sign in. Please try again in a few minutes."
+  },
+  "share": {
+    "title": "Share with a link",
+    "signInFirst": "You need an account to share with a link.",
+    "toggle": "Anyone with the link can play",
+    "link": "Link to play",
+    "copyLink": "Copy link",
+    "embed": "Code to embed it in another page",
+    "error": "Could not change it. Please try again."
+  },
+  "play": {
+    "unavailable": "This activity is not available.",
+    "goHome": "Go to the home page"
   },
   "export": {
     "download": "Download HTML",

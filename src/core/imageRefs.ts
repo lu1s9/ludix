@@ -1,0 +1,38 @@
+/**
+ * Images are stored in activities under properties named `image`, either as
+ * a data URI (kept on the device, embedded in exports) or as a URL (kept in
+ * cloud storage). These helpers convert between the two without knowing the
+ * shape of each activity type.
+ */
+
+export const isDataImage = (image: string) => image.startsWith('data:image/')
+export const isRemoteImage = (image: string) => /^https?:\/\//.test(image)
+
+/**
+ * Returns a deep copy of `value` where every `image` string has been passed
+ * through `replace`. Identical images are replaced once and share the result.
+ */
+export async function mapImages<T>(
+  value: T,
+  replace: (image: string) => Promise<string>,
+): Promise<T> {
+  const cache = new Map<string, Promise<string>>()
+  const once = (image: string) => {
+    if (!cache.has(image)) cache.set(image, replace(image))
+    return cache.get(image)!
+  }
+
+  const walk = async (node: unknown, property?: string): Promise<unknown> => {
+    if (typeof node === 'string') return property === 'image' ? once(node) : node
+    if (Array.isArray(node)) return Promise.all(node.map((item) => walk(item)))
+    if (node && typeof node === 'object') {
+      const entries = await Promise.all(
+        Object.entries(node).map(async ([key, item]) => [key, await walk(item, key)] as const),
+      )
+      return Object.fromEntries(entries)
+    }
+    return node
+  }
+
+  return (await walk(value)) as T
+}

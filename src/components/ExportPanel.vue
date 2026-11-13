@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { buildActivityHtml, buildEmbedCode, exportFileName, fetchPlayerAssets } from '@/core/export'
+import { isRemoteImage, mapImages } from '@/core/imageRefs'
 import type { Activity } from '@/core/types'
 
 const props = defineProps<{ activity: Activity }>()
@@ -16,12 +17,30 @@ const embedCode = computed(() =>
   buildEmbedCode(hostedUrl.value || t('export.urlPlaceholder'), props.activity.title),
 )
 
+/** Downloads a remote image and returns it as a data URI. */
+async function embedImage(image: string): Promise<string> {
+  if (!isRemoteImage(image)) return image
+  const response = await fetch(image)
+  if (!response.ok) throw new Error(`Image not available: ${response.status}`)
+  const blob = await response.blob()
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader()
+    reader.onload = () => resolve(String(reader.result))
+    reader.onerror = () => reject(reader.error)
+    reader.readAsDataURL(blob)
+  })
+}
+
 async function download() {
   downloadState.value = 'working'
   try {
     const player = await fetchPlayerAssets(props.activity.type, import.meta.env.BASE_URL)
-    // A plain copy, free of Vue's reactive proxies.
-    const snapshot: Activity = JSON.parse(JSON.stringify(props.activity))
+    // A plain copy, free of Vue's reactive proxies. Images kept in the cloud
+    // are embedded, so the file still works with no connection.
+    const snapshot: Activity = await mapImages(
+      JSON.parse(JSON.stringify(props.activity)) as Activity,
+      embedImage,
+    )
     const html = buildActivityHtml(snapshot, player)
     const url = URL.createObjectURL(new Blob([html], { type: 'text/html' }))
     const link = document.createElement('a')

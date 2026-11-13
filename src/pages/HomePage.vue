@@ -4,8 +4,8 @@ import { useRouter } from 'vue-router'
 import { activityCatalog } from '@/activities/catalog'
 import { registry } from '@/activities/registry'
 import { createActivity } from '@/core/activity'
-import { storage } from '@/core/storage'
 import type { ActivityType, Locale } from '@/core/types'
+import { activeStorage } from '@/session'
 
 const { t, locale } = useI18n()
 const router = useRouter()
@@ -15,7 +15,7 @@ async function create(type: ActivityType) {
   if (!definition) return
   // A new activity is written in the language the app is being used in.
   const activity = createActivity(type, definition.createDefaultContent(), locale.value as Locale)
-  await storage.save(activity)
+  await (await activeStorage()).save(activity)
   await router.push({ name: 'edit', params: { id: activity.id } })
 }
 </script>

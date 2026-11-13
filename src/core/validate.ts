@@ -12,9 +12,13 @@ import {
 // option, an empty pair) is valid: stored work must always stay readable.
 
 const Id = v.pipe(v.string(), v.nonEmpty())
-const Index = v.pipe(v.number(), v.integer(), v.minValue(0))
+// Puzzle grids are small. The limits keep a hostile shared activity from
+// making the player draw millions of cells.
+const MAX_GRID = 60
+const Index = v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(MAX_GRID))
 const Step = v.picklist([-1, 0, 1])
-const Image = v.optional(v.string())
+// An embedded image or a web address; nothing else can be an image source.
+const Image = v.optional(v.pipe(v.string(), v.regex(/^(data:image\/|https?:\/\/|$)/)))
 
 const LocalizedText = v.strictObject({
   es: v.optional(v.string()),
@@ -67,12 +71,12 @@ const GroupingContent = v.object({
 
 const WordSearchContent = v.object({
   words: v.array(v.object({ id: Id, text: LocalizedText })),
-  size: v.pipe(v.number(), v.integer(), v.minValue(1)),
+  size: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(MAX_GRID)),
   diagonals: v.boolean(),
   backwards: v.boolean(),
   grids: perLocale(
     v.object({
-      rows: v.array(v.string()),
+      rows: v.pipe(v.array(v.pipe(v.string(), v.maxLength(MAX_GRID))), v.maxLength(MAX_GRID)),
       placements: v.array(
         v.object({ word: v.string(), row: Index, col: Index, dRow: Step, dCol: Step }),
       ),
