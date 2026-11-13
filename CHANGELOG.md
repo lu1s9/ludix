@@ -2,7 +2,13 @@
 
 One short note per phase. See `PLAN-creador-actividades.md` for the roadmap.
 
-## Unreleased — Phase 1: first activity end to end
+## v0.2.0 — Phase 2: standalone HTML export
+
+- "Download HTML" exports an activity as a single file that works offline, with a double click and no server.
+- "Embed code" builds an iframe snippet for an exported file you host yourself.
+- A separate, lightweight player bundle is built per activity type (65 KB for multiple choice).
+
+## v0.1.0 — Phase 1: first activity end to end
 
 - Multiple choice: editor with questions, options, correct answers and optional images.
 - Player with feedback, final score and restart, shown as a live preview while editing.

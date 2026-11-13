@@ -41,6 +41,17 @@
     "saved": "Guardado",
     "error": "No se pudo guardar"
   },
+  "export": {
+    "download": "Descargar HTML",
+    "downloadError": "No se pudo generar el archivo. Inténtalo de nuevo.",
+    "embed": "Código para insertar",
+    "embedHelp": "Descarga el HTML y súbelo a tu sitio web o plataforma. Luego pega aquí la dirección donde quedó para obtener el código que lo inserta en otra página.",
+    "urlLabel": "Dirección del archivo que subiste",
+    "urlPlaceholder": "https://tu-sitio.org/actividad.html",
+    "codeLabel": "Código",
+    "copy": "Copiar código",
+    "copied": "Copiado"
+  },
   "multipleChoice": {
     "question": "Pregunta {n}",
     "promptPlaceholder": "Escribe la pregunta",

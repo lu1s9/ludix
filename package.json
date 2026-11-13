@@ -5,8 +5,9 @@
   "license": "AGPL-3.0-or-later",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vue-tsc -b && vite build",
+    "dev": "pnpm build:player && vite",
+    "build": "vue-tsc -b && pnpm build:player && vite build",
+    "build:player": "node scripts/build-players.mjs",
     "preview": "vite preview",
     "test": "vitest run",
     "lint": "eslint .",

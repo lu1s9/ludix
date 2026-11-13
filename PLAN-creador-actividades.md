@@ -189,12 +189,16 @@ Notas de implementación:
 ### Fase 2 — Exportación HTML autónomo + embed (1 semana)
 
 **Tareas**
-- [ ] Segundo build de Vite para `src/player/main.ts` en modo lib, formato IIFE, con CSS inline. Un bundle por tipo de actividad.
-- [ ] `export.ts`: genera un `.html` con el player de ese tipo inline y el JSON de la actividad en un `<script type="application/json">`.
-- [ ] Escapar el JSON al incrustarlo (`<` como `<`) para que un texto con `</script>` no rompa el archivo ni inyecte código.
-- [ ] Botón "Descargar HTML". El archivo debe funcionar **offline, con doble clic, sin servidor**.
-- [ ] Botón "Copiar código de embed": un `<iframe>` que apunta al HTML que el usuario aloje.
-- [ ] Revisar el tamaño del bundle del player (meta: < 150 KB por tipo, sin gzip, porque el archivo se abre sin compresión).
+- [x] Segundo build de Vite para `src/player/main.ts` en modo lib, formato IIFE, con CSS inline. Un bundle por tipo de actividad.
+- [x] `export.ts`: genera un `.html` con el player de ese tipo inline y el JSON de la actividad en un `<script type="application/json">`.
+- [x] Escapar el JSON al incrustarlo (`<` como `<`) para que un texto con `</script>` no rompa el archivo ni inyecte código.
+- [x] Botón "Descargar HTML". El archivo debe funcionar **offline, con doble clic, sin servidor**.
+- [x] Botón "Copiar código de embed": un `<iframe>` que apunta al HTML que el usuario aloje.
+- [x] Revisar el tamaño del bundle del player (meta: < 150 KB por tipo, sin gzip, porque el archivo se abre sin compresión). Opción múltiple pesa 65 KB.
+
+Notas de implementación:
+- `pnpm build:player` (`scripts/build-players.mjs`) genera un bundle por cada carpeta de `src/activities/` que tenga `Player.vue`, en `public/players/` (no se versiona). Falla si alguno supera los 150 KB.
+- `pnpm dev` y `pnpm build` lo ejecutan solos. Al exportar, la app descarga ese bundle y lo incrusta en el HTML.
 
 **✅ Avance visible:** descargas un `.html`, lo abres sin internet y la actividad funciona.
 

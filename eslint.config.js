@@ -6,7 +6,7 @@ import globals from 'globals'
 import tseslint from 'typescript-eslint'
 
 export default defineConfig(
-  globalIgnores(['dist']),
+  globalIgnores(['dist', 'public/players']),
   js.configs.recommended,
   tseslint.configs.recommended,
   pluginVue.configs['flat/recommended'],
@@ -16,6 +16,10 @@ export default defineConfig(
   },
   {
     languageOptions: { globals: globals.browser },
+  },
+  {
+    files: ['scripts/**'],
+    languageOptions: { globals: globals.node },
   },
   {
     // Each activity folder names its components Editor.vue and Player.vue.

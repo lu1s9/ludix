@@ -2,6 +2,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { registry } from '@/activities/registry'
+import ExportPanel from '@/components/ExportPanel.vue'
 import { storage } from '@/core/storage'
 import type { Activity } from '@/core/types'
 import PlayerShell from '@/player/PlayerShell.vue'
@@ -116,6 +117,8 @@ const tabClass =
         </RouterLink>
       </div>
     </div>
+
+    <ExportPanel :activity="activity" class="mt-4" />
 
     <div class="mt-4 flex gap-1 rounded-lg bg-slate-200 p-1 lg:hidden">
       <button

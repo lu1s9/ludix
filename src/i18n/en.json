@@ -41,6 +41,17 @@
     "saved": "Saved",
     "error": "Could not save"
   },
+  "export": {
+    "download": "Download HTML",
+    "downloadError": "The file could not be created. Please try again.",
+    "embed": "Embed code",
+    "embedHelp": "Download the HTML and upload it to your website or platform. Then paste the address where it lives to get the code that embeds it in another page.",
+    "urlLabel": "Address of the file you uploaded",
+    "urlPlaceholder": "https://your-site.org/activity.html",
+    "codeLabel": "Code",
+    "copy": "Copy code",
+    "copied": "Copied"
+  },
   "multipleChoice": {
     "question": "Question {n}",
     "promptPlaceholder": "Write the question",
