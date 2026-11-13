@@ -246,8 +246,10 @@ Notas de implementación:
 - [x] Imágenes en Supabase Storage (bucket `activity-images`, una carpeta por cuenta).
 - [x] Compartir por link: `/play/:id`.
 - [x] Embed alojado: `/embed/:id` (vista mínima) + `_headers` que permite iframes solo en esa ruta.
-- [ ] Crear el proyecto de Supabase en la nube, aplicar la migración y poner las variables en Cloudflare y GitHub (pasos manuales, ver README).
-- [ ] Verificar en producción que `/embed/:id` se puede insertar y el resto del sitio no.
+- [x] Crear el proyecto de Supabase en la nube, aplicar la migración y poner las variables en Cloudflare y GitHub. Verificado desde fuera: la función responde, la tabla rechaza a visitantes y producción usa la publishable key.
+- [ ] Ping diario: el workflow existe pero GitHub no lo arranca (`startup_failure` incluso con un workflow mínimo). Falta ver el motivo en la página del run.
+- [ ] Probar en producción el flujo real: entrar con el enlace del correo, guardar, compartir y abrir el link en otro dispositivo.
+- [x] Verificar en producción los encabezados: todo responde `X-Frame-Options: DENY` salvo `/embed/*`.
 - [ ] Configurar el inicio de sesión con Google (opcional).
 
 Notas de implementación:
