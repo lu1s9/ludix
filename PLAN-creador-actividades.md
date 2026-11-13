@@ -154,7 +154,7 @@ Cada fase termina con: **deploy en producción + demo visible + checklist cumpli
 - [x] Crear proyecto: Vite + Vue 3 + TS + Tailwind + Vue Router + `vue-i18n`.
 - [x] ESLint + Prettier (configuración mínima).
 - [x] Archivo `LICENSE` (AGPL-3.0) y nota de excepción para actividades exportadas, antes del primer commit público.
-- [ ] Repo en GitHub y conexión a Cloudflare Pages (deploy en cada push a `main`, previews por rama).
+- [x] Repo en GitHub y conexión a Cloudflare Pages (deploy en cada push a `main`, previews por rama).
 - [x] `_redirects` para rutas SPA: `/* /index.html 200`.
 - [x] Definir `types.ts` y `validate.ts` (con valibot; solo opción múltiple tiene contenido definido).
 - [x] Layout base: header, selector de idioma ES/EN, página de inicio.
@@ -166,13 +166,19 @@ Cada fase termina con: **deploy en producción + demo visible + checklist cumpli
 ### Fase 1 — Primera actividad de punta a punta (1 semana)
 
 **Tareas**
-- [ ] Opción múltiple: `Editor.vue` (agregar/quitar preguntas y opciones, marcar la correcta, imagen opcional).
-- [ ] `Player.vue`: responder, feedback, puntaje final, reiniciar. Cumple las reglas del player (sección 3): solo props, sin dependencias de la app.
-- [ ] Vista previa en vivo (editor y player lado a lado, o con un toggle).
-- [ ] `storage.ts` con IndexedDB e interfaz async: crear, listar, editar y borrar.
-- [ ] `images.ts`: redimensionar y comprimir cada imagen al subirla.
-- [ ] Página "Mis actividades".
-- [ ] Autoguardado (debounce).
+- [x] Opción múltiple: `Editor.vue` (agregar/quitar preguntas y opciones, marcar la correcta, imagen opcional).
+- [x] `Player.vue`: responder, feedback, puntaje final, reiniciar. Cumple las reglas del player (sección 3): solo props, sin dependencias de la app.
+- [x] Vista previa en vivo (editor y player lado a lado en pantallas grandes, con toggle en móvil).
+- [x] `storage.ts` con IndexedDB e interfaz async: crear, listar, editar y borrar.
+- [x] `images.ts`: redimensionar y comprimir cada imagen al subirla (JPEG, lado máximo 1024 px).
+- [x] Página "Mis actividades".
+- [x] Autoguardado (debounce).
+
+Notas de implementación:
+- Los textos del player viven en `src/player/strings.ts`, no en `vue-i18n`, para que el player funcione dentro del HTML exportado.
+- `src/player/PlayerShell.vue` es el marco común (título e instrucciones) que usarán la vista previa, `/play/:id` y la exportación.
+- `validate.ts` solo revisa la forma del JSON. Una pregunta sin respuesta correcta es trabajo en curso: el editor avisa, pero no se descarta al leerla.
+- Por ahora cada actividad se escribe en un solo idioma (el de la app al crearla). La edición bilingüe llega en la Fase 5.
 
 **✅ Avance visible:** creas una actividad de opción múltiple con imágenes, la juegas, recargas la página y sigue ahí.
 
