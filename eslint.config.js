@@ -17,5 +17,10 @@ export default defineConfig(
   {
     languageOptions: { globals: globals.browser },
   },
+  {
+    // Each activity folder names its components Editor.vue and Player.vue.
+    files: ['src/activities/**/*.vue'],
+    rules: { 'vue/multi-word-component-names': 'off' },
+  },
   prettier,
 )

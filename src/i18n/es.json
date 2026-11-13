@@ -7,7 +7,55 @@
     "title": "Crea actividades educativas interactivas",
     "subtitle": "Gratis, sin cuenta y sin límites. Crea, juega, imprime y exporta tus actividades como un archivo HTML que funciona sin internet.",
     "typesTitle": "Tipos de actividad",
-    "comingSoon": "Próximamente"
+    "comingSoon": "Próximamente",
+    "create": "Crear"
+  },
+  "nav": {
+    "myActivities": "Mis actividades"
+  },
+  "common": {
+    "loading": "Cargando…",
+    "notFound": "No encontramos esta actividad en este dispositivo.",
+    "backToActivities": "Mis actividades",
+    "untitled": "Sin título",
+    "play": "Jugar",
+    "edit": "Editar",
+    "delete": "Borrar"
+  },
+  "library": {
+    "title": "Mis actividades",
+    "empty": "Todavía no has creado ninguna actividad.",
+    "createFirst": "Crear mi primera actividad",
+    "updated": "Editada el {date}",
+    "confirmDelete": "¿Borrar «{title}»? Esta acción no se puede deshacer.",
+    "loadError": "No se pudieron cargar tus actividades."
+  },
+  "editor": {
+    "title": "Título",
+    "titlePlaceholder": "Por ejemplo: Capitales de Europa",
+    "instructions": "Instrucciones (opcional)",
+    "instructionsPlaceholder": "Lo que debe hacer quien juegue",
+    "edit": "Editar",
+    "preview": "Vista previa",
+    "saving": "Guardando…",
+    "saved": "Guardado",
+    "error": "No se pudo guardar"
+  },
+  "multipleChoice": {
+    "question": "Pregunta {n}",
+    "promptPlaceholder": "Escribe la pregunta",
+    "removeQuestion": "Quitar pregunta",
+    "addQuestion": "+ Agregar pregunta",
+    "addImage": "+ Agregar imagen",
+    "removeImage": "Quitar imagen",
+    "imageError": "No se pudo leer la imagen. Prueba con otro archivo.",
+    "optionsLegend": "Opciones (marca las correctas)",
+    "optionPlaceholder": "Opción {n}",
+    "markCorrect": "La opción {n} es correcta",
+    "removeOption": "Quitar la opción {n}",
+    "addOption": "+ Agregar opción",
+    "noCorrectOption": "Marca al menos una opción como correcta.",
+    "shuffle": "Mezclar el orden de preguntas y opciones al jugar"
   },
   "activityTypes": {
     "multiple-choice": {

@@ -1,0 +1,179 @@
+<script setup lang="ts">
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { registry } from '@/activities/registry'
+import { storage } from '@/core/storage'
+import type { Activity } from '@/core/types'
+import PlayerShell from '@/player/PlayerShell.vue'
+
+const AUTOSAVE_DELAY_MS = 600
+
+const props = defineProps<{ id: string }>()
+const { t } = useI18n()
+
+const activity = ref<Activity>()
+const loadState = ref<'loading' | 'ready' | 'missing'>('loading')
+const saveState = ref<'saved' | 'saving' | 'error'>('saved')
+/** Which panel shows on small screens; large screens show both. */
+const panel = ref<'edit' | 'preview'>('edit')
+
+const definition = computed(() => activity.value && registry[activity.value.type])
+// Until bilingual editing exists, an activity is written in its first language.
+const locale = computed(() => activity.value?.locales[0] ?? 'es')
+
+let tracking = false
+let timer: ReturnType<typeof setTimeout> | undefined
+
+async function save() {
+  clearTimeout(timer)
+  timer = undefined
+  if (!activity.value) return
+  // A plain copy: the database cannot store Vue's reactive proxies.
+  const snapshot: Activity = JSON.parse(JSON.stringify(activity.value))
+  snapshot.updatedAt = new Date().toISOString()
+  try {
+    await storage.save(snapshot)
+    // A newer edit may already be waiting; then the state stays "saving".
+    if (!timer) saveState.value = 'saved'
+  } catch {
+    saveState.value = 'error'
+  }
+}
+
+function saveIfPending() {
+  if (timer) void save()
+}
+
+watch(
+  activity,
+  () => {
+    if (!tracking) return
+    saveState.value = 'saving'
+    clearTimeout(timer)
+    timer = setTimeout(save, AUTOSAVE_DELAY_MS)
+  },
+  { deep: true },
+)
+
+function onVisibilityChange() {
+  if (document.visibilityState === 'hidden') saveIfPending()
+}
+
+onMounted(async () => {
+  document.addEventListener('visibilitychange', onVisibilityChange)
+  const found = await storage.get(props.id)
+  if (!found || !registry[found.type]) {
+    loadState.value = 'missing'
+    return
+  }
+  activity.value = found
+  loadState.value = 'ready'
+  // Start tracking after the load itself has been processed, so opening
+  // an activity does not count as an edit.
+  await nextTick()
+  tracking = true
+})
+
+onBeforeUnmount(() => {
+  document.removeEventListener('visibilitychange', onVisibilityChange)
+  saveIfPending()
+})
+
+const inputClass =
+  'w-full rounded-md border border-slate-300 bg-white px-3 py-2 focus:border-indigo-600 focus:outline-none focus:ring-1 focus:ring-indigo-600'
+const tabClass =
+  'flex-1 rounded-md px-3 py-1.5 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600'
+</script>
+
+<template>
+  <p v-if="loadState === 'loading'" class="text-slate-600">{{ t('common.loading') }}</p>
+
+  <div v-else-if="loadState === 'missing' || !activity || !definition">
+    <p class="text-slate-600">{{ t('common.notFound') }}</p>
+    <RouterLink :to="{ name: 'library' }" class="mt-2 inline-block text-indigo-700 hover:underline">
+      {{ t('common.backToActivities') }}
+    </RouterLink>
+  </div>
+
+  <div v-else>
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <RouterLink :to="{ name: 'library' }" class="text-sm text-indigo-700 hover:underline">
+        ← {{ t('common.backToActivities') }}
+      </RouterLink>
+      <div class="flex items-center gap-4">
+        <span
+          class="text-sm"
+          :class="saveState === 'error' ? 'font-medium text-red-700' : 'text-slate-500'"
+          role="status"
+        >
+          {{ t(`editor.${saveState}`) }}
+        </span>
+        <RouterLink
+          :to="{ name: 'play', params: { id: activity.id } }"
+          class="rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+        >
+          {{ t('common.play') }}
+        </RouterLink>
+      </div>
+    </div>
+
+    <div class="mt-4 flex gap-1 rounded-lg bg-slate-200 p-1 lg:hidden">
+      <button
+        v-for="option in ['edit', 'preview'] as const"
+        :key="option"
+        type="button"
+        :class="[tabClass, panel === option ? 'bg-white shadow-sm' : 'text-slate-600']"
+        :aria-pressed="panel === option"
+        @click="panel = option"
+      >
+        {{ t(`editor.${option}`) }}
+      </button>
+    </div>
+
+    <div class="mt-4 grid gap-6 lg:grid-cols-2">
+      <section :class="{ 'hidden lg:block': panel !== 'edit' }">
+        <div class="space-y-4 rounded-xl border border-slate-200 bg-white p-4">
+          <div>
+            <label for="activity-title" class="font-semibold">{{ t('editor.title') }}</label>
+            <input
+              id="activity-title"
+              v-model="activity.title"
+              type="text"
+              :class="[inputClass, 'mt-1']"
+              :placeholder="t('editor.titlePlaceholder')"
+            />
+          </div>
+          <div>
+            <label for="activity-instructions" class="font-semibold">
+              {{ t('editor.instructions') }}
+            </label>
+            <textarea
+              id="activity-instructions"
+              v-model="activity.instructions"
+              rows="2"
+              :class="[inputClass, 'mt-1']"
+              :placeholder="t('editor.instructionsPlaceholder')"
+            />
+          </div>
+        </div>
+        <component
+          :is="definition.Editor"
+          v-model="activity.content"
+          :locale="locale"
+          class="mt-6"
+        />
+      </section>
+
+      <section :class="{ 'hidden lg:block': panel !== 'preview' }">
+        <div class="lg:sticky lg:top-4">
+          <h2 class="hidden text-sm font-medium text-slate-500 lg:block">
+            {{ t('editor.preview') }}
+          </h2>
+          <div class="overflow-hidden rounded-xl border border-slate-200 lg:mt-2">
+            <PlayerShell :activity="activity" :locale="locale" :player="definition.Player" />
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</template>

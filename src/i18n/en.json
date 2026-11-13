@@ -7,7 +7,55 @@
     "title": "Create interactive learning activities",
     "subtitle": "Free, no account and no limits. Create, play, print and export your activities as an HTML file that works offline.",
     "typesTitle": "Activity types",
-    "comingSoon": "Coming soon"
+    "comingSoon": "Coming soon",
+    "create": "Create"
+  },
+  "nav": {
+    "myActivities": "My activities"
+  },
+  "common": {
+    "loading": "Loading…",
+    "notFound": "We could not find this activity on this device.",
+    "backToActivities": "My activities",
+    "untitled": "Untitled",
+    "play": "Play",
+    "edit": "Edit",
+    "delete": "Delete"
+  },
+  "library": {
+    "title": "My activities",
+    "empty": "You have not created any activities yet.",
+    "createFirst": "Create my first activity",
+    "updated": "Edited on {date}",
+    "confirmDelete": "Delete \"{title}\"? This cannot be undone.",
+    "loadError": "Your activities could not be loaded."
+  },
+  "editor": {
+    "title": "Title",
+    "titlePlaceholder": "For example: Capitals of Europe",
+    "instructions": "Instructions (optional)",
+    "instructionsPlaceholder": "What the player should do",
+    "edit": "Edit",
+    "preview": "Preview",
+    "saving": "Saving…",
+    "saved": "Saved",
+    "error": "Could not save"
+  },
+  "multipleChoice": {
+    "question": "Question {n}",
+    "promptPlaceholder": "Write the question",
+    "removeQuestion": "Remove question",
+    "addQuestion": "+ Add question",
+    "addImage": "+ Add image",
+    "removeImage": "Remove image",
+    "imageError": "The image could not be read. Try another file.",
+    "optionsLegend": "Options (tick the correct ones)",
+    "optionPlaceholder": "Option {n}",
+    "markCorrect": "Option {n} is correct",
+    "removeOption": "Remove option {n}",
+    "addOption": "+ Add option",
+    "noCorrectOption": "Tick at least one option as correct.",
+    "shuffle": "Shuffle the order of questions and options when playing"
   },
   "activityTypes": {
     "multiple-choice": {

@@ -1,20 +1,18 @@
 import type { ActivityType } from '@/core/types'
 
-export interface ActivityTypeInfo {
-  type: ActivityType
-  icon: string
-  /** False until the type has an editor and a player. */
-  available: boolean
-}
-
-// Listed in the order the types will be built. Labels and descriptions
-// live in the i18n files under `activityTypes.<type>`.
-export const activityCatalog: ActivityTypeInfo[] = [
-  { type: 'multiple-choice', icon: '☑️', available: false },
-  { type: 'true-false', icon: '✅', available: false },
-  { type: 'matching', icon: '🔗', available: false },
-  { type: 'memory', icon: '🃏', available: false },
-  { type: 'grouping', icon: '🗂️', available: false },
-  { type: 'word-search', icon: '🔍', available: false },
-  { type: 'crossword', icon: '✏️', available: false },
+// Every planned type, in the order they will be built. Labels and
+// descriptions live in the i18n files under `activityTypes.<type>`.
+// A type becomes usable once it is added to the registry.
+export const activityCatalog: { type: ActivityType; icon: string }[] = [
+  { type: 'multiple-choice', icon: '☑️' },
+  { type: 'true-false', icon: '✅' },
+  { type: 'matching', icon: '🔗' },
+  { type: 'memory', icon: '🃏' },
+  { type: 'grouping', icon: '🗂️' },
+  { type: 'word-search', icon: '🔍' },
+  { type: 'crossword', icon: '✏️' },
 ]
+
+export function iconOf(type: ActivityType): string {
+  return activityCatalog.find((item) => item.type === type)?.icon ?? ''
+}
