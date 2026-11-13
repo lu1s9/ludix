@@ -2,6 +2,13 @@
 
 One short note per phase. See `PLAN-creador-actividades.md` for the roadmap.
 
+## v0.3.0 — Phase 3: the remaining activities
+
+- Six new activity types: true or false, matching, memory game, grouping, word search and crossword.
+- Word search and crossword generators; the generated puzzle is saved with the activity.
+- Grouping and word search work by dragging or by tapping, and with the keyboard.
+- Every type can be exported as a standalone HTML file.
+
 ## v0.2.0 — Phase 2: standalone HTML export
 
 - "Download HTML" exports an activity as a single file that works offline, with a double click and no server.

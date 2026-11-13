@@ -211,16 +211,23 @@ Notas de implementación:
 
 Orden de menor a mayor complejidad. Cada actividad es un mini-entregable:
 
-- [ ] Falso / verdadero
-- [ ] Relacionar (imágenes ↔ palabras)
-- [ ] Memorama
-- [ ] Agrupar (drag & drop a categorías)
-- [ ] Sopa de letras (generador en `core/generators/wordSearch.ts`)
-- [ ] Crucigrama (generador en `core/generators/crossword.ts`)
+- [x] Falso / verdadero
+- [x] Relacionar (imágenes ↔ palabras)
+- [x] Memorama
+- [x] Agrupar (drag & drop a categorías)
+- [x] Sopa de letras (generador en `core/generators/wordSearch.ts`)
+- [x] Crucigrama (generador en `core/generators/crossword.ts`)
 
 **Por cada actividad:** editor, player, defaults, registro, que se pueda exportar a HTML y textos ES/EN.
 
 **✅ Avance visible:** al terminar cada actividad, deploy y demo. Al cerrar la fase hay 7 tipos funcionando y exportables.
+
+Notas de implementación:
+- Agrupar y sopa de letras usan Pointer Events nativos, sin librería. Ambas tienen además el modo "tocar para elegir, tocar para colocar", que funciona con teclado.
+- Relacionar y memorama se juegan tocando; no necesitan arrastre.
+- La sopa y el crucigrama guardan su cuadrícula por idioma (`grids` / `layouts`). Solo se regeneran cuando cambian las palabras o las opciones, nunca al abrir el editor.
+- El crucigrama avisa en el editor qué palabras no se pudieron cruzar; la sopa, cuáles no cupieron.
+- Cada player pesa entre 65 y 68 KB.
 
 > Drag & drop: probar primero con Pointer Events nativos. Usar una librería solo si la experiencia táctil lo exige.
 > Cada actividad con arrastre incluye desde su primera versión el modo "tocar para elegir, tocar para colocar". Resuelve táctil y teclado a la vez, y evita rehacer los players en la Fase 5.
