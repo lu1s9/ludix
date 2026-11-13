@@ -1,0 +1,9 @@
+# The app must not be framed by other sites (clickjacking protection)...
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# ...except the embed view, which exists to be shown inside other sites.
+/embed/*
+  ! X-Frame-Options
