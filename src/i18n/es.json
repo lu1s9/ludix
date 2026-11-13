@@ -105,6 +105,16 @@
     "backwards": "Incluir palabras escritas al revés",
     "regenerate": "Generar otra cuadrícula"
   },
+  "crossword": {
+    "entry": "Palabra {n}",
+    "answer": "Respuesta",
+    "answerPlaceholder": "Por ejemplo: Luna",
+    "clue": "Pista",
+    "cluePlaceholder": "Por ejemplo: Satélite natural de la Tierra",
+    "remove": "Quitar palabra",
+    "add": "+ Agregar palabra",
+    "skipped": "Esta palabra no se pudo cruzar con las demás, así que no aparece en el crucigrama."
+  },
   "multipleChoice": {
     "question": "Pregunta {n}",
     "promptPlaceholder": "Escribe la pregunta",

@@ -1,3 +1,6 @@
+import { createDefaultContent as crosswordDefaults } from './crossword/defaults'
+import CrosswordEditor from './crossword/Editor.vue'
+import CrosswordPlayer from './crossword/Player.vue'
 import type { Component } from 'vue'
 import type { ActivityType, ContentByType } from '@/core/types'
 import { createDefaultContent as matchingDefaults } from './matching/defaults'
@@ -59,5 +62,10 @@ export const registry: { [T in ActivityType]?: ActivityDefinition<T> } = {
     Editor: WordSearchEditor,
     Player: WordSearchPlayer,
     createDefaultContent: wordSearchDefaults,
+  },
+  crossword: {
+    Editor: CrosswordEditor,
+    Player: CrosswordPlayer,
+    createDefaultContent: crosswordDefaults,
   },
 }

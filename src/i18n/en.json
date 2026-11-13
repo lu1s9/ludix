@@ -105,6 +105,16 @@
     "backwards": "Include words written backwards",
     "regenerate": "Generate another grid"
   },
+  "crossword": {
+    "entry": "Word {n}",
+    "answer": "Answer",
+    "answerPlaceholder": "For example: Moon",
+    "clue": "Clue",
+    "cluePlaceholder": "For example: Earth's natural satellite",
+    "remove": "Remove word",
+    "add": "+ Add word",
+    "skipped": "This word could not be crossed with the others, so it is not in the crossword."
+  },
   "multipleChoice": {
     "question": "Question {n}",
     "promptPlaceholder": "Write the question",
