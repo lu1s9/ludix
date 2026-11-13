@@ -27,11 +27,9 @@ const MultipleChoiceContentSchema = v.object({
             correct: v.boolean(),
           }),
         ),
+        // Only shape is checked here. A question with no correct option yet is
+        // work in progress, and stored work must stay readable.
         v.minLength(2, 'A question needs at least two options'),
-        v.check(
-          (options) => options.some((option) => option.correct),
-          'A question needs at least one correct option',
-        ),
       ),
     }),
   ),

@@ -57,12 +57,10 @@ describe('validateActivity', () => {
     expect(issuesOf(multipleChoice({ locales: [] }))[0]).toMatch(/^locales: /)
   })
 
-  it('rejects a question with no correct option', () => {
+  it('accepts a question with no correct option yet, so unfinished work stays readable', () => {
     const input = multipleChoice()
     input.content.questions[0].options[0].correct = false
-    expect(issuesOf(input)).toEqual([
-      'content.questions.0.options: A question needs at least one correct option',
-    ])
+    expect(validateActivity(input).ok).toBe(true)
   })
 
   it('rejects a question with fewer than two options', () => {
