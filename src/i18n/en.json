@@ -52,14 +52,26 @@
     "copy": "Copy code",
     "copied": "Copied"
   },
+  "image": {
+    "add": "+ Add image",
+    "remove": "Remove image",
+    "error": "The image could not be read. Try another file."
+  },
+  "trueFalse": {
+    "statement": "Statement {n}",
+    "placeholder": "Write a statement",
+    "remove": "Remove statement",
+    "add": "+ Add statement",
+    "answerLegend": "The statement is:",
+    "true": "True",
+    "false": "False",
+    "shuffle": "Shuffle the order of the statements when playing"
+  },
   "multipleChoice": {
     "question": "Question {n}",
     "promptPlaceholder": "Write the question",
     "removeQuestion": "Remove question",
     "addQuestion": "+ Add question",
-    "addImage": "+ Add image",
-    "removeImage": "Remove image",
-    "imageError": "The image could not be read. Try another file.",
     "optionsLegend": "Options (tick the correct ones)",
     "optionPlaceholder": "Option {n}",
     "markCorrect": "Option {n} is correct",

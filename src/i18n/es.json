@@ -52,14 +52,26 @@
     "copy": "Copiar código",
     "copied": "Copiado"
   },
+  "image": {
+    "add": "+ Agregar imagen",
+    "remove": "Quitar imagen",
+    "error": "No se pudo leer la imagen. Prueba con otro archivo."
+  },
+  "trueFalse": {
+    "statement": "Afirmación {n}",
+    "placeholder": "Escribe una afirmación",
+    "remove": "Quitar afirmación",
+    "add": "+ Agregar afirmación",
+    "answerLegend": "La afirmación es:",
+    "true": "Verdadera",
+    "false": "Falsa",
+    "shuffle": "Mezclar el orden de las afirmaciones al jugar"
+  },
   "multipleChoice": {
     "question": "Pregunta {n}",
     "promptPlaceholder": "Escribe la pregunta",
     "removeQuestion": "Quitar pregunta",
     "addQuestion": "+ Agregar pregunta",
-    "addImage": "+ Agregar imagen",
-    "removeImage": "Quitar imagen",
-    "imageError": "No se pudo leer la imagen. Prueba con otro archivo.",
     "optionsLegend": "Opciones (marca las correctas)",
     "optionPlaceholder": "Opción {n}",
     "markCorrect": "La opción {n} es correcta",

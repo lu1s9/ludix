@@ -3,6 +3,9 @@ import type { ActivityType, ContentByType } from '@/core/types'
 import { createDefaultContent as multipleChoiceDefaults } from './multiple-choice/defaults'
 import MultipleChoiceEditor from './multiple-choice/Editor.vue'
 import MultipleChoicePlayer from './multiple-choice/Player.vue'
+import { createDefaultContent as trueFalseDefaults } from './true-false/defaults'
+import TrueFalseEditor from './true-false/Editor.vue'
+import TrueFalsePlayer from './true-false/Player.vue'
 
 export interface ActivityDefinition<T extends ActivityType = ActivityType> {
   /** Receives the content as `v-model` and the editing `locale`. */
@@ -19,5 +22,10 @@ export const registry: { [T in ActivityType]?: ActivityDefinition<T> } = {
     Editor: MultipleChoiceEditor,
     Player: MultipleChoicePlayer,
     createDefaultContent: multipleChoiceDefaults,
+  },
+  'true-false': {
+    Editor: TrueFalseEditor,
+    Player: TrueFalsePlayer,
+    createDefaultContent: trueFalseDefaults,
   },
 }
