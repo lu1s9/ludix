@@ -94,6 +94,17 @@
     "removeGroup": "Quitar grupo",
     "addGroup": "+ Agregar grupo"
   },
+  "wordSearch": {
+    "words": "Palabras a encontrar",
+    "wordPlaceholder": "Palabra {n}",
+    "removeWord": "Quitar la palabra {n}",
+    "addWord": "+ Agregar palabra",
+    "skipped": "No cupieron en la cuadrícula: {words}. Usa un tamaño mayor.",
+    "size": "Tamaño",
+    "diagonals": "Incluir palabras en diagonal",
+    "backwards": "Incluir palabras escritas al revés",
+    "regenerate": "Generar otra cuadrícula"
+  },
   "multipleChoice": {
     "question": "Pregunta {n}",
     "promptPlaceholder": "Escribe la pregunta",

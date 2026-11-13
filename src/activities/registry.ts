@@ -15,6 +15,9 @@ import MultipleChoicePlayer from './multiple-choice/Player.vue'
 import { createDefaultContent as trueFalseDefaults } from './true-false/defaults'
 import TrueFalseEditor from './true-false/Editor.vue'
 import TrueFalsePlayer from './true-false/Player.vue'
+import { createDefaultContent as wordSearchDefaults } from './word-search/defaults'
+import WordSearchEditor from './word-search/Editor.vue'
+import WordSearchPlayer from './word-search/Player.vue'
 
 export interface ActivityDefinition<T extends ActivityType = ActivityType> {
   /** Receives the content as `v-model` and the editing `locale`. */
@@ -51,5 +54,10 @@ export const registry: { [T in ActivityType]?: ActivityDefinition<T> } = {
     Editor: GroupingEditor,
     Player: GroupingPlayer,
     createDefaultContent: groupingDefaults,
+  },
+  'word-search': {
+    Editor: WordSearchEditor,
+    Player: WordSearchPlayer,
+    createDefaultContent: wordSearchDefaults,
   },
 }

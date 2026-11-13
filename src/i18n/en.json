@@ -94,6 +94,17 @@
     "removeGroup": "Remove group",
     "addGroup": "+ Add group"
   },
+  "wordSearch": {
+    "words": "Words to find",
+    "wordPlaceholder": "Word {n}",
+    "removeWord": "Remove word {n}",
+    "addWord": "+ Add word",
+    "skipped": "These did not fit in the grid: {words}. Use a larger size.",
+    "size": "Size",
+    "diagonals": "Include diagonal words",
+    "backwards": "Include words written backwards",
+    "regenerate": "Generate another grid"
+  },
   "multipleChoice": {
     "question": "Question {n}",
     "promptPlaceholder": "Write the question",
