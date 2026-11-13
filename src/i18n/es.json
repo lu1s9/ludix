@@ -1,0 +1,45 @@
+{
+  "app": {
+    "name": "Creador de actividades",
+    "language": "Idioma"
+  },
+  "home": {
+    "title": "Crea actividades educativas interactivas",
+    "subtitle": "Gratis, sin cuenta y sin límites. Crea, juega, imprime y exporta tus actividades como un archivo HTML que funciona sin internet.",
+    "typesTitle": "Tipos de actividad",
+    "comingSoon": "Próximamente"
+  },
+  "activityTypes": {
+    "multiple-choice": {
+      "label": "Opción múltiple",
+      "description": "Preguntas con varias opciones y una o más respuestas correctas."
+    },
+    "true-false": {
+      "label": "Falso o verdadero",
+      "description": "Afirmaciones para decidir si son ciertas o falsas."
+    },
+    "matching": {
+      "label": "Relacionar",
+      "description": "Une cada imagen con la palabra que le corresponde."
+    },
+    "memory": {
+      "label": "Memorama",
+      "description": "Encuentra las parejas de cartas iguales."
+    },
+    "grouping": {
+      "label": "Agrupar",
+      "description": "Arrastra cada elemento a su categoría."
+    },
+    "word-search": {
+      "label": "Sopa de letras",
+      "description": "Encuentra las palabras escondidas en la cuadrícula."
+    },
+    "crossword": {
+      "label": "Crucigrama",
+      "description": "Completa la cuadrícula a partir de las pistas."
+    }
+  },
+  "footer": {
+    "license": "Software libre bajo licencia AGPL-3.0."
+  }
+}

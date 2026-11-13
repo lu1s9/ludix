@@ -1,0 +1,45 @@
+{
+  "app": {
+    "name": "Activity Maker",
+    "language": "Language"
+  },
+  "home": {
+    "title": "Create interactive learning activities",
+    "subtitle": "Free, no account and no limits. Create, play, print and export your activities as an HTML file that works offline.",
+    "typesTitle": "Activity types",
+    "comingSoon": "Coming soon"
+  },
+  "activityTypes": {
+    "multiple-choice": {
+      "label": "Multiple choice",
+      "description": "Questions with several options and one or more correct answers."
+    },
+    "true-false": {
+      "label": "True or false",
+      "description": "Statements to judge as true or false."
+    },
+    "matching": {
+      "label": "Matching",
+      "description": "Match each image with its word."
+    },
+    "memory": {
+      "label": "Memory game",
+      "description": "Find the pairs of matching cards."
+    },
+    "grouping": {
+      "label": "Grouping",
+      "description": "Drag each item into its category."
+    },
+    "word-search": {
+      "label": "Word search",
+      "description": "Find the words hidden in the grid."
+    },
+    "crossword": {
+      "label": "Crossword",
+      "description": "Fill in the grid using the clues."
+    }
+  },
+  "footer": {
+    "license": "Free software under the AGPL-3.0 license."
+  }
+}

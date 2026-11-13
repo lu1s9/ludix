@@ -1,0 +1,309 @@
+# Creador de actividades educativas — Plan de implementación
+
+> Proyecto personal, open source y gratuito. Inspirado en la idea del CREA, pero **hecho desde cero** (sin código institucional).
+> Nombre del proyecto: _por definir_.
+
+---
+
+## 1. Visión
+
+Herramienta web (y después móvil) para que **cualquier persona, en cualquier parte del mundo**, cree actividades educativas interactivas, las juegue, las imprima y las **exporte como HTML autónomo** o las embeba en otros sitios.
+
+**Principios**
+
+- **Gratis y sin límites de funciones.** La cuenta solo agrega persistencia y la opción de compartir, no desbloquea nada.
+- **Funciona sin cuenta.** Se puede crear, previsualizar y exportar sin registrarse.
+- **Un avance visible por fase.** Cada fase termina con algo publicado y usable.
+- **Pragmático.** Nada de sobreingeniería ni de cientos de tests; se prueba lo que más duele si se rompe.
+
+**Fuera de alcance (por ahora)**
+
+- Juegos multijugador.
+- Modos de juego en aula (para después de V1).
+- Monetización y anuncios.
+
+---
+
+## 2. Decisiones técnicas (y por qué)
+
+| Decisión | Elegido | Alternativas | Razón |
+|---|---|---|---|
+| Frontend | Vue 3 + TypeScript + Vite + Tailwind | React, Nuxt | Es tu stack. Nuxt (SSR) no hace falta: es una app tipo herramienta, no un sitio de contenido. |
+| Hosting | Cloudflare Pages | GitHub Pages, Vercel | Ancho de banda ilimitado, previews por rama, `_headers` para CSP/`frame-ancestors` (necesario para los embeds) y `_redirects` para rutas SPA. |
+| Backend (Fase 4) | Supabase (free tier) | Django, auto-hospedado | Auth + Postgres + Storage sin mantener servidor; fácil de escalar. Sin Django, por decisión del proyecto. |
+| Persistencia inicial | IndexedDB (`idb-keyval`) con interfaz async | `localStorage`, Supabase desde el día 1 | Permite avanzar sin bloquearse con auth, RLS ni migraciones. `localStorage` se descarta: su límite (~5 MB) se llena con pocas imágenes y es síncrono, lo que obligaría a reescribir los llamados en la Fase 4. |
+| i18n | `vue-i18n` desde la Fase 0 | Agregarlo después | Cuesta poco al inicio; agregarlo después obliga a tocar todos los textos. |
+| Player | Build separado (Vite lib, formato IIFE), un bundle por tipo de actividad | El mismo bundle de la app; un solo bundle con los 7 tipos | Necesario para meterlo inline en un HTML autónomo, ligero y sin dependencias externas. El HTML exportado solo incluye el player de su tipo. |
+| Licencia | AGPL-3.0 + excepción para actividades exportadas | MIT, GPL-3.0 | Evita que alguien ofrezca una versión cerrada como servicio web. La excepción aclara que los HTML exportados pertenecen al usuario y no heredan la licencia. |
+| Móvil (Fase 6) | Capacitor | Nativo / React Native | Reutiliza el 100% del código web. Nativo no aporta ventajas que compensen dos bases de código. |
+| Tests | Vitest, solo lógica pura | Cobertura amplia, E2E | Se prueban validación, generadores y exportación. La UI se prueba a mano. |
+
+---
+
+## 3. Modelo de datos (el contrato central)
+
+El JSON de una actividad es lo que comparten **editor, player, exportación y base de datos**. Si este contrato queda bien desde el inicio, el resto se puede cambiar sin romper nada.
+
+```ts
+// src/core/types.ts
+export type ActivityType =
+  | 'multiple-choice'
+  | 'true-false'
+  | 'matching'
+  | 'memory'
+  | 'grouping'
+  | 'word-search'
+  | 'crossword'
+
+export type Locale = 'es' | 'en'
+
+export interface Activity<T extends ActivityType = ActivityType> {
+  id: string              // uuid
+  schemaVersion: 1        // para migrar formatos en el futuro
+  type: T
+  title: string
+  instructions?: string
+  locales: Locale[]       // idiomas de la actividad (bilingüe = ['es','en'])
+  theme: ThemeId          // plantilla visual
+  content: ContentByType[T]
+  createdAt: string
+  updatedAt: string
+}
+
+// Ejemplo de contenido
+export interface MultipleChoiceContent {
+  questions: {
+    id: string
+    prompt: LocalizedText
+    image?: string        // URL o data URI
+    options: { id: string; text: LocalizedText; correct: boolean }[]
+  }[]
+  shuffle: boolean
+}
+
+export type LocalizedText = Partial<Record<Locale, string>>
+```
+
+**Reglas**
+
+- `schemaVersion` desde el día 1: si el formato cambia, se escribe una función `migrate(v1 → v2)`.
+- Los textos son `LocalizedText` desde el inicio. Así las actividades bilingües no requieren rediseño.
+- Las imágenes se guardan como data URI en local y exportación, y como URL de Supabase Storage en la Fase 4. Siempre se redimensionan y comprimen al subirlas.
+- En sopa de letras y crucigrama, la grilla generada se guarda dentro de `content`. No se regenera al cargar: lo que se imprime debe coincidir con lo que se juega.
+- El contenido de las actividades pertenece a quien las crea; la licencia del código no lo cubre.
+
+**Reglas del player (aplican desde la Fase 1)**
+
+- Un `Player.vue` solo recibe props: `activity`, `locale` y los textos de UI. No importa nada de la app: ni `vue-i18n`, ni router, ni stores, ni estilos globales.
+- Sus estilos viven con el componente y usan variables CSS para los temas.
+- El texto del usuario nunca se renderiza con `v-html`.
+
+---
+
+## 4. Estructura del proyecto
+
+```
+src/
+  core/                 # lógica pura, sin Vue (testeable)
+    types.ts
+    validate.ts         # validación del JSON (zod o valibot)
+    storage.ts          # interfaz Storage async: IndexedDB → Supabase
+    images.ts           # redimensiona y comprime imágenes al subirlas
+    export.ts           # genera HTML autónomo
+    generators/
+      wordSearch.ts
+      crossword.ts
+  activities/           # un folder por tipo de actividad
+    multiple-choice/
+      Editor.vue
+      Player.vue
+      defaults.ts       # contenido vacío inicial
+    true-false/
+    ...
+  player/               # entrada del build del player (IIFE, un bundle por tipo)
+    main.ts
+  pages/                # Home, Biblioteca, Editor, Preview
+  components/           # UI compartida
+  i18n/
+    es.json
+    en.json
+  themes/
+```
+
+**Patrón clave:** registrar cada tipo de actividad en un solo lugar.
+
+```ts
+// src/activities/registry.ts
+export const registry = {
+  'multiple-choice': { Editor, Player, defaults, icon, label },
+  // ...
+}
+```
+
+Agregar una actividad nueva = crear su carpeta + una línea en el registro.
+
+---
+
+## 5. Fases
+
+Cada fase termina con: **deploy en producción + demo visible + checklist cumplido**.
+
+### Fase 0 — Base (1–2 días)
+
+**Tareas**
+- [x] Crear proyecto: Vite + Vue 3 + TS + Tailwind + Vue Router + `vue-i18n`.
+- [x] ESLint + Prettier (configuración mínima).
+- [x] Archivo `LICENSE` (AGPL-3.0) y nota de excepción para actividades exportadas, antes del primer commit público.
+- [ ] Repo en GitHub y conexión a Cloudflare Pages (deploy en cada push a `main`, previews por rama).
+- [x] `_redirects` para rutas SPA: `/* /index.html 200`.
+- [x] Definir `types.ts` y `validate.ts` (con valibot; solo opción múltiple tiene contenido definido).
+- [x] Layout base: header, selector de idioma ES/EN, página de inicio.
+
+**✅ Avance visible:** URL pública con la home bilingüe y la lista de tipos de actividad (todavía "próximamente").
+
+---
+
+### Fase 1 — Primera actividad de punta a punta (1 semana)
+
+**Tareas**
+- [ ] Opción múltiple: `Editor.vue` (agregar/quitar preguntas y opciones, marcar la correcta, imagen opcional).
+- [ ] `Player.vue`: responder, feedback, puntaje final, reiniciar. Cumple las reglas del player (sección 3): solo props, sin dependencias de la app.
+- [ ] Vista previa en vivo (editor y player lado a lado, o con un toggle).
+- [ ] `storage.ts` con IndexedDB e interfaz async: crear, listar, editar y borrar.
+- [ ] `images.ts`: redimensionar y comprimir cada imagen al subirla.
+- [ ] Página "Mis actividades".
+- [ ] Autoguardado (debounce).
+
+**✅ Avance visible:** creas una actividad de opción múltiple con imágenes, la juegas, recargas la página y sigue ahí.
+
+> Por qué una sola actividad: validas toda la arquitectura (modelo, editor, player, storage) con algo real antes de multiplicar el trabajo.
+
+---
+
+### Fase 2 — Exportación HTML autónomo + embed (1 semana)
+
+**Tareas**
+- [ ] Segundo build de Vite para `src/player/main.ts` en modo lib, formato IIFE, con CSS inline. Un bundle por tipo de actividad.
+- [ ] `export.ts`: genera un `.html` con el player de ese tipo inline y el JSON de la actividad en un `<script type="application/json">`.
+- [ ] Escapar el JSON al incrustarlo (`<` como `<`) para que un texto con `</script>` no rompa el archivo ni inyecte código.
+- [ ] Botón "Descargar HTML". El archivo debe funcionar **offline, con doble clic, sin servidor**.
+- [ ] Botón "Copiar código de embed": un `<iframe>` que apunta al HTML que el usuario aloje.
+- [ ] Revisar el tamaño del bundle del player (meta: < 150 KB por tipo, sin gzip, porque el archivo se abre sin compresión).
+
+**✅ Avance visible:** descargas un `.html`, lo abres sin internet y la actividad funciona.
+
+> Por qué tan pronto: es el diferenciador y define cómo se construye el player. Si lo dejas para el final, probablemente tendrás que reescribirlo.
+> Nota: el embed **alojado por link** llega en la Fase 4 (requiere guardar el JSON en un servidor).
+
+---
+
+### Fase 3 — Resto de actividades (2–4 semanas)
+
+Orden de menor a mayor complejidad. Cada actividad es un mini-entregable:
+
+- [ ] Falso / verdadero
+- [ ] Relacionar (imágenes ↔ palabras)
+- [ ] Memorama
+- [ ] Agrupar (drag & drop a categorías)
+- [ ] Sopa de letras (generador en `core/generators/wordSearch.ts`)
+- [ ] Crucigrama (generador en `core/generators/crossword.ts`)
+
+**Por cada actividad:** editor, player, defaults, registro, que se pueda exportar a HTML y textos ES/EN.
+
+**✅ Avance visible:** al terminar cada actividad, deploy y demo. Al cerrar la fase hay 7 tipos funcionando y exportables.
+
+> Drag & drop: probar primero con Pointer Events nativos. Usar una librería solo si la experiencia táctil lo exige.
+> Cada actividad con arrastre incluye desde su primera versión el modo "tocar para elegir, tocar para colocar". Resuelve táctil y teclado a la vez, y evita rehacer los players en la Fase 5.
+
+---
+
+### Fase 4 — Supabase: cuenta, nube y compartir (1–2 semanas)
+
+**Tareas**
+- [ ] Verificar la política de pausa por inactividad del free tier de Supabase: si pausa el proyecto, los links compartidos dejan de funcionar. Decidir cómo mantenerlo activo antes de publicar.
+- [ ] Proyecto de Supabase. Tabla `activities` (`id`, `owner_id`, `data jsonb`, `is_public`, timestamps).
+- [ ] RLS: el dueño hace CRUD; cualquiera puede leer si `is_public = true`.
+- [ ] Auth: magic link + Google (sin contraseñas que gestionar).
+- [ ] `SupabaseStorage` con la misma interfaz que `LocalStorage`.
+- [ ] Al iniciar sesión, ofrecer migrar las actividades locales a la nube.
+- [ ] Imágenes en Supabase Storage.
+- [ ] Compartir por link: `/play/:id`.
+- [ ] Embed alojado: `/embed/:id` (vista mínima) + `_headers` que permita iframes de cualquier origen solo en esa ruta.
+
+**✅ Avance visible:** creas una actividad en la laptop, la abres en el celular y compartes un link que cualquiera puede jugar.
+
+> Sin cuenta todo sigue funcionando como antes. La cuenta solo agrega persistencia en la nube y la opción de compartir.
+
+---
+
+### Fase 5 — Pulido de V1 (2–3 semanas)
+
+- [ ] Plantillas/temas visuales (variables CSS por tema y selector en el editor).
+- [ ] Versión imprimible (`@media print`, con hoja de respuestas opcional).
+- [ ] Importación: CSV para preguntas y pares, y JSON de la propia app.
+- [ ] Actividades bilingües: toggle de idioma dentro del player.
+- [ ] Revisión de accesibilidad: navegación con teclado, foco visible, `aria-*`, contraste. La alternativa al drag & drop ya viene de la Fase 3.
+- [ ] Landing simple que explique el proyecto + enlace al repo.
+
+**✅ Avance visible:** V1 pública y anunciable.
+
+---
+
+### Fase 6 — Apps móviles (1–2 semanas)
+
+- [ ] Capacitor sobre el build web.
+- [ ] Ajustes táctiles, safe areas e ícono/splash.
+- [ ] Deep links a `/play/:id`.
+- [ ] Builds de prueba (TestFlight / Play Console, pista interna).
+
+**✅ Avance visible:** la app instalada en tu teléfono, sincronizada con tu cuenta.
+
+---
+
+## 6. Política de tests (mínima útil)
+
+**Sí se prueba (Vitest):**
+- `validate.ts`: JSON válido e inválido por tipo.
+- Generadores: la sopa contiene todas las palabras; el crucigrama no tiene cruces inválidos.
+- `export.ts`: el HTML generado contiene el player y el JSON, y se puede parsear. Un título con `</script>` no rompe el archivo.
+- Migraciones de `schemaVersion` (cuando existan).
+
+**No se prueba automáticamente:** componentes de UI ni estilos. Se valida a mano en la demo de cada fase.
+
+**Checklist manual al cerrar cada fase:**
+- [ ] Funciona en Chrome, Firefox y Safari móvil.
+- [ ] Funciona en ES y EN.
+- [ ] El HTML exportado abre offline.
+- [ ] Sin errores en consola.
+
+---
+
+## 7. Flujo de trabajo
+
+- Ramas: `main` (producción) + `feat/<algo>`. Cada rama genera un preview en Cloudflare.
+- Commits: Conventional Commits en inglés (`feat:`, `fix:`, `chore:`).
+- Al cerrar cada fase: tag `v0.<fase>.0` y una nota corta en `CHANGELOG.md`.
+- Issues/milestones en GitHub: un milestone por fase.
+
+---
+
+## 8. Resumen de entregables por fase
+
+| Fase | Duración aprox. | Lo que puedes mostrar |
+|---|---|---|
+| 0 | 1–2 días | Sitio bilingüe publicado |
+| 1 | 1 semana | Opción múltiple: crear, jugar, guardar |
+| 2 | 1 semana | HTML descargable que funciona offline |
+| 3 | 2–4 semanas | 7 actividades, una demo por cada una |
+| 4 | 1–2 semanas | Cuenta, sincronización y compartir por link |
+| 5 | 2–3 semanas | V1 pública: temas, imprimible, importación, a11y |
+| 6 | 1–2 semanas | App móvil instalada |
+
+---
+
+## 9. Ideas para después de V1
+
+- Modos de juego en aula (proyectar + responder desde el celular).
+- Galería pública de actividades.
+- Más tipos: completar huecos, ordenar secuencias, línea de tiempo.
+- Estadísticas de intentos en actividades compartidas.
