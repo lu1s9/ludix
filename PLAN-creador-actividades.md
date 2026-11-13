@@ -237,15 +237,26 @@ Notas de implementación:
 ### Fase 4 — Supabase: cuenta, nube y compartir (1–2 semanas)
 
 **Tareas**
-- [ ] Verificar la política de pausa por inactividad del free tier de Supabase: si pausa el proyecto, los links compartidos dejan de funcionar. Decidir cómo mantenerlo activo antes de publicar.
-- [ ] Proyecto de Supabase. Tabla `activities` (`id`, `owner_id`, `data jsonb`, `is_public`, timestamps).
-- [ ] RLS: el dueño hace CRUD; cualquiera puede leer si `is_public = true`.
-- [ ] Auth: magic link + Google (sin contraseñas que gestionar).
-- [ ] `SupabaseStorage` con la misma interfaz que `LocalStorage`.
-- [ ] Al iniciar sesión, ofrecer migrar las actividades locales a la nube.
-- [ ] Imágenes en Supabase Storage.
-- [ ] Compartir por link: `/play/:id`.
-- [ ] Embed alojado: `/embed/:id` (vista mínima) + `_headers` que permita iframes de cualquier origen solo en esa ruta.
+- [x] Verificar la política de pausa por inactividad del free tier de Supabase. Confirmado: pausa tras 1 semana sin actividad (restaurable hasta 1 año). Se evita con un ping diario (`.github/workflows/keep-alive.yml`).
+- [x] Tabla `activities` (`id`, `owner_id`, `data jsonb`, `is_public`, timestamps) en `supabase/migrations/`.
+- [x] RLS: el dueño hace CRUD. Una actividad compartida solo se lee por su id, con la función `get_public_activity`; no se pueden listar ni enumerar.
+- [x] Auth: magic link. Google queda detrás de `VITE_AUTH_GOOGLE` hasta configurarlo en Supabase.
+- [x] `CloudStorage` (`src/cloud/storage.ts`) con la misma interfaz que el almacenamiento local.
+- [x] Al iniciar sesión, ofrecer migrar las actividades locales a la nube.
+- [x] Imágenes en Supabase Storage (bucket `activity-images`, una carpeta por cuenta).
+- [x] Compartir por link: `/play/:id`.
+- [x] Embed alojado: `/embed/:id` (vista mínima) + `_headers` que permite iframes solo en esa ruta.
+- [ ] Crear el proyecto de Supabase en la nube, aplicar la migración y poner las variables en Cloudflare y GitHub (pasos manuales, ver README).
+- [ ] Verificar en producción que `/embed/:id` se puede insertar y el resto del sitio no.
+- [ ] Configurar el inicio de sesión con Google (opcional).
+
+Notas de implementación:
+- Sin variables de Supabase la app funciona igual que antes: no aparece el inicio de sesión ni el panel de compartir.
+- Con sesión iniciada, "Mis actividades" muestra las de la cuenta; las del dispositivo se ofrecen para pasarlas.
+- Al guardar en la nube, las imágenes incrustadas se suben a Storage y el JSON guarda su URL. Al exportar a HTML se vuelven a incrustar, para que el archivo funcione sin conexión.
+- Límites por cuenta: 500 actividades, 300 KB por actividad, 1 MB por imagen.
+- `scripts/check-access.mjs` comprueba las reglas de acceso contra un Supabase local (38 casos). Conviene correrlo cada vez que cambie una migración.
+- Pendientes conocidos: las imágenes que dejan de usarse no se borran de Storage; Storage solo valida el tipo declarado del archivo, no su contenido; no hay cuota de almacenamiento por cuenta.
 
 **✅ Avance visible:** creas una actividad en la laptop, la abres en el celular y compartes un link que cualquiera puede jugar.
 

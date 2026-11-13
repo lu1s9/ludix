@@ -18,6 +18,28 @@ pnpm format   # format code with Prettier
 pnpm build    # type-check and build for production
 ```
 
+## Accounts and sharing (optional)
+
+Without any configuration the app keeps everything in the browser. Accounts,
+cloud storage and sharing by link turn on when the build has the settings of a
+[Supabase](https://supabase.com) project (see `.env.example`).
+
+Local development against a local Supabase (needs Docker):
+
+```sh
+pnpm dlx supabase start                      # starts it and applies supabase/migrations
+pnpm dlx supabase status -o env              # prints API_URL and ANON_KEY for .env.local
+eval "$(pnpm dlx supabase status -o env)" && node scripts/check-access.mjs   # checks the access rules
+```
+
+Sign-in emails sent locally are caught at http://127.0.0.1:54324.
+
+For a hosted project: apply `supabase/migrations` to it, add your site URL to the
+allowed redirect URLs in its Auth settings, and set `VITE_SUPABASE_URL` and
+`VITE_SUPABASE_ANON_KEY` in the hosting dashboard. The repository secrets
+`SUPABASE_URL` and `SUPABASE_ANON_KEY` let the daily keep-alive workflow stop a
+free project from being paused.
+
 ## License
 
 [AGPL-3.0-or-later](LICENSE), with an [additional permission](LICENSE-EXCEPTION.md)

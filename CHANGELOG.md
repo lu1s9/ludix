@@ -2,6 +2,13 @@
 
 One short note per phase. See `PLAN-creador-actividades.md` for the roadmap.
 
+## Unreleased — Phase 4: accounts, cloud and sharing
+
+- Optional accounts with a sign-in link by email; activities are saved to the cloud.
+- Activities on the device can be moved to the account after signing in.
+- Share by link (`/play/:id`) and hosted embed (`/embed/:id`).
+- Everything keeps working without an account or a configured backend.
+
 ## v0.3.0 — Phase 3: the remaining activities
 
 - Six new activity types: true or false, matching, memory game, grouping, word search and crossword.
