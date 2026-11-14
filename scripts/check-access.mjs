@@ -46,9 +46,9 @@ async function account(label) {
 
 const activity = (id = randomUUID()) => ({
   id,
-  schemaVersion: 1,
+  schemaVersion: 2,
   type: 'true-false',
-  title: 'Access check',
+  title: { en: 'Access check' },
   locales: ['en'],
   theme: 'default',
   content: { statements: [], shuffle: false },
@@ -80,7 +80,7 @@ try {
   check('rejects a row whose id differs from the activity id', Boolean(mismatched.error))
 
   const huge = activity()
-  huge.title = 'x'.repeat(400_000)
+  huge.title = { en: 'x'.repeat(400_000) }
   const oversized = await alice.client.from('activities').insert(row(alice.id, huge))
   check('rejects an oversized activity', Boolean(oversized.error))
 
@@ -93,7 +93,7 @@ try {
 
   const tamper = await bob.client
     .from('activities')
-    .update({ is_public: true, data: { ...mine.data, title: 'Hacked' } })
+    .update({ is_public: true, data: { ...mine.data, title: { en: 'Hacked' } } })
     .eq('id', mine.id)
     .select('id')
   check("another account cannot update someone's activity", (tamper.data?.length ?? 0) === 0)
@@ -113,7 +113,7 @@ try {
     'the activity is unchanged after those attempts',
     intact.data?.owner_id === alice.id &&
       intact.data.is_public === false &&
-      intact.data.data.title === 'Access check',
+      intact.data.data.title.en === 'Access check',
   )
 
   const giveAway = await alice.client
@@ -178,7 +178,7 @@ try {
   const resave = await alice.client.from('activities').upsert({
     id: mine.id,
     owner_id: alice.id,
-    data: { ...mine.data, title: 'Edited at the limit' },
+    data: { ...mine.data, title: { en: 'Edited at the limit' } },
   })
   check(
     'an account at the limit can still save its activities',

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { createActivity, resolveText } from './activity'
+import { createActivity, preferredLocale, resolveText } from './activity'
 import { validateActivity } from './validate'
 
 describe('createActivity', () => {
@@ -29,5 +29,19 @@ describe('resolveText', () => {
 
   it('returns an empty string when there is no text', () => {
     expect(resolveText({}, 'es')).toBe('')
+  })
+})
+
+describe('preferredLocale', () => {
+  it('uses the wanted language when the activity has it', () => {
+    expect(preferredLocale({ locales: ['es', 'en'] }, 'en')).toBe('en')
+    expect(preferredLocale({ locales: ['es', 'en'] }, 'en-US')).toBe('en')
+    expect(preferredLocale({ locales: ['es', 'en'] }, 'ES')).toBe('es')
+  })
+
+  it('falls back to the first language of the activity', () => {
+    expect(preferredLocale({ locales: ['en'] }, 'es')).toBe('en')
+    expect(preferredLocale({ locales: ['es', 'en'] }, 'fr-FR')).toBe('es')
+    expect(preferredLocale({ locales: ['es'] }, '')).toBe('es')
   })
 })

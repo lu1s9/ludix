@@ -18,7 +18,7 @@ export function createActivity<T extends ActivityType>(
     id: crypto.randomUUID(),
     schemaVersion: SCHEMA_VERSION,
     type,
-    title: '',
+    title: {},
     locales: [locale],
     theme: 'default',
     content,
@@ -30,4 +30,14 @@ export function createActivity<T extends ActivityType>(
 /** Text in the requested language, falling back to any language that has text. */
 export function resolveText(text: LocalizedText, locale: Locale): string {
   return text[locale] || Object.values(text).find(Boolean) || ''
+}
+
+/**
+ * The language to show an activity in: the wanted one (for example the
+ * language of the app or the browser) if the activity has it, otherwise its
+ * first language.
+ */
+export function preferredLocale(activity: Pick<Activity, 'locales'>, wanted: string): Locale {
+  const short = wanted.slice(0, 2).toLowerCase()
+  return activity.locales.find((locale) => locale === short) ?? activity.locales[0] ?? 'es'
 }

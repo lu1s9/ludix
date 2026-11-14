@@ -8,7 +8,7 @@ const player = { js: 'window.playerLoaded=true', css: '.player{color:red}' }
 function activity(overrides: Partial<Activity> = {}): Activity {
   return {
     ...createActivity('multiple-choice', { questions: [], shuffle: false }, 'en'),
-    title: 'Capitals',
+    title: { en: 'Capitals' },
     ...overrides,
   }
 }
@@ -33,7 +33,7 @@ describe('buildActivityHtml', () => {
   })
 
   it('embeds the activity so it parses back unchanged', () => {
-    const input = activity({ instructions: 'Pick one & only one' })
+    const input = activity({ instructions: { en: 'Pick one & only one' } })
     expect(embeddedActivity(buildActivityHtml(input, player))).toEqual(input)
   })
 
@@ -44,7 +44,7 @@ describe('buildActivityHtml', () => {
   })
 
   it('keeps user text containing </script> from closing the data element', () => {
-    const input = activity({ title: '</script><script>alert(1)</script>' })
+    const input = activity({ title: { en: '</script><script>alert(1)</script>' } })
     const html = buildActivityHtml(input, player)
     // Only the two real script elements may be closed.
     expect(html.match(/<\/script>/g)).toHaveLength(2)

@@ -23,7 +23,7 @@ beforeEach(() => {
 
 describe('IndexedDB storage', () => {
   it('returns a saved activity by id', async () => {
-    const saved = activity({ title: 'Capitals' })
+    const saved = activity({ title: { es: 'Capitals' } })
     await storage.save(saved)
     expect(await storage.get(saved.id)).toEqual(saved)
   })
@@ -33,17 +33,17 @@ describe('IndexedDB storage', () => {
   })
 
   it('replaces an activity saved again with the same id', async () => {
-    const saved = activity({ title: 'Before' })
+    const saved = activity({ title: { es: 'Before' } })
     await storage.save(saved)
-    await storage.save({ ...saved, title: 'After' })
-    expect((await storage.list()).map((item) => item.title)).toEqual(['After'])
+    await storage.save({ ...saved, title: { es: 'After' } })
+    expect((await storage.list()).map((item) => item.title.es)).toEqual(['After'])
   })
 
   it('lists activities with the most recently updated first', async () => {
-    await storage.save(activity({ title: 'Old', updatedAt: '2026-01-01T00:00:00.000Z' }))
-    await storage.save(activity({ title: 'New', updatedAt: '2026-03-01T00:00:00.000Z' }))
-    await storage.save(activity({ title: 'Middle', updatedAt: '2026-02-01T00:00:00.000Z' }))
-    expect((await storage.list()).map((item) => item.title)).toEqual(['New', 'Middle', 'Old'])
+    await storage.save(activity({ title: { es: 'Old' }, updatedAt: '2026-01-01T00:00:00.000Z' }))
+    await storage.save(activity({ title: { es: 'New' }, updatedAt: '2026-03-01T00:00:00.000Z' }))
+    await storage.save(activity({ title: { es: 'Middle' }, updatedAt: '2026-02-01T00:00:00.000Z' }))
+    expect((await storage.list()).map((item) => item.title.es)).toEqual(['New', 'Middle', 'Old'])
   })
 
   it('removes an activity', async () => {
@@ -55,13 +55,13 @@ describe('IndexedDB storage', () => {
   })
 
   it('keeps data across storage instances on the same database', async () => {
-    const saved = activity({ title: 'Persisted' })
+    const saved = activity({ title: { es: 'Persisted' } })
     await storage.save(saved)
     expect(await createIndexedDbStorage(databaseName).get(saved.id)).toEqual(saved)
   })
 
   it('skips records that are not valid activities', async () => {
-    const saved = activity({ title: 'Valid' })
+    const saved = activity({ title: { es: 'Valid' } })
     await storage.save(saved)
     await set('broken', { title: 'No shape' }, createStore(databaseName, 'activities'))
     expect(await storage.list()).toEqual([saved])

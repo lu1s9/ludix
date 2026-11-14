@@ -4,9 +4,9 @@ import { validateActivity } from './validate'
 function multipleChoice(overrides: Record<string, unknown> = {}) {
   return {
     id: '3f2b1c9e-8a4d-4e6f-9b1a-2c3d4e5f6a7b',
-    schemaVersion: 1,
+    schemaVersion: 2,
     type: 'multiple-choice',
-    title: 'Capitals',
+    title: { es: 'Capitales', en: 'Capitals' },
     locales: ['es', 'en'],
     theme: 'default',
     content: {
@@ -50,7 +50,7 @@ describe('validateActivity', () => {
   })
 
   it('rejects an unsupported schema version', () => {
-    expect(issuesOf(multipleChoice({ schemaVersion: 2 }))[0]).toMatch(/^schemaVersion: /)
+    expect(issuesOf(multipleChoice({ schemaVersion: 3 }))[0]).toMatch(/^schemaVersion: /)
   })
 
   it('rejects an activity with no locales', () => {

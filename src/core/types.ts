@@ -18,7 +18,7 @@ export type Locale = (typeof LOCALES)[number]
 export const THEME_IDS = ['default', 'ocean', 'forest', 'sunset', 'night'] as const
 export type ThemeId = (typeof THEME_IDS)[number]
 
-export const SCHEMA_VERSION = 1
+export const SCHEMA_VERSION = 2
 
 export type LocalizedText = Partial<Record<Locale, string>>
 
@@ -141,8 +141,8 @@ export interface Activity<T extends ActivityType = ActivityType> {
   /** Bump and add a migration whenever the format changes. */
   schemaVersion: typeof SCHEMA_VERSION
   type: T
-  title: string
-  instructions?: string
+  title: LocalizedText
+  instructions?: LocalizedText
   /** Languages the activity is written in; bilingual is ['es', 'en']. */
   locales: Locale[]
   theme: ThemeId

@@ -1,4 +1,5 @@
 import * as v from 'valibot'
+import { migrateActivity } from './migrate'
 import {
   ACTIVITY_TYPES,
   LOCALES,
@@ -118,8 +119,8 @@ const EnvelopeSchema = v.object({
   id: v.pipe(v.string(), v.uuid()),
   schemaVersion: v.literal(SCHEMA_VERSION),
   type: v.picklist(ACTIVITY_TYPES),
-  title: v.string(),
-  instructions: v.optional(v.string()),
+  title: LocalizedText,
+  instructions: v.optional(LocalizedText),
   locales: v.pipe(v.array(v.picklist(LOCALES)), v.minLength(1)),
   theme: v.picklist(THEME_IDS),
   content: v.unknown(),
@@ -138,7 +139,8 @@ function describeIssues(issues: v.BaseIssue<unknown>[], prefix = ''): string[] {
 
 /** Checks that unknown data (storage, import, network) is a well-formed activity. */
 export function validateActivity(input: unknown): ValidationResult {
-  const envelope = v.safeParse(EnvelopeSchema, input)
+  // Older formats are upgraded first, so the rest of the app sees only one.
+  const envelope = v.safeParse(EnvelopeSchema, migrateActivity(input))
   if (!envelope.success) {
     return { ok: false, issues: describeIssues(envelope.issues) }
   }

@@ -1,3 +1,4 @@
+import { resolveText } from './activity'
 import type { Activity, ActivityType } from './types'
 
 /** The compiled player for one activity type, as plain text. */
@@ -46,7 +47,7 @@ export function buildActivityHtml(activity: Activity, player: PlayerAssets): str
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${escapeHtml(activity.title)}</title>
+<title>${escapeHtml(resolveText(activity.title, locale))}</title>
 <style>body{margin:0;background:#f8fafc}${toInlineStyle(player.css)}</style>
 </head>
 <body>
