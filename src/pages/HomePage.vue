@@ -7,7 +7,7 @@ import { createActivity } from '@/core/activity'
 import type { ActivityType, Locale } from '@/core/types'
 import { activeStorage } from '@/session'
 
-const REPOSITORY_URL = 'https://github.com/lu1s9/creador-recursos-educativos'
+const REPOSITORY_URL = 'https://github.com/lu1s9/tada'
 
 const { t, locale } = useI18n()
 const router = useRouter()
