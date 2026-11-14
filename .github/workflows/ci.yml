@@ -15,9 +15,6 @@ concurrency:
 
 jobs:
   checks:
-    # GitHub Actions is free for public repositories. While this one is
-    # private the job is skipped rather than left failing.
-    if: github.event.repository.private == false
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -37,8 +34,7 @@ jobs:
 
   access-rules:
     # The database rules decide who can read and write what; check them
-    # against a real local Supabase whenever they or their client change.
-    if: github.event.repository.private == false
+    # against a real local Supabase.
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

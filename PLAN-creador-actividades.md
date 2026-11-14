@@ -275,7 +275,12 @@ Notas de implementación:
 - [x] Actividades bilingües: se escriben un idioma a la vez y el player tiene un selector de idioma.
 - [x] Revisión de accesibilidad: auditoría automática (Lighthouse 100 en inicio y en el editor de crucigrama), títulos de página, enlace "saltar al contenido", botones de quitar más grandes. La alternativa al drag & drop ya viene de la Fase 3.
 - [x] Landing simple que explica el proyecto + enlace al repo.
-- [ ] Hacer público el repo (el enlace de la portada da 404 mientras sea privado). Antes hay que limpiar del historial la carpeta `.atl` del primer commit.
+- [x] Paquete para contribuir: los idiomas se definen en un solo lugar (`LANGUAGES` en `src/core/types.ts`), `CONTRIBUTING.md` con las guías para agregar un idioma y un tipo de actividad, plantillas de issues y PR, `SECURITY.md`, CI y README con capturas.
+- [ ] Hacer público el repo (el enlace de la portada da 404 mientras sea privado). Pasos, en orden:
+  1. Limpiar del historial la carpeta `.atl` del primer commit (reescribe el historial y requiere force push).
+  2. Revisar el texto de `LICENSE-EXCEPTION.md`.
+  3. Cambiar la visibilidad del repo.
+  4. Activar el CI, que está desactivado porque Actions no arranca en repos privados de la cuenta: `gh workflow enable ci.yml`. Nunca corrió, así que hay que revisar su primera ejecución.
 - [ ] Prueba manual con lector de pantalla y solo teclado en los siete players.
 
 Notas de implementación:
