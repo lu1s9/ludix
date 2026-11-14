@@ -254,7 +254,7 @@ function cellLabel(cellKey: string): string {
 }
 
 .cw-cell.is-active-word {
-  background: #e0e7ff;
+  background: var(--player-accent-soft);
 }
 
 .cw-cell.is-wrong {
@@ -328,7 +328,7 @@ function cellLabel(cellKey: string): string {
 }
 
 .cw-clue.is-active {
-  background: #e0e7ff;
+  background: var(--player-accent-soft);
 }
 
 .cw-clue:focus-visible {

@@ -15,7 +15,7 @@ export type ActivityType = (typeof ACTIVITY_TYPES)[number]
 export const LOCALES = ['es', 'en'] as const
 export type Locale = (typeof LOCALES)[number]
 
-export const THEME_IDS = ['default'] as const
+export const THEME_IDS = ['default', 'ocean', 'forest', 'sunset', 'night'] as const
 export type ThemeId = (typeof THEME_IDS)[number]
 
 export const SCHEMA_VERSION = 1

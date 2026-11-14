@@ -45,7 +45,15 @@
     "preview": "Preview",
     "saving": "Saving…",
     "saved": "Saved",
-    "error": "Could not save"
+    "error": "Could not save",
+    "theme": "Theme"
+  },
+  "themes": {
+    "default": "Classic",
+    "ocean": "Ocean",
+    "forest": "Forest",
+    "sunset": "Sunset",
+    "night": "Night"
   },
   "login": {
     "title": "Sign in",

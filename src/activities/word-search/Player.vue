@@ -234,7 +234,7 @@ function onKeydown(event: KeyboardEvent, cell: Cell) {
   border: 0;
   border-radius: 0.25rem;
   color: inherit;
-  background: #f1f5f9;
+  background: var(--player-soft);
   font: inherit;
   font-size: clamp(0.75rem, 2.6vw, 1.125rem);
   font-weight: 600;
@@ -252,7 +252,7 @@ function onKeydown(event: KeyboardEvent, cell: Cell) {
 }
 
 .ws-cell.is-selected {
-  color: #fff;
+  color: var(--player-on-accent);
   background: var(--player-accent);
 }
 

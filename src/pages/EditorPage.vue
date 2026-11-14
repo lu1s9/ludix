@@ -5,7 +5,7 @@ import { registry } from '@/activities/registry'
 import ExportPanel from '@/components/ExportPanel.vue'
 import SharePanel from '@/components/SharePanel.vue'
 import type { ActivityStorage } from '@/core/storage'
-import type { Activity } from '@/core/types'
+import { THEME_IDS, type Activity } from '@/core/types'
 import PlayerShell from '@/player/PlayerShell.vue'
 import { activeStorage } from '@/session'
 
@@ -165,6 +165,14 @@ const tabClass =
               :class="[inputClass, 'mt-1']"
               :placeholder="t('editor.instructionsPlaceholder')"
             />
+          </div>
+          <div class="flex items-center gap-3">
+            <label for="activity-theme" class="font-semibold">{{ t('editor.theme') }}</label>
+            <select id="activity-theme" v-model="activity.theme" :class="[inputClass, 'w-auto']">
+              <option v-for="theme in THEME_IDS" :key="theme" :value="theme">
+                {{ t(`themes.${theme}`) }}
+              </option>
+            </select>
           </div>
         </div>
         <component

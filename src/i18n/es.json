@@ -45,7 +45,15 @@
     "preview": "Vista previa",
     "saving": "Guardando…",
     "saved": "Guardado",
-    "error": "No se pudo guardar"
+    "error": "No se pudo guardar",
+    "theme": "Tema"
+  },
+  "themes": {
+    "default": "Clásico",
+    "ocean": "Océano",
+    "forest": "Bosque",
+    "sunset": "Atardecer",
+    "night": "Noche"
   },
   "login": {
     "title": "Iniciar sesión",

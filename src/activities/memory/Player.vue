@@ -129,7 +129,7 @@ function flip(card: { key: string; pairId: string }) {
   padding: 0.375rem;
   border: 2px solid var(--player-accent);
   border-radius: 0.5rem;
-  color: #fff;
+  color: var(--player-on-accent);
   background: var(--player-accent);
   font: inherit;
   font-weight: 600;
