@@ -2,6 +2,15 @@
 
 One short note per phase. See `PLAN-creador-actividades.md` for the roadmap.
 
+## v0.5.0 — Phase 5: polish for V1
+
+- Five visual themes.
+- Bilingual activities, with a language switch in the player.
+- Import from a spreadsheet or CSV file, and from JSON; download as JSON.
+- Printable worksheets with an optional answer sheet.
+- Home page explaining the project; page titles, skip link and other accessibility fixes.
+- Stored format version 2 (title and instructions per language), with automatic upgrade of older activities.
+
 ## v0.4.0 — Phase 4: accounts, cloud and sharing
 
 - Optional accounts with a sign-in link by email; activities are saved to the cloud.

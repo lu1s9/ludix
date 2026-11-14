@@ -269,12 +269,20 @@ Notas de implementación:
 
 ### Fase 5 — Pulido de V1 (2–3 semanas)
 
-- [ ] Plantillas/temas visuales (variables CSS por tema y selector en el editor).
-- [ ] Versión imprimible (`@media print`, con hoja de respuestas opcional).
-- [ ] Importación: CSV para preguntas y pares, y JSON de la propia app.
-- [ ] Actividades bilingües: toggle de idioma dentro del player.
-- [ ] Revisión de accesibilidad: navegación con teclado, foco visible, `aria-*`, contraste. La alternativa al drag & drop ya viene de la Fase 3.
-- [ ] Landing simple que explique el proyecto + enlace al repo.
+- [x] Plantillas/temas visuales: cinco temas con variables CSS y selector en el editor.
+- [x] Versión imprimible (`/print/:id`), con hoja de respuestas opcional en página aparte.
+- [x] Importación: filas pegadas desde una hoja de cálculo o archivo CSV para los siete tipos, y JSON de la propia app. También se puede descargar una actividad como JSON.
+- [x] Actividades bilingües: se escriben un idioma a la vez y el player tiene un selector de idioma.
+- [x] Revisión de accesibilidad: auditoría automática (Lighthouse 100 en inicio y en el editor de crucigrama), títulos de página, enlace "saltar al contenido", botones de quitar más grandes. La alternativa al drag & drop ya viene de la Fase 3.
+- [x] Landing simple que explica el proyecto + enlace al repo.
+- [ ] Hacer público el repo (el enlace de la portada da 404 mientras sea privado). Antes hay que limpiar del historial la carpeta `.atl` del primer commit.
+- [ ] Prueba manual con lector de pantalla y solo teclado en los siete players.
+
+Notas de implementación:
+- El formato guardado pasó a la versión 2: `title` e `instructions` ahora tienen un texto por idioma. `src/core/migrate.ts` actualiza las actividades antiguas al leerlas; no se reescribe nada hasta el siguiente guardado.
+- Al importar un JSON se crea una copia con id nuevo y se descartan las imágenes que apunten a otros servidores.
+- En CSV, verdadero/falso acepta V, F, verdadero, falso, sí, no, true, false; una fila con otro valor se omite en lugar de adivinar.
+- La hoja impresa ignora la opción de mezclar: respeta el orden en que se escribió.
 
 **✅ Avance visible:** V1 pública y anunciable.
 
