@@ -249,7 +249,7 @@ Notas de implementación:
 - [x] Crear el proyecto de Supabase en la nube, aplicar la migración y poner las variables en Cloudflare y GitHub. Verificado desde fuera: la función responde, la tabla rechaza a visitantes y producción usa la publishable key.
 - [x] Ping diario con un Worker de Cloudflare (`workers/keep-alive`), desplegado con cron `17 6 * * *` (UTC). Reemplaza al GitHub Action, que no arrancaba por un bloqueo de facturación de Actions en la cuenta.
 - [ ] Confirmar en el dashboard de Cloudflare que la primera ejecución programada del Worker terminó bien.
-- [ ] Probar en producción el flujo real: entrar con el enlace del correo, guardar, compartir y abrir el link en otro dispositivo.
+- [x] Probar en producción el flujo real: entrar con el enlace del correo, pasar las actividades del dispositivo a la cuenta, compartir y jugar el link en el celular sin sesión.
 - [x] Verificar en producción los encabezados: todo responde `X-Frame-Options: DENY` salvo `/embed/*`.
 - [ ] Configurar el inicio de sesión con Google (opcional).
 
