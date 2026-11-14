@@ -8,7 +8,7 @@ import ExportPanel from '@/components/ExportPanel.vue'
 import LocalizedInput from '@/components/LocalizedInput.vue'
 import SharePanel from '@/components/SharePanel.vue'
 import type { ActivityStorage } from '@/core/storage'
-import { LOCALES, THEME_IDS, type Activity, type Locale } from '@/core/types'
+import { LANGUAGES, LOCALES, THEME_IDS, type Activity, type Locale } from '@/core/types'
 import PlayerShell from '@/player/PlayerShell.vue'
 import { activeStorage } from '@/session'
 
@@ -183,7 +183,7 @@ const tabClass =
                 :checked="activity.locales.includes(language)"
                 @change="toggleLanguage(language, $event)"
               />
-              {{ t(`languages.${language}`) }}
+              {{ LANGUAGES[language] }}
             </label>
           </fieldset>
           <div
@@ -200,7 +200,7 @@ const tabClass =
               :aria-pressed="locale === language"
               @click="editing = language"
             >
-              {{ t('editor.writingLanguage', { language: t(`languages.${language}`) }) }}
+              {{ LANGUAGES[language] }}
             </button>
           </div>
           <div>

@@ -21,14 +21,11 @@ const Step = v.picklist([-1, 0, 1])
 // An embedded image or a web address; nothing else can be an image source.
 const Image = v.optional(v.pipe(v.string(), v.regex(/^(data:image\/|https?:\/\/|$)/)))
 
-const LocalizedText = v.strictObject({
-  es: v.optional(v.string()),
-  en: v.optional(v.string()),
-})
-
-/** One optional value per supported language. */
+/** One optional value per supported language, and no other keys. */
 const perLocale = <T extends v.GenericSchema>(schema: T) =>
-  v.strictObject({ es: v.optional(schema), en: v.optional(schema) })
+  v.strictObject(Object.fromEntries(LOCALES.map((locale) => [locale, v.optional(schema)])))
+
+const LocalizedText = perLocale(v.string())
 
 const MultipleChoiceContent = v.object({
   questions: v.array(

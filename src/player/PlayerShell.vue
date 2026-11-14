@@ -4,7 +4,7 @@
 // Follows the player rules: props only, nothing from the app.
 import { computed, ref, watch, type Component } from 'vue'
 import { resolveText } from '@/core/activity'
-import { LOCALES, type Activity, type Locale } from '@/core/types'
+import { LANGUAGES, LOCALES, type Activity, type Locale } from '@/core/types'
 import { playerStrings } from './strings'
 
 const props = defineProps<{
@@ -46,7 +46,7 @@ const strings = computed(() => playerStrings[current.value])
         :lang="language"
         @click="chosen = language"
       >
-        {{ playerStrings[language].languageName }}
+        {{ LANGUAGES[language] }}
       </button>
     </div>
     <h1 v-if="resolveText(activity.title, current)" class="player-title">

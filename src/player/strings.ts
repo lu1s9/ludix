@@ -4,8 +4,6 @@ import type { Locale } from '@/core/types'
 // exported HTML files, where the app and its dependencies do not exist.
 
 export interface PlayerStrings {
-  /** Name of this language, written in itself. */
-  languageName: string
   language: string
   check: string
   next: string
@@ -44,7 +42,6 @@ export interface PlayerStrings {
 
 export const playerStrings: Record<Locale, PlayerStrings> = {
   es: {
-    languageName: 'Español',
     language: 'Idioma',
     check: 'Comprobar',
     next: 'Siguiente',
@@ -74,7 +71,6 @@ export const playerStrings: Record<Locale, PlayerStrings> = {
     down: 'Verticales',
   },
   en: {
-    languageName: 'English',
     language: 'Language',
     check: 'Check',
     next: 'Next',

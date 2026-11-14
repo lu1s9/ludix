@@ -12,8 +12,17 @@ export const ACTIVITY_TYPES = [
 ] as const
 export type ActivityType = (typeof ACTIVITY_TYPES)[number]
 
-export const LOCALES = ['es', 'en'] as const
-export type Locale = (typeof LOCALES)[number]
+/**
+ * Every language the app and the activities can be written in, with the
+ * name each language gives itself. Adding a language starts here; the steps
+ * are in CONTRIBUTING.md.
+ */
+export const LANGUAGES = {
+  es: 'Español',
+  en: 'English',
+} as const
+export type Locale = keyof typeof LANGUAGES
+export const LOCALES = Object.keys(LANGUAGES) as Locale[]
 
 export const THEME_IDS = ['default', 'ocean', 'forest', 'sunset', 'night'] as const
 export type ThemeId = (typeof THEME_IDS)[number]

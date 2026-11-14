@@ -88,8 +88,7 @@
     "error": "Could not save",
     "theme": "Theme",
     "languages": "Languages",
-    "writingIn": "Language you are writing",
-    "writingLanguage": "Write in {language}"
+    "writingIn": "Language you are writing"
   },
   "themes": {
     "default": "Classic",
@@ -97,10 +96,6 @@
     "forest": "Forest",
     "sunset": "Sunset",
     "night": "Night"
-  },
-  "languages": {
-    "es": "Spanish",
-    "en": "English"
   },
   "login": {
     "title": "Sign in",

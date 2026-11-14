@@ -4,7 +4,7 @@ import { useI18n } from 'vue-i18n'
 import { checkboxClass, inputClass } from '@/components/editorStyles'
 import PrintSheet from '@/components/PrintSheet.vue'
 import { preferredLocale } from '@/core/activity'
-import type { Activity, Locale } from '@/core/types'
+import { LANGUAGES, type Activity, type Locale } from '@/core/types'
 import { findPlayable } from '@/session'
 
 const props = defineProps<{ id: string }>()
@@ -48,7 +48,7 @@ const print = () => window.print()
         {{ t('print.language') }}
         <select v-model="locale" :class="[inputClass, 'w-auto']">
           <option v-for="item in activity.locales" :key="item" :value="item">
-            {{ t(`languages.${item}`) }}
+            {{ LANGUAGES[item] }}
           </option>
         </select>
       </label>

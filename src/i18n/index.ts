@@ -1,7 +1,18 @@
 import { createI18n } from 'vue-i18n'
 import { LOCALES, type Locale } from '@/core/types'
-import en from './en.json'
-import es from './es.json'
+
+/** The texts of one language: nested groups of strings. */
+type LocaleMessage = { [key: string]: string | LocaleMessage }
+
+// One file per language, named after its code (es.json, en.json…). They are
+// picked up automatically: a new language needs no change here.
+const files = import.meta.glob<LocaleMessage>('./*.json', {
+  eager: true,
+  import: 'default',
+})
+const messages = Object.fromEntries(
+  LOCALES.map((locale) => [locale, files[`./${locale}.json`] ?? {}]),
+) as Record<Locale, LocaleMessage>
 
 const STORAGE_KEY = 'locale'
 const DEFAULT_LOCALE: Locale = 'es'
@@ -26,7 +37,8 @@ export const i18n = createI18n({
   legacy: false,
   locale: detectLocale(),
   fallbackLocale: DEFAULT_LOCALE,
-  messages: { es, en },
+  // Texts missing from a translation fall back to the default language.
+  messages,
 })
 
 export function setLocale(locale: Locale): void {
