@@ -277,7 +277,7 @@ Notas de implementación:
 - [x] Landing simple que explica el proyecto + enlace al repo.
 - [x] Paquete para contribuir: los idiomas se definen en un solo lugar (`LANGUAGES` en `src/core/types.ts`), `CONTRIBUTING.md` con las guías para agregar un idioma y un tipo de actividad, plantillas de issues y PR, `SECURITY.md`, CI y README con capturas.
 - [ ] Hacer público el repo (el enlace de la portada da 404 mientras sea privado). Pasos, en orden:
-  1. Limpiar del historial la carpeta `.atl` del primer commit (reescribe el historial y requiere force push).
+  1. ~~Limpiar del historial la carpeta `.atl` del primer commit.~~ Hecho: historial reescrito sin `.atl` y con el correo anónimo de GitHub como autor. Los commits anteriores pueden seguir accesibles en GitHub por su identificador hasta que GitHub los purgue.
   2. Revisar el texto de `LICENSE-EXCEPTION.md`.
   3. Cambiar la visibilidad del repo.
   4. Activar el CI, que está desactivado porque Actions no arranca en repos privados de la cuenta: `gh workflow enable ci.yml`. Nunca corrió, así que hay que revisar su primera ejecución.
