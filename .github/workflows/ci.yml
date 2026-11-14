@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    # GitHub Actions is free for public repositories. While this one is
+    # private the job is skipped rather than left failing.
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 12
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec prettier --check .
+      - run: pnpm lint
+      - run: pnpm test
+      - run: pnpm build
+
+  access-rules:
+    # The database rules decide who can read and write what; check them
+    # against a real local Supabase whenever they or their client change.
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 12
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Start a local Supabase
+        run: pnpm dlx supabase@latest start -x realtime,studio,imgproxy,edge-runtime,logflare,vector,supavisor,postgres-meta
+      - name: Check the access rules
+        run: |
+          eval "$(pnpm dlx supabase@latest status -o env)"
+          export API_URL ANON_KEY SERVICE_ROLE_KEY
+          node scripts/check-access.mjs
