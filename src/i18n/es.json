@@ -46,7 +46,10 @@
     "saving": "Guardando…",
     "saved": "Guardado",
     "error": "No se pudo guardar",
-    "theme": "Tema"
+    "theme": "Tema",
+    "languages": "Idiomas",
+    "writingIn": "Idioma que estás escribiendo",
+    "writingLanguage": "Escribir en {language}"
   },
   "themes": {
     "default": "Clásico",
@@ -54,6 +57,10 @@
     "forest": "Bosque",
     "sunset": "Atardecer",
     "night": "Noche"
+  },
+  "languages": {
+    "es": "Español",
+    "en": "Inglés"
   },
   "login": {
     "title": "Iniciar sesión",

@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { buildActivityHtml, buildEmbedCode, exportFileName, fetchPlayerAssets } from '@/core/export'
+import { resolveText } from '@/core/activity'
 import { isRemoteImage, mapImages } from '@/core/imageRefs'
 import type { Activity } from '@/core/types'
 
@@ -13,8 +14,10 @@ const embedOpen = ref(false)
 const hostedUrl = ref('')
 const copied = ref(false)
 
+const title = computed(() => resolveText(props.activity.title, props.activity.locales[0]))
+
 const embedCode = computed(() =>
-  buildEmbedCode(hostedUrl.value || t('export.urlPlaceholder'), props.activity.title),
+  buildEmbedCode(hostedUrl.value || t('export.urlPlaceholder'), title.value),
 )
 
 /** Downloads a remote image and returns it as a data URI. */
@@ -45,7 +48,7 @@ async function download() {
     const url = URL.createObjectURL(new Blob([html], { type: 'text/html' }))
     const link = document.createElement('a')
     link.href = url
-    link.download = exportFileName(props.activity.title)
+    link.download = exportFileName(title.value)
     link.click()
     URL.revokeObjectURL(url)
     downloadState.value = 'idle'

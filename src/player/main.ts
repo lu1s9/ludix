@@ -3,6 +3,7 @@
 // `virtual:activity-player` at that type's Player.vue.
 import { createApp } from 'vue'
 import Player from 'virtual:activity-player'
+import { preferredLocale } from '@/core/activity'
 import { ACTIVITY_DATA_ID } from '@/core/export'
 import type { Activity } from '@/core/types'
 import PlayerShell from './PlayerShell.vue'
@@ -12,7 +13,8 @@ if (data?.textContent) {
   const activity: Activity = JSON.parse(data.textContent)
   createApp(PlayerShell, {
     activity,
-    locale: activity.locales[0] ?? 'es',
+    // Starts in the reader's language when the activity is written in it.
+    locale: preferredLocale(activity, navigator.language),
     player: Player,
   }).mount('#app')
 }

@@ -2,7 +2,8 @@
 import { onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { iconOf } from '@/activities/catalog'
-import type { Activity } from '@/core/types'
+import { resolveText } from '@/core/activity'
+import type { Activity, Locale } from '@/core/types'
 import { activeStorage, cloudStorage, deviceStorage, user } from '@/session'
 
 const { t, locale } = useI18n()
@@ -12,6 +13,11 @@ const failed = ref(false)
 /** Activities still on this device while signed in to an account. */
 const onDevice = ref<Activity[]>([])
 const moveState = ref<'idle' | 'working' | 'error'>('idle')
+
+/** The title in the app's language, or in whichever language it was written. */
+function titleOf(activity: Activity): string {
+  return resolveText(activity.title, locale.value as Locale) || t('common.untitled')
+}
 
 async function load() {
   failed.value = false
@@ -24,7 +30,7 @@ async function load() {
 }
 
 async function remove(activity: Activity) {
-  const title = activity.title || t('common.untitled')
+  const title = titleOf(activity)
   if (!window.confirm(t('library.confirmDelete', { title }))) return
   await (await activeStorage()).remove(activity.id)
   await load()
@@ -107,7 +113,7 @@ const actionClass =
       <div class="flex min-w-0 items-center gap-3">
         <span class="text-2xl" aria-hidden="true">{{ iconOf(activity.type) }}</span>
         <div class="min-w-0">
-          <p class="truncate font-semibold">{{ activity.title || t('common.untitled') }}</p>
+          <p class="truncate font-semibold">{{ titleOf(activity) }}</p>
           <p class="text-sm text-slate-500">
             {{ t(`activityTypes.${activity.type}.label`) }} ·
             {{ t('library.updated', { date: formatDate(activity.updatedAt) }) }}

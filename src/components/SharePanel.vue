@@ -3,6 +3,7 @@
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { cloudEnabled } from '@/cloud/client'
+import { resolveText } from '@/core/activity'
 import { buildEmbedCode } from '@/core/export'
 import type { Activity } from '@/core/types'
 import { cloudStorage } from '@/session'
@@ -18,7 +19,10 @@ const copied = ref<'link' | 'embed'>()
 const origin = window.location.origin
 const link = computed(() => `${origin}/play/${props.activity.id}`)
 const embedCode = computed(() =>
-  buildEmbedCode(`${origin}/embed/${props.activity.id}`, props.activity.title),
+  buildEmbedCode(
+    `${origin}/embed/${props.activity.id}`,
+    resolveText(props.activity.title, props.activity.locales[0]),
+  ),
 )
 
 async function load() {

@@ -2,6 +2,7 @@
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { registry } from '@/activities/registry'
+import { preferredLocale } from '@/core/activity'
 import type { Activity } from '@/core/types'
 import PlayerShell from '@/player/PlayerShell.vue'
 import { activeStorage, findPlayable } from '@/session'
@@ -11,7 +12,7 @@ const props = defineProps<{
   /** Embedded in another site: only the activity, no navigation. */
   bare?: boolean
 }>()
-const { t } = useI18n()
+const { t, locale } = useI18n()
 
 const activity = ref<Activity>()
 const loadState = ref<'loading' | 'ready' | 'missing'>('loading')
@@ -46,7 +47,7 @@ onMounted(async () => {
   <PlayerShell
     v-else-if="bare"
     :activity="activity"
-    :locale="activity.locales[0]"
+    :locale="preferredLocale(activity, locale)"
     :player="definition.Player"
   />
 
@@ -63,7 +64,11 @@ onMounted(async () => {
       </RouterLink>
     </div>
     <div class="mx-auto mt-4 max-w-2xl overflow-hidden rounded-xl border border-slate-200">
-      <PlayerShell :activity="activity" :locale="activity.locales[0]" :player="definition.Player" />
+      <PlayerShell
+        :activity="activity"
+        :locale="preferredLocale(activity, locale)"
+        :player="definition.Player"
+      />
     </div>
   </div>
 </template>

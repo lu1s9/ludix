@@ -46,7 +46,10 @@
     "saving": "Saving…",
     "saved": "Saved",
     "error": "Could not save",
-    "theme": "Theme"
+    "theme": "Theme",
+    "languages": "Languages",
+    "writingIn": "Language you are writing",
+    "writingLanguage": "Write in {language}"
   },
   "themes": {
     "default": "Classic",
@@ -54,6 +57,10 @@
     "forest": "Forest",
     "sunset": "Sunset",
     "night": "Night"
+  },
+  "languages": {
+    "es": "Spanish",
+    "en": "English"
   },
   "login": {
     "title": "Sign in",

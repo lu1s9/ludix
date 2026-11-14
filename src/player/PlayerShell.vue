@@ -1,28 +1,64 @@
 <script setup lang="ts">
-// Frame shared by every activity type: title, instructions and the type's
-// own player. Follows the player rules: props only, nothing from the app.
-import type { Component } from 'vue'
-import type { Activity, Locale } from '@/core/types'
+// Frame shared by every activity type: title, instructions, the language
+// switch of bilingual activities and the type's own player.
+// Follows the player rules: props only, nothing from the app.
+import { computed, ref, watch, type Component } from 'vue'
+import { resolveText } from '@/core/activity'
+import { LOCALES, type Activity, type Locale } from '@/core/types'
 import { playerStrings } from './strings'
 
-defineProps<{
+const props = defineProps<{
   activity: Activity
+  /** Language to start in. A bilingual activity lets the player switch. */
   locale: Locale
   /** The Player component for this activity's type. */
   player: Component
 }>()
+
+const languages = computed(() => LOCALES.filter((item) => props.activity.locales.includes(item)))
+const chosen = ref(props.locale)
+watch(
+  () => props.locale,
+  (next) => (chosen.value = next),
+)
+/** Never a language the activity does not have. */
+const current = computed(() =>
+  languages.value.includes(chosen.value) ? chosen.value : (languages.value[0] ?? props.locale),
+)
+const strings = computed(() => playerStrings[current.value])
 </script>
 
 <template>
-  <article class="player-shell" :lang="locale" :data-theme="activity.theme">
-    <h1 v-if="activity.title" class="player-title">{{ activity.title }}</h1>
-    <p v-if="activity.instructions" class="player-instructions">{{ activity.instructions }}</p>
-    <component
-      :is="player"
-      :activity="activity"
-      :locale="locale"
-      :strings="playerStrings[locale]"
-    />
+  <article class="player-shell" :lang="current" :data-theme="activity.theme">
+    <div
+      v-if="languages.length > 1"
+      class="player-languages"
+      role="group"
+      :aria-label="strings.language"
+    >
+      <button
+        v-for="language in languages"
+        :key="language"
+        type="button"
+        class="player-language"
+        :class="{ 'is-current': language === current }"
+        :aria-pressed="language === current"
+        :lang="language"
+        @click="chosen = language"
+      >
+        {{ playerStrings[language].languageName }}
+      </button>
+    </div>
+    <h1 v-if="resolveText(activity.title, current)" class="player-title">
+      {{ resolveText(activity.title, current) }}
+    </h1>
+    <p
+      v-if="activity.instructions && resolveText(activity.instructions, current)"
+      class="player-instructions"
+    >
+      {{ resolveText(activity.instructions, current) }}
+    </p>
+    <component :is="player" :activity="activity" :locale="current" :strings="strings" />
   </article>
 </template>
 
@@ -92,6 +128,36 @@ defineProps<{
   --player-on-accent: #0f172a;
   --player-soft: #1e293b;
   --player-accent-soft: #3730a3;
+}
+
+.player-languages {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.player-language {
+  padding: 0.25rem 0.625rem;
+  border: 2px solid var(--player-border);
+  border-radius: 999px;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.player-language.is-current {
+  border-color: var(--player-accent);
+  color: var(--player-on-accent);
+  background: var(--player-accent);
+}
+
+.player-language:focus-visible {
+  outline: 2px solid var(--player-accent);
+  outline-offset: 2px;
 }
 
 .player-title {

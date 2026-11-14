@@ -2,10 +2,12 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { registry } from '@/activities/registry'
+import { checkboxClass } from '@/components/editorStyles'
 import ExportPanel from '@/components/ExportPanel.vue'
+import LocalizedInput from '@/components/LocalizedInput.vue'
 import SharePanel from '@/components/SharePanel.vue'
 import type { ActivityStorage } from '@/core/storage'
-import { THEME_IDS, type Activity } from '@/core/types'
+import { LOCALES, THEME_IDS, type Activity, type Locale } from '@/core/types'
 import PlayerShell from '@/player/PlayerShell.vue'
 import { activeStorage } from '@/session'
 
@@ -21,8 +23,28 @@ const saveState = ref<'saved' | 'saving' | 'error'>('saved')
 const panel = ref<'edit' | 'preview'>('edit')
 
 const definition = computed(() => activity.value && registry[activity.value.type])
-// Until bilingual editing exists, an activity is written in its first language.
-const locale = computed(() => activity.value?.locales[0] ?? 'es')
+/** The language being written. A bilingual activity is edited one language at a time. */
+const editing = ref<Locale>('es')
+const locale = computed<Locale>(() =>
+  activity.value?.locales.includes(editing.value)
+    ? editing.value
+    : (activity.value?.locales[0] ?? 'es'),
+)
+
+function toggleLanguage(language: Locale, event: Event) {
+  if (!activity.value) return
+  const wanted = (event.target as HTMLInputElement).checked
+  const next = LOCALES.filter((item) =>
+    item === language ? wanted : activity.value?.locales.includes(item),
+  )
+  // An activity always has at least one language.
+  if (next.length === 0) {
+    ;(event.target as HTMLInputElement).checked = true
+    return
+  }
+  activity.value.locales = next
+  if (wanted) editing.value = language
+}
 
 // Where this activity was loaded from. Edits go back there even if the
 // person signs out meanwhile, so account data never lands on the device.
@@ -75,6 +97,7 @@ onMounted(async () => {
     return
   }
   activity.value = found
+  editing.value = found.locales[0]
   loadState.value = 'ready'
   // Start tracking after the load itself has been processed, so opening
   // an activity does not count as an edit.
@@ -144,13 +167,42 @@ const tabClass =
     <div class="mt-4 grid gap-6 lg:grid-cols-2">
       <section :class="{ 'hidden lg:block': panel !== 'edit' }">
         <div class="space-y-4 rounded-xl border border-slate-200 bg-white p-4">
+          <fieldset class="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <legend class="float-left mr-4 font-semibold">{{ t('editor.languages') }}</legend>
+            <label v-for="language in LOCALES" :key="language" class="flex items-center gap-2">
+              <input
+                type="checkbox"
+                :class="checkboxClass"
+                :checked="activity.locales.includes(language)"
+                @change="toggleLanguage(language, $event)"
+              />
+              {{ t(`languages.${language}`) }}
+            </label>
+          </fieldset>
+          <div
+            v-if="activity.locales.length > 1"
+            class="flex gap-1 rounded-lg bg-slate-200 p-1"
+            role="group"
+            :aria-label="t('editor.writingIn')"
+          >
+            <button
+              v-for="language in activity.locales"
+              :key="language"
+              type="button"
+              :class="[tabClass, locale === language ? 'bg-white shadow-sm' : 'text-slate-600']"
+              :aria-pressed="locale === language"
+              @click="editing = language"
+            >
+              {{ t('editor.writingLanguage', { language: t(`languages.${language}`) }) }}
+            </button>
+          </div>
           <div>
             <label for="activity-title" class="font-semibold">{{ t('editor.title') }}</label>
-            <input
+            <LocalizedInput
               id="activity-title"
               v-model="activity.title"
-              type="text"
-              :class="[inputClass, 'mt-1']"
+              :locale="locale"
+              class="mt-1"
               :placeholder="t('editor.titlePlaceholder')"
             />
           </div>
@@ -158,12 +210,14 @@ const tabClass =
             <label for="activity-instructions" class="font-semibold">
               {{ t('editor.instructions') }}
             </label>
-            <textarea
+            <LocalizedInput
               id="activity-instructions"
-              v-model="activity.instructions"
-              rows="2"
-              :class="[inputClass, 'mt-1']"
+              :model-value="activity.instructions ?? {}"
+              :locale="locale"
+              multiline
+              class="mt-1"
               :placeholder="t('editor.instructionsPlaceholder')"
+              @update:model-value="activity.instructions = $event"
             />
           </div>
           <div class="flex items-center gap-3">
@@ -177,6 +231,7 @@ const tabClass =
         </div>
         <component
           :is="definition.Editor"
+          :key="locale"
           v-model="activity.content"
           :locale="locale"
           class="mt-6"
