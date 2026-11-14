@@ -2,11 +2,14 @@
 import { onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { iconOf } from '@/activities/catalog'
+import { useRouter } from 'vue-router'
 import { resolveText } from '@/core/activity'
+import { importActivityJson } from '@/core/importJson'
 import type { Activity, Locale } from '@/core/types'
 import { activeStorage, cloudStorage, deviceStorage, user } from '@/session'
 
 const { t, locale } = useI18n()
+const router = useRouter()
 
 const activities = ref<Activity[]>()
 const failed = ref(false)
@@ -55,6 +58,30 @@ async function moveToAccount() {
   await load()
 }
 
+const importFailed = ref(false)
+
+/** Adds a copy of an activity from a JSON file exported by the app. */
+async function importFile(event: Event) {
+  const input = event.target as HTMLInputElement
+  const file = input.files?.[0]
+  input.value = ''
+  if (!file) return
+  importFailed.value = false
+  // Far beyond any real activity; avoids reading a huge file by mistake.
+  const imported =
+    file.size <= 20_000_000 ? importActivityJson(await file.text()) : { ok: false as const }
+  if (!imported.ok) {
+    importFailed.value = true
+    return
+  }
+  try {
+    await (await activeStorage()).save(imported.activity)
+    await router.push({ name: 'edit', params: { id: imported.activity.id } })
+  } catch {
+    importFailed.value = true
+  }
+}
+
 function formatDate(iso: string): string {
   return new Date(iso).toLocaleDateString(locale.value, { dateStyle: 'medium' })
 }
@@ -68,7 +95,18 @@ const actionClass =
 </script>
 
 <template>
-  <h1 class="text-2xl font-bold tracking-tight">{{ t('library.title') }}</h1>
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <h1 class="text-2xl font-bold tracking-tight">{{ t('library.title') }}</h1>
+    <label
+      class="cursor-pointer rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-indigo-600 hover:bg-slate-100"
+    >
+      {{ t('library.import') }}
+      <input type="file" accept=".json,application/json" class="sr-only" @change="importFile" />
+    </label>
+  </div>
+  <p v-if="importFailed" class="mt-2 text-sm text-red-700" role="alert">
+    {{ t('library.importError') }}
+  </p>
   <p v-if="user" class="mt-1 text-sm text-slate-500">
     {{ t('library.inAccount', { email: user.email }) }}
   </p>

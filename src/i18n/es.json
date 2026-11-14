@@ -34,7 +34,9 @@
     "inAccount": "Guardadas en tu cuenta ({email}).",
     "onDevice": "Tienes 1 actividad guardada solo en este dispositivo. | Tienes {n} actividades guardadas solo en este dispositivo.",
     "moveToAccount": "Pasarlas a mi cuenta",
-    "moveError": "No se pudieron pasar todas. Las que faltan siguen en este dispositivo."
+    "moveError": "No se pudieron pasar todas. Las que faltan siguen en este dispositivo.",
+    "import": "Importar actividad (JSON)",
+    "importError": "No se pudo importar el archivo. Debe ser un JSON descargado desde esta aplicación."
   },
   "editor": {
     "title": "Título",
@@ -96,12 +98,42 @@
     "urlPlaceholder": "https://tu-sitio.org/actividad.html",
     "codeLabel": "Código",
     "copy": "Copiar código",
-    "copied": "Copiado"
+    "copied": "Copiado",
+    "downloadJson": "Descargar JSON"
   },
   "image": {
     "add": "+ Agregar imagen",
     "remove": "Quitar imagen",
     "error": "No se pudo leer la imagen. Prueba con otro archivo."
+  },
+  "csv": {
+    "title": "Importar desde una hoja de cálculo",
+    "intro": "Copia las celdas de tu hoja de cálculo y pégalas aquí, o elige un archivo CSV. Cada fila agrega un elemento a la actividad.",
+    "columnsLabel": "Columnas:",
+    "paste": "Filas",
+    "chooseFile": "Elegir un archivo CSV",
+    "hasHeader": "La primera fila son encabezados",
+    "import": "Importar filas",
+    "added": "No se agregó nada. | Se agregó 1 elemento. | Se agregaron {n} elementos.",
+    "skipped": " Se omitió 1 fila incompleta. |  Se omitieron {n} filas incompletas.",
+    "columns": {
+      "multiple-choice": "pregunta, respuesta correcta, y después las respuestas incorrectas.",
+      "true-false": "afirmación, y V o F.",
+      "matching": "elemento y su pareja.",
+      "memory": "primera carta y, opcionalmente, segunda carta.",
+      "grouping": "nombre del grupo y elemento.",
+      "word-search": "una palabra por fila.",
+      "crossword": "respuesta y pista."
+    },
+    "example": {
+      "multiple-choice": "Capital de Francia; París; Roma; Lima",
+      "true-false": "El sol es una estrella; V",
+      "matching": "Perro; Dog",
+      "memory": "Sol; Sun",
+      "grouping": "Frutas; Pera",
+      "word-search": "sol",
+      "crossword": "luna; Satélite de la Tierra"
+    }
   },
   "trueFalse": {
     "statement": "Afirmación {n}",

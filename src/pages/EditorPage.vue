@@ -2,6 +2,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { registry } from '@/activities/registry'
+import CsvImport from '@/components/CsvImport.vue'
 import { checkboxClass } from '@/components/editorStyles'
 import ExportPanel from '@/components/ExportPanel.vue'
 import LocalizedInput from '@/components/LocalizedInput.vue'
@@ -236,6 +237,7 @@ const tabClass =
           :locale="locale"
           class="mt-6"
         />
+        <CsvImport :activity="activity" :locale="locale" class="mt-6" />
       </section>
 
       <section :class="{ 'hidden lg:block': panel !== 'preview' }">

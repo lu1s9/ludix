@@ -34,7 +34,9 @@
     "inAccount": "Saved in your account ({email}).",
     "onDevice": "You have 1 activity saved only on this device. | You have {n} activities saved only on this device.",
     "moveToAccount": "Move them to my account",
-    "moveError": "Not all of them could be moved. The rest are still on this device."
+    "moveError": "Not all of them could be moved. The rest are still on this device.",
+    "import": "Import activity (JSON)",
+    "importError": "The file could not be imported. It must be a JSON file downloaded from this app."
   },
   "editor": {
     "title": "Title",
@@ -96,12 +98,42 @@
     "urlPlaceholder": "https://your-site.org/activity.html",
     "codeLabel": "Code",
     "copy": "Copy code",
-    "copied": "Copied"
+    "copied": "Copied",
+    "downloadJson": "Download JSON"
   },
   "image": {
     "add": "+ Add image",
     "remove": "Remove image",
     "error": "The image could not be read. Try another file."
+  },
+  "csv": {
+    "title": "Import from a spreadsheet",
+    "intro": "Copy the cells from your spreadsheet and paste them here, or choose a CSV file. Each row adds one item to the activity.",
+    "columnsLabel": "Columns:",
+    "paste": "Rows",
+    "chooseFile": "Choose a CSV file",
+    "hasHeader": "The first row is a header",
+    "import": "Import rows",
+    "added": "Nothing was added. | 1 item was added. | {n} items were added.",
+    "skipped": " 1 incomplete row was skipped. |  {n} incomplete rows were skipped.",
+    "columns": {
+      "multiple-choice": "question, correct answer, then the wrong answers.",
+      "true-false": "statement, then T or F.",
+      "matching": "item and its match.",
+      "memory": "first card and, optionally, second card.",
+      "grouping": "group name and item.",
+      "word-search": "one word per row.",
+      "crossword": "answer and clue."
+    },
+    "example": {
+      "multiple-choice": "Capital of France; Paris; Rome; Lima",
+      "true-false": "The sun is a star; T",
+      "matching": "Dog; Perro",
+      "memory": "Sun; Sol",
+      "grouping": "Fruits; Pear",
+      "word-search": "sun",
+      "crossword": "moon; Satellite of the Earth"
+    }
   },
   "trueFalse": {
     "statement": "Statement {n}",

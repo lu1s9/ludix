@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { isDataImage, mapImages } from '@/core/imageRefs'
+import { isDataImage, keepImages, mapImages } from '@/core/imageRefs'
 import type { ActivityStorage } from '@/core/storage'
 import type { Activity } from '@/core/types'
 import { validateActivity } from '@/core/validate'
@@ -22,17 +22,7 @@ function readable(client: SupabaseClient, data: unknown): Activity | undefined {
   const result = validateActivity(data)
   if (!result.ok) return undefined
   const ours = client.storage.from(BUCKET).getPublicUrl('').data.publicUrl
-  const strip = (node: unknown, property?: string): unknown => {
-    if (typeof node === 'string') {
-      return property !== 'image' || isDataImage(node) || node.startsWith(ours) ? node : ''
-    }
-    if (Array.isArray(node)) return node.map((item) => strip(item))
-    if (node && typeof node === 'object') {
-      return Object.fromEntries(Object.entries(node).map(([key, item]) => [key, strip(item, key)]))
-    }
-    return node
-  }
-  return strip(result.activity) as Activity
+  return keepImages(result.activity, (image) => isDataImage(image) || image.startsWith(ours))
 }
 
 async function sha256(blob: Blob): Promise<string> {

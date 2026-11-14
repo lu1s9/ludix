@@ -34,23 +34,30 @@ async function embedImage(image: string): Promise<string> {
   })
 }
 
-async function download() {
+/** A portable copy: plain data, with cloud images embedded. */
+async function portableCopy(): Promise<Activity> {
+  return mapImages(JSON.parse(JSON.stringify(props.activity)) as Activity, embedImage)
+}
+
+function save(content: string, type: string, extension: string) {
+  const url = URL.createObjectURL(new Blob([content], { type }))
+  const link = document.createElement('a')
+  link.href = url
+  link.download = exportFileName(title.value).replace(/\.html$/, `.${extension}`)
+  link.click()
+  URL.revokeObjectURL(url)
+}
+
+async function download(format: 'html' | 'json') {
   downloadState.value = 'working'
   try {
-    const player = await fetchPlayerAssets(props.activity.type, import.meta.env.BASE_URL)
-    // A plain copy, free of Vue's reactive proxies. Images kept in the cloud
-    // are embedded, so the file still works with no connection.
-    const snapshot: Activity = await mapImages(
-      JSON.parse(JSON.stringify(props.activity)) as Activity,
-      embedImage,
-    )
-    const html = buildActivityHtml(snapshot, player)
-    const url = URL.createObjectURL(new Blob([html], { type: 'text/html' }))
-    const link = document.createElement('a')
-    link.href = url
-    link.download = exportFileName(title.value)
-    link.click()
-    URL.revokeObjectURL(url)
+    const activity = await portableCopy()
+    if (format === 'json') {
+      save(JSON.stringify(activity, null, 2), 'application/json', 'json')
+    } else {
+      const player = await fetchPlayerAssets(activity.type, import.meta.env.BASE_URL)
+      save(buildActivityHtml(activity, player), 'text/html', 'html')
+    }
     downloadState.value = 'idle'
   } catch {
     downloadState.value = 'error'
@@ -77,12 +84,14 @@ const inputClass =
   <div>
     <div class="flex flex-wrap items-center gap-2">
       <button
+        v-for="format in ['html', 'json'] as const"
+        :key="format"
         type="button"
         :class="buttonClass"
         :disabled="downloadState === 'working'"
-        @click="download"
+        @click="download(format)"
       >
-        {{ t('export.download') }}
+        {{ t(format === 'html' ? 'export.download' : 'export.downloadJson') }}
       </button>
       <button
         type="button"

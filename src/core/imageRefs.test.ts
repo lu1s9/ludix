@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { isDataImage, isRemoteImage, mapImages } from './imageRefs'
+import { isDataImage, isRemoteImage, keepImages, mapImages } from './imageRefs'
 
 const upper = async (image: string) => image.toUpperCase()
 
@@ -59,5 +59,23 @@ describe('image kinds', () => {
     expect(isDataImage('https://example.org/a.jpg')).toBe(false)
     expect(isRemoteImage('https://example.org/a.jpg')).toBe(true)
     expect(isRemoteImage('data:image/jpeg;base64,AAAA')).toBe(false)
+  })
+})
+
+describe('keepImages', () => {
+  it('empties the images that are not accepted and keeps the rest', () => {
+    const input = {
+      title: 'https://example.org/not-an-image-property',
+      items: [
+        { image: 'data:image/jpeg;base64,AAAA' },
+        { image: 'https://example.org/a.jpg' },
+        { text: 'x' },
+      ],
+    }
+    expect(keepImages(input, isDataImage)).toEqual({
+      title: 'https://example.org/not-an-image-property',
+      items: [{ image: 'data:image/jpeg;base64,AAAA' }, { image: '' }, { text: 'x' }],
+    })
+    expect(input.items[1].image).toBe('https://example.org/a.jpg')
   })
 })

@@ -36,3 +36,19 @@ export async function mapImages<T>(
 
   return (await walk(value)) as T
 }
+
+/**
+ * Returns a deep copy of `value` where every `image` string that `keep`
+ * rejects has been emptied. Used on activities that come from someone else.
+ */
+export function keepImages<T>(value: T, keep: (image: string) => boolean): T {
+  const walk = (node: unknown, property?: string): unknown => {
+    if (typeof node === 'string') return property !== 'image' || keep(node) ? node : ''
+    if (Array.isArray(node)) return node.map((item) => walk(item))
+    if (node && typeof node === 'object') {
+      return Object.fromEntries(Object.entries(node).map(([key, item]) => [key, walk(item, key)]))
+    }
+    return node
+  }
+  return walk(value) as T
+}
