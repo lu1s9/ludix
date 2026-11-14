@@ -92,7 +92,7 @@ create trigger activities_enforce_limit
   for each row execute function public.activities_enforce_limit();
 
 -- The only way to read someone else's activity: by id, and only if shared.
--- Also serves as the daily keep-alive query (see .github/workflows).
+-- Also serves as the daily keep-alive query (see workers/keep-alive).
 create function public.get_public_activity(activity_id uuid)
 returns jsonb
 language sql

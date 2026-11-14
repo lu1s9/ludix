@@ -36,9 +36,17 @@ Sign-in emails sent locally are caught at http://127.0.0.1:54324.
 
 For a hosted project: apply `supabase/migrations` to it, add your site URL to the
 allowed redirect URLs in its Auth settings, and set `VITE_SUPABASE_URL` and
-`VITE_SUPABASE_ANON_KEY` in the hosting dashboard. The repository secrets
-`SUPABASE_URL` and `SUPABASE_ANON_KEY` let the daily keep-alive workflow stop a
-free project from being paused.
+`VITE_SUPABASE_ANON_KEY` in the hosting dashboard.
+
+Supabase pauses free projects after a week without activity. The small
+Cloudflare Worker in `workers/keep-alive` queries the database once a day to
+prevent that. Put your project URL and publishable key in its
+`wrangler.jsonc` and deploy it:
+
+```sh
+pnpm dlx wrangler login
+pnpm dlx wrangler deploy --config workers/keep-alive/wrangler.jsonc
+```
 
 ## License
 

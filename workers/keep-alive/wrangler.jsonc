@@ -1,0 +1,15 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "creador-recursos-keep-alive",
+  "main": "index.js",
+  "compatibility_date": "2026-11-01",
+  // Runs on a schedule only; it has no public address.
+  "workers_dev": false,
+  "triggers": { "crons": ["17 6 * * *"] },
+  "vars": {
+    "SUPABASE_URL": "https://utqfizioggrwqgpfyxjz.supabase.co",
+    // The publishable key is public by design (it is also in the site's
+    // JavaScript); access is enforced by the database rules.
+    "SUPABASE_KEY": "sb_publishable_9ZsG_5pssGE5LeUW6pZ66w_8V3WXDOL",
+  },
+}

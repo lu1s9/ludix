@@ -237,7 +237,7 @@ Notas de implementación:
 ### Fase 4 — Supabase: cuenta, nube y compartir (1–2 semanas)
 
 **Tareas**
-- [x] Verificar la política de pausa por inactividad del free tier de Supabase. Confirmado: pausa tras 1 semana sin actividad (restaurable hasta 1 año). Se evita con un ping diario (`.github/workflows/keep-alive.yml`).
+- [x] Verificar la política de pausa por inactividad del free tier de Supabase. Confirmado: pausa tras 1 semana sin actividad (restaurable hasta 1 año). Se evita con un ping diario (`workers/keep-alive`).
 - [x] Tabla `activities` (`id`, `owner_id`, `data jsonb`, `is_public`, timestamps) en `supabase/migrations/`.
 - [x] RLS: el dueño hace CRUD. Una actividad compartida solo se lee por su id, con la función `get_public_activity`; no se pueden listar ni enumerar.
 - [x] Auth: magic link. Google queda detrás de `VITE_AUTH_GOOGLE` hasta configurarlo en Supabase.
@@ -247,7 +247,7 @@ Notas de implementación:
 - [x] Compartir por link: `/play/:id`.
 - [x] Embed alojado: `/embed/:id` (vista mínima) + `_headers` que permite iframes solo en esa ruta.
 - [x] Crear el proyecto de Supabase en la nube, aplicar la migración y poner las variables en Cloudflare y GitHub. Verificado desde fuera: la función responde, la tabla rechaza a visitantes y producción usa la publishable key.
-- [ ] Ping diario: el workflow existe pero GitHub no lo arranca (`startup_failure` incluso con un workflow mínimo). Falta ver el motivo en la página del run.
+- [ ] Ping diario con un Worker de Cloudflare (`workers/keep-alive`). Reemplaza al GitHub Action, que no arrancaba por un bloqueo de facturación de Actions en la cuenta. Falta desplegarlo.
 - [ ] Probar en producción el flujo real: entrar con el enlace del correo, guardar, compartir y abrir el link en otro dispositivo.
 - [x] Verificar en producción los encabezados: todo responde `X-Frame-Options: DENY` salvo `/embed/*`.
 - [ ] Configurar el inicio de sesión con Google (opcional).
