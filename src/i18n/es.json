@@ -135,6 +135,19 @@
       "crossword": "luna; Satélite de la Tierra"
     }
   },
+  "print": {
+    "print": "Imprimir",
+    "withAnswers": "Incluir hoja de respuestas",
+    "language": "Idioma",
+    "answers": "Respuestas",
+    "name": "Nombre",
+    "date": "Fecha",
+    "true": "V",
+    "false": "F",
+    "cutOut": "Recorta las cartas y juega a encontrar las parejas.",
+    "across": "Horizontales",
+    "down": "Verticales"
+  },
   "trueFalse": {
     "statement": "Afirmación {n}",
     "placeholder": "Escribe una afirmación",

@@ -141,6 +141,12 @@ const tabClass =
           {{ t(`editor.${saveState}`) }}
         </span>
         <RouterLink
+          :to="{ name: 'print', params: { id: activity.id } }"
+          class="text-sm font-medium text-indigo-700 hover:underline"
+        >
+          {{ t('print.print') }}
+        </RouterLink>
+        <RouterLink
           :to="{ name: 'play', params: { id: activity.id } }"
           class="rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
         >

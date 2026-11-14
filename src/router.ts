@@ -4,6 +4,7 @@ import HomePage from './pages/HomePage.vue'
 import LibraryPage from './pages/LibraryPage.vue'
 import LoginPage from './pages/LoginPage.vue'
 import PlayPage from './pages/PlayPage.vue'
+import PrintPage from './pages/PrintPage.vue'
 
 /** True when the app is being shown inside a frame on another page. */
 export const framed = window.self !== window.top
@@ -23,6 +24,7 @@ export const router = createRouter({
       props: (route) => ({ id: route.params.id, bare: true }),
       meta: { bare: true },
     },
+    { path: '/print/:id', name: 'print', component: PrintPage, props: true },
     { path: '/login', name: 'login', component: LoginPage },
     // Unknown paths fall back to home.
     { path: '/:pathMatch(.*)*', redirect: '/' },

@@ -135,6 +135,19 @@
       "crossword": "moon; Satellite of the Earth"
     }
   },
+  "print": {
+    "print": "Print",
+    "withAnswers": "Include answer sheet",
+    "language": "Language",
+    "answers": "Answers",
+    "name": "Name",
+    "date": "Date",
+    "true": "T",
+    "false": "F",
+    "cutOut": "Cut out the cards and play to find the pairs.",
+    "across": "Across",
+    "down": "Down"
+  },
   "trueFalse": {
     "statement": "Statement {n}",
     "placeholder": "Write a statement",

@@ -171,6 +171,12 @@ const actionClass =
         >
           {{ t('common.edit') }}
         </RouterLink>
+        <RouterLink
+          :to="{ name: 'print', params: { id: activity.id } }"
+          :class="[actionClass, 'text-indigo-700']"
+        >
+          {{ t('print.print') }}
+        </RouterLink>
         <button type="button" :class="[actionClass, 'text-red-700']" @click="remove(activity)">
           {{ t('common.delete') }}
         </button>
