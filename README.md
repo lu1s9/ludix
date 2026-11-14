@@ -1,9 +1,12 @@
-# Creador de actividades
+# Tada
 
 A free, open source web tool to create interactive learning activities, play
 them, print them and export them as standalone HTML files. No account required.
 
 **Try it: https://creador-recursos-educativos.pages.dev**
+
+The name works in two languages: _tada_ (ただ) is Japanese for "free of
+charge", and "ta-da!" is what you say when you show something you just made.
 
 ![The editor with a live preview of a crossword](docs/screenshots/editor.jpeg)
 

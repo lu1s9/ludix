@@ -1,7 +1,7 @@
-# Creador de actividades educativas — Plan de implementación
+# Tada — Plan de implementación
 
 > Proyecto personal, open source y gratuito. Inspirado en la idea del CREA, pero **hecho desde cero** (sin código institucional).
-> Nombre del proyecto: _por definir_.
+> Nombre del proyecto: **Tada**. En japonés, _tada_ (ただ) significa "gratis"; y "¡ta-da!" es lo que se dice al mostrar algo recién hecho.
 
 ---
 

@@ -15,6 +15,8 @@ export interface ActivityStorage {
   remove(id: string): Promise<void>
 }
 
+// The database keeps the project's first working name. Renaming it would
+// leave everyone's saved activities behind in the old one.
 export function createIndexedDbStorage(databaseName = 'creador-recursos'): ActivityStorage {
   // Opened on first use so importing this module never touches the database.
   let store: UseStore | undefined
