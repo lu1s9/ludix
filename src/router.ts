@@ -13,9 +13,26 @@ export const router = createRouter({
   history: createWebHistory(),
   routes: [
     { path: '/', name: 'home', component: HomePage },
-    { path: '/activities', name: 'library', component: LibraryPage },
-    { path: '/edit/:id', name: 'edit', component: EditorPage, props: true },
-    { path: '/play/:id', name: 'play', component: PlayPage, props: true },
+    {
+      path: '/activities',
+      name: 'library',
+      component: LibraryPage,
+      meta: { title: 'library.title' },
+    },
+    {
+      path: '/edit/:id',
+      name: 'edit',
+      component: EditorPage,
+      props: true,
+      meta: { title: 'common.edit' },
+    },
+    {
+      path: '/play/:id',
+      name: 'play',
+      component: PlayPage,
+      props: true,
+      meta: { title: 'common.play' },
+    },
     // The same player with nothing around it, to be shown inside other sites.
     {
       path: '/embed/:id',
@@ -24,8 +41,14 @@ export const router = createRouter({
       props: (route) => ({ id: route.params.id, bare: true }),
       meta: { bare: true },
     },
-    { path: '/print/:id', name: 'print', component: PrintPage, props: true },
-    { path: '/login', name: 'login', component: LoginPage },
+    {
+      path: '/print/:id',
+      name: 'print',
+      component: PrintPage,
+      props: true,
+      meta: { title: 'print.print' },
+    },
+    { path: '/login', name: 'login', component: LoginPage, meta: { title: 'login.title' } },
     // Unknown paths fall back to home.
     { path: '/:pathMatch(.*)*', redirect: '/' },
   ],

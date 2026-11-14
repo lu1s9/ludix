@@ -1,7 +1,8 @@
 {
   "app": {
     "name": "Activity Maker",
-    "language": "Language"
+    "language": "Language",
+    "skipToContent": "Skip to content"
   },
   "home": {
     "title": "Create interactive learning activities",
@@ -9,6 +10,43 @@
     "typesTitle": "Activity types",
     "comingSoon": "Coming soon",
     "create": "Create"
+  },
+  "about": {
+    "howTitle": "How it works",
+    "steps": {
+      "create": {
+        "title": "Create",
+        "text": "Pick an activity type and write your content, or import it from a spreadsheet. It saves by itself as you type."
+      },
+      "play": {
+        "title": "Play or print",
+        "text": "Try it right away in the preview, play it in class, or print it as a worksheet with its answers."
+      },
+      "share": {
+        "title": "Share",
+        "text": "Download it as an HTML file that works offline, or share it with a link if you create an account."
+      }
+    },
+    "whyTitle": "Why it exists",
+    "points": {
+      "free": {
+        "title": "Free, with no limits.",
+        "text": "Every feature is available to everyone, with no paid plans and no ads."
+      },
+      "noAccount": {
+        "title": "No account required.",
+        "text": "You can create, play, print and export without signing up. An account only adds cloud saving and sharing with a link."
+      },
+      "yours": {
+        "title": "What you make is yours.",
+        "text": "The activities you export are your own files: use them, host them and share them however you like."
+      },
+      "open": {
+        "title": "Open source.",
+        "text": "The project is free software under the AGPL-3.0 license."
+      }
+    },
+    "repository": "See the code on GitHub"
   },
   "nav": {
     "myActivities": "My activities",

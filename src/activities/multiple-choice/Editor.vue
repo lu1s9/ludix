@@ -74,7 +74,7 @@ const { t } = useI18n()
             />
             <button
               type="button"
-              :class="[dangerButtonClass, 'flex-none px-1']"
+              :class="[dangerButtonClass, 'size-8 flex-none']"
               :disabled="question.options.length <= MIN_OPTIONS"
               :aria-label="t('multipleChoice.removeOption', { n: optionIndex + 1 })"
               @click="question.options.splice(optionIndex, 1)"

@@ -55,7 +55,7 @@ onMounted(() => {
           />
           <button
             type="button"
-            :class="[dangerButtonClass, 'flex-none px-1']"
+            :class="[dangerButtonClass, 'size-8 flex-none']"
             :aria-label="t('wordSearch.removeWord', { n: index + 1 })"
             @click="content.words.splice(index, 1)"
           >

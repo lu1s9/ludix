@@ -1,7 +1,8 @@
 {
   "app": {
     "name": "Creador de actividades",
-    "language": "Idioma"
+    "language": "Idioma",
+    "skipToContent": "Saltar al contenido"
   },
   "home": {
     "title": "Crea actividades educativas interactivas",
@@ -9,6 +10,43 @@
     "typesTitle": "Tipos de actividad",
     "comingSoon": "Próximamente",
     "create": "Crear"
+  },
+  "about": {
+    "howTitle": "Cómo funciona",
+    "steps": {
+      "create": {
+        "title": "Crea",
+        "text": "Elige un tipo de actividad y escribe tu contenido, o impórtalo desde una hoja de cálculo. Se guarda solo mientras escribes."
+      },
+      "play": {
+        "title": "Juega o imprime",
+        "text": "Pruébala al instante en la vista previa, juégala en clase o imprímela como hoja de trabajo con sus respuestas."
+      },
+      "share": {
+        "title": "Comparte",
+        "text": "Descárgala como un archivo HTML que funciona sin internet, o compártela con un enlace si creas una cuenta."
+      }
+    },
+    "whyTitle": "Por qué existe",
+    "points": {
+      "free": {
+        "title": "Gratis y sin límites.",
+        "text": "Todas las funciones están disponibles para cualquiera, sin planes de pago ni anuncios."
+      },
+      "noAccount": {
+        "title": "Sin cuenta obligatoria.",
+        "text": "Puedes crear, jugar, imprimir y exportar sin registrarte. La cuenta solo agrega guardar en la nube y compartir con un enlace."
+      },
+      "yours": {
+        "title": "Lo que creas es tuyo.",
+        "text": "Las actividades que exportas son archivos tuyos: úsalos, súbelos a tu sitio y compártelos como quieras."
+      },
+      "open": {
+        "title": "Código abierto.",
+        "text": "El proyecto es software libre bajo licencia AGPL-3.0."
+      }
+    },
+    "repository": "Ver el código en GitHub"
   },
   "nav": {
     "myActivities": "Mis actividades",

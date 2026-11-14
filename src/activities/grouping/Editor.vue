@@ -56,7 +56,7 @@ const { t } = useI18n()
             />
             <button
               type="button"
-              :class="[dangerButtonClass, 'flex-none px-1']"
+              :class="[dangerButtonClass, 'size-8 flex-none']"
               :aria-label="t('grouping.removeItem', { n: itemIndex + 1 })"
               @click="group.items.splice(itemIndex, 1)"
             >
