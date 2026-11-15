@@ -2,6 +2,7 @@
 import { useRouter } from 'vue-router'
 import { cloudEnabled } from '@/cloud/client'
 import { signOut, user } from '@/session'
+import AppLogo from './AppLogo.vue'
 import LocaleSwitcher from './LocaleSwitcher.vue'
 
 const router = useRouter()
@@ -12,36 +13,38 @@ async function leave() {
 }
 
 const linkClass =
-  'rounded text-sm font-medium text-slate-700 hover:text-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600'
+  'inline-flex min-h-11 items-center rounded-btn px-3.5 text-[15px] font-medium text-ink hover:bg-sand'
 </script>
 
 <template>
-  <header class="border-b border-slate-200 bg-white">
+  <header class="border-b border-line bg-paper">
     <div
-      class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3"
+      class="mx-auto flex max-w-280 flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 sm:px-6 sm:py-4"
     >
-      <RouterLink :to="{ name: 'home' }" class="text-lg font-semibold text-indigo-700">
-        {{ $t('app.name') }}
+      <RouterLink
+        :to="{ name: 'home' }"
+        class="flex min-h-11 items-center gap-2.5 rounded-btn text-ink"
+        :aria-label="$t('nav.home')"
+      >
+        <AppLogo />
+        <span class="font-display text-2xl font-extrabold tracking-tight">
+          {{ $t('app.name') }}
+        </span>
       </RouterLink>
-      <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <RouterLink :to="{ name: 'library' }" :class="linkClass" active-class="text-indigo-700">
+      <nav class="flex flex-wrap items-center gap-2" :aria-label="$t('nav.main')">
+        <RouterLink :to="{ name: 'library' }" :class="linkClass" active-class="bg-sand">
           {{ $t('nav.myActivities') }}
         </RouterLink>
         <template v-if="cloudEnabled">
           <button v-if="user" type="button" :class="linkClass" @click="leave">
             {{ $t('nav.signOut') }}
           </button>
-          <RouterLink
-            v-else
-            :to="{ name: 'login' }"
-            :class="linkClass"
-            active-class="text-indigo-700"
-          >
+          <RouterLink v-else :to="{ name: 'login' }" :class="linkClass" active-class="bg-sand">
             {{ $t('nav.signIn') }}
           </RouterLink>
         </template>
         <LocaleSwitcher />
-      </div>
+      </nav>
     </div>
   </header>
 </template>

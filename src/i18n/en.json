@@ -49,6 +49,8 @@
     "repository": "See the code on GitHub"
   },
   "nav": {
+    "home": "Tada, go to home",
+    "main": "Main",
     "myActivities": "My activities",
     "signIn": "Sign in",
     "signOut": "Sign out"

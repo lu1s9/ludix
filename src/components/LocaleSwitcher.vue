@@ -7,7 +7,8 @@ const { locale, t } = useI18n()
 </script>
 
 <template>
-  <div role="group" :aria-label="t('app.language')" class="flex gap-1">
+  <!-- A segmented control: the tray plus a button make a 44 px touch target. -->
+  <div role="group" :aria-label="t('app.language')" class="flex rounded-btn bg-sand p-[3px]">
     <button
       v-for="option in LOCALES"
       :key="option"
@@ -15,8 +16,8 @@ const { locale, t } = useI18n()
       :aria-pressed="locale === option"
       :title="LANGUAGES[option]"
       :lang="option"
-      class="rounded-md px-3 py-1.5 text-sm font-medium uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
-      :class="locale === option ? 'bg-indigo-600 text-white' : 'text-slate-600 hover:bg-slate-100'"
+      class="min-h-[38px] min-w-11 cursor-pointer rounded-cell px-3 text-sm font-semibold uppercase"
+      :class="locale === option ? 'bg-white text-ink' : 'text-ink-muted hover:text-ink'"
       @click="setLocale(option)"
     >
       {{ option }}

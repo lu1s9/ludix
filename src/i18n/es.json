@@ -49,6 +49,8 @@
     "repository": "Ver el código en GitHub"
   },
   "nav": {
+    "home": "Tada, ir al inicio",
+    "main": "Principal",
     "myActivities": "Mis actividades",
     "signIn": "Iniciar sesión",
     "signOut": "Cerrar sesión"
