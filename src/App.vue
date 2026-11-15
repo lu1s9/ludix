@@ -33,8 +33,15 @@ watchEffect(() => {
     >
       <RouterView />
     </main>
-    <footer class="border-t border-line px-4 py-6 text-center text-sm text-ink-muted print:hidden">
-      {{ $t('footer.license') }}
+    <footer class="border-t border-line print:hidden">
+      <div
+        class="mx-auto flex max-w-280 flex-wrap justify-between gap-3 px-4 py-5 text-sm text-ink-muted sm:px-6"
+      >
+        <span>{{ $t('footer.license') }}</span>
+        <a href="https://github.com/lu1s9/tada" class="underline underline-offset-4 hover:text-ink">
+          {{ $t('about.repository') }}
+        </a>
+      </div>
     </footer>
   </div>
 </template>

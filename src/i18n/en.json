@@ -5,29 +5,31 @@
     "skipToContent": "Skip to content"
   },
   "home": {
-    "title": "Create interactive learning activities",
-    "subtitle": "Free, no account and no limits. Create, play, print and export your activities as an HTML file that works offline.",
-    "typesTitle": "Activity types",
+    "badge": "Free · No account · No limits",
+    "title": "Make an activity for your class in minutes.",
+    "titleTada": "Ta‑da!",
+    "subtitle": "Write your questions and Tada turns them into a game. Play it on screen, print it as a worksheet or download it to use without internet.",
+    "demo": {
+      "question": "Which planet is the largest?",
+      "a": "Mars",
+      "b": "Jupiter",
+      "c": "Venus",
+      "correct": "Correct!"
+    },
+    "typesTitle": "What will you make?",
     "comingSoon": "Coming soon",
-    "create": "Create"
+    "create": "Create",
+    "firstTime": {
+      "title": "First time?",
+      "steps": {
+        "one": "Pick a type and write, or paste from your spreadsheet.",
+        "two": "Try it in the preview.",
+        "three": "Play it, print it or share it."
+      }
+    }
   },
   "about": {
-    "howTitle": "How it works",
-    "steps": {
-      "create": {
-        "title": "Create",
-        "text": "Pick an activity type and write your content, or import it from a spreadsheet. It saves by itself as you type."
-      },
-      "play": {
-        "title": "Play or print",
-        "text": "Try it right away in the preview, play it in class, or print it as a worksheet with its answers."
-      },
-      "share": {
-        "title": "Share",
-        "text": "Download it as an HTML file that works offline, or share it with a link if you create an account."
-      }
-    },
-    "whyTitle": "Why it exists",
+    "whyTitle": "Why Tada exists",
     "points": {
       "free": {
         "title": "Free, with no limits.",

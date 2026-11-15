@@ -5,29 +5,31 @@
     "skipToContent": "Saltar al contenido"
   },
   "home": {
-    "title": "Crea actividades educativas interactivas",
-    "subtitle": "Gratis, sin cuenta y sin límites. Crea, juega, imprime y exporta tus actividades como un archivo HTML que funciona sin internet.",
-    "typesTitle": "Tipos de actividad",
+    "badge": "Gratis · Sin cuenta · Sin límites",
+    "title": "Crea una actividad para tu clase en minutos.",
+    "titleTada": "¡Ta‑da!",
+    "subtitle": "Escribe tus preguntas y Tada la convierte en un juego. Juégala en pantalla, imprímela como hoja de trabajo o descárgala para usarla sin internet.",
+    "demo": {
+      "question": "¿Cuál es el planeta más grande?",
+      "a": "Marte",
+      "b": "Júpiter",
+      "c": "Venus",
+      "correct": "¡Correcto!"
+    },
+    "typesTitle": "¿Qué vas a crear?",
     "comingSoon": "Próximamente",
-    "create": "Crear"
+    "create": "Crear",
+    "firstTime": {
+      "title": "¿Primera vez?",
+      "steps": {
+        "one": "Elige un tipo y escribe, o pega desde tu hoja de cálculo.",
+        "two": "Pruébala en la vista previa.",
+        "three": "Juégala, imprímela o compártela."
+      }
+    }
   },
   "about": {
-    "howTitle": "Cómo funciona",
-    "steps": {
-      "create": {
-        "title": "Crea",
-        "text": "Elige un tipo de actividad y escribe tu contenido, o impórtalo desde una hoja de cálculo. Se guarda solo mientras escribes."
-      },
-      "play": {
-        "title": "Juega o imprime",
-        "text": "Pruébala al instante en la vista previa, juégala en clase o imprímela como hoja de trabajo con sus respuestas."
-      },
-      "share": {
-        "title": "Comparte",
-        "text": "Descárgala como un archivo HTML que funciona sin internet, o compártela con un enlace si creas una cuenta."
-      }
-    },
-    "whyTitle": "Por qué existe",
+    "whyTitle": "Por qué existe Tada",
     "points": {
       "free": {
         "title": "Gratis y sin límites.",
