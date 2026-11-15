@@ -124,7 +124,15 @@
     "google": "Continue with Google",
     "sentTitle": "Check your email",
     "sentBody": "We sent a sign-in link to {email}. Open it on this device to sign in.",
-    "error": "Could not sign in. Please try again in a few minutes."
+    "sentStep1": "Open your email on this same device.",
+    "sentStep2": "Look for the message from Tada (check your spam folder too).",
+    "sentStep3": "Tap the link and you will land on My activities.",
+    "error": "Could not sign in. Please try again in a few minutes.",
+    "benefitsTitle": "With an account you can…",
+    "benefitCloud": "Save your activities to the cloud.",
+    "benefitDevices": "Open them at school, at home or on your phone.",
+    "benefitShare": "Share them with a link your class opens without an account.",
+    "withoutAccount": "Without an account you can still create, play, print and download."
   },
   "share": {
     "share": "Share",
@@ -196,9 +204,14 @@
   },
   "print": {
     "print": "Print",
+    "backToEditor": "Back to the Editor",
     "withAnswers": "Include answer sheet",
+    "blackAndWhite": "Made for black and white",
+    "pages": "1 page | {n} pages",
     "language": "Language",
     "answers": "Answers",
+    "answersLabel": "Answer sheet · teacher only",
+    "footer": "Made with Tada",
     "name": "Name",
     "date": "Date",
     "true": "T",

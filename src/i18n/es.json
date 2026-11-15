@@ -124,7 +124,15 @@
     "google": "Continuar con Google",
     "sentTitle": "Revisa tu correo",
     "sentBody": "Enviamos un enlace de acceso a {email}. Ábrelo en este dispositivo para entrar.",
-    "error": "No se pudo iniciar sesión. Inténtalo de nuevo en unos minutos."
+    "sentStep1": "Abre tu correo en este mismo dispositivo.",
+    "sentStep2": "Busca el mensaje de Tada (revisa también la carpeta de spam).",
+    "sentStep3": "Toca el enlace y llegarás a Mis actividades.",
+    "error": "No se pudo iniciar sesión. Inténtalo de nuevo en unos minutos.",
+    "benefitsTitle": "Con una cuenta puedes…",
+    "benefitCloud": "Guardar tus actividades en la nube.",
+    "benefitDevices": "Abrirlas desde la escuela, la casa o tu celular.",
+    "benefitShare": "Compartirlas con un enlace que tu grupo abre sin cuenta.",
+    "withoutAccount": "Sin cuenta también puedes crear, jugar, imprimir y descargar."
   },
   "share": {
     "share": "Compartir",
@@ -196,9 +204,14 @@
   },
   "print": {
     "print": "Imprimir",
+    "backToEditor": "Volver al Editor",
     "withAnswers": "Incluir hoja de respuestas",
+    "blackAndWhite": "Pensada para blanco y negro",
+    "pages": "1 página | {n} páginas",
     "language": "Idioma",
     "answers": "Respuestas",
+    "answersLabel": "Hoja de respuestas · solo para el docente",
+    "footer": "Hecho con Tada",
     "name": "Nombre",
     "date": "Fecha",
     "true": "V",
