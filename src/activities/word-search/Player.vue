@@ -194,20 +194,35 @@ function onKeydown(event: KeyboardEvent, cell: Cell) {
         </template>
       </div>
 
+      <p class="ws-count" role="status">
+        {{ finished ? strings.completed : strings.found(found.length, targets.length) }}
+      </p>
       <ul class="ws-words">
         <li
           v-for="(target, index) in targets"
           :key="index"
           :class="{ 'is-found': found.includes(index) }"
         >
+          <svg v-if="found.includes(index)" class="ap-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 12l5 5 9-10" />
+          </svg>
           {{ target.label }}
         </li>
       </ul>
 
-      <p class="ap-feedback is-correct" role="status">
-        {{ finished ? strings.completed : strings.found(found.length, targets.length) }}
-      </p>
-      <button v-if="finished" type="button" class="ap-button" @click="restart">
+      <div v-if="finished" class="ap-final is-compact">
+        <div class="ap-confetti" aria-hidden="true"><i v-for="piece in 7" :key="piece" /></div>
+        <div class="ap-medal" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2.8l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.8l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" />
+          </svg>
+        </div>
+        <p class="ap-final-title">{{ strings.finalTitle }}</p>
+      </div>
+      <button v-if="finished" type="button" class="ap-button ws-retry" @click="restart">
+        <svg class="ap-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5" />
+        </svg>
         {{ strings.retry }}
       </button>
     </template>
@@ -218,7 +233,11 @@ function onKeydown(event: KeyboardEvent, cell: Cell) {
 .ws-board {
   display: grid;
   gap: 2px;
+  box-sizing: border-box;
   max-width: 32rem;
+  padding: 6px;
+  border-radius: 16px;
+  background: var(--player-soft);
   /* Let a finger drag across letters instead of scrolling the page. */
   touch-action: none;
   user-select: none;
@@ -232,42 +251,74 @@ function onKeydown(event: KeyboardEvent, cell: Cell) {
   min-width: 0;
   padding: 0;
   border: 0;
-  border-radius: 0.25rem;
+  border-radius: 0.375rem;
   color: inherit;
-  background: var(--player-soft);
+  background: var(--player-surface);
   font: inherit;
   font-size: clamp(0.75rem, 2.6vw, 1.125rem);
-  font-weight: 600;
+  font-weight: 800;
   cursor: pointer;
 }
 
+/* Drawn over the neighbours, so it also shows on a cell filled with the accent. */
 .ws-cell:focus-visible {
-  outline: 2px solid var(--player-accent);
-  outline-offset: -2px;
+  position: relative;
+  z-index: 1;
+  outline: 3px solid var(--player-accent);
+  outline-offset: 1px;
 }
 
 .ws-cell.is-found {
+  color: var(--player-correct-text);
   background: var(--player-correct-bg);
-  color: var(--player-correct);
+  box-shadow: inset 0 0 0 2px var(--player-correct);
 }
 
 .ws-cell.is-selected {
   color: var(--player-on-accent);
   background: var(--player-accent);
+  box-shadow: none;
+}
+
+.ws-count {
+  margin: 1rem 0 0.625rem;
+  font-size: 0.9375rem;
+  font-weight: 800;
 }
 
 .ws-words {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 1rem;
-  margin: 1rem 0 0;
+  gap: 8px;
+  margin: 0;
   padding: 0;
   list-style: none;
-  font-weight: 600;
 }
 
+.ws-words li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 2px solid var(--player-border);
+  border-bottom-width: 4px;
+  border-radius: 12px;
+  font-size: 0.9375rem;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+/* Found: crossed out and with a check, not only green. */
 .ws-words .is-found {
-  color: var(--player-correct);
+  border-color: var(--player-correct-bg);
+  color: var(--player-correct-text);
+  background: var(--player-correct-bg);
   text-decoration: line-through;
+}
+
+.ws-retry {
+  margin-top: 1rem;
 }
 </style>

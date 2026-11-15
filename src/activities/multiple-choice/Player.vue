@@ -19,6 +19,8 @@ const index = ref(0)
 const selected = ref<string[]>([])
 const checked = ref(false)
 const score = ref(0)
+/** Whether each question already checked was answered right, in the order played. */
+const results = ref<boolean[]>([])
 const finished = ref(false)
 
 function restart() {
@@ -35,6 +37,7 @@ function restart() {
   selected.value = []
   checked.value = false
   score.value = 0
+  results.value = []
   finished.value = false
 }
 
@@ -91,6 +94,7 @@ function advance() {
   if (!checked.value) {
     checked.value = true
     if (answeredCorrectly.value) score.value++
+    results.value = [...results.value, answeredCorrectly.value]
   } else if (isLast.value) {
     finished.value = true
   } else {
@@ -99,32 +103,71 @@ function advance() {
     checked.value = false
   }
 }
+
+/** Options are lettered A, B, C… in the order they are shown. */
+const letter = (position: number) => String.fromCharCode(65 + position)
 </script>
 
 <template>
   <div class="mc">
     <p v-if="total === 0 || !question" class="ap-hint">{{ strings.empty }}</p>
 
-    <div v-else-if="finished" class="mc-result">
+    <div v-else-if="finished" class="ap-final">
+      <div class="ap-confetti" aria-hidden="true"><i v-for="piece in 7" :key="piece" /></div>
+      <div class="ap-medal" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 2.8l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.8l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" />
+        </svg>
+      </div>
+      <h2 class="ap-final-title">{{ strings.finalTitle }}</h2>
       <p class="ap-score" role="status">{{ strings.score(score, total) }}</p>
-      <button type="button" class="ap-button" @click="restart">{{ strings.retry }}</button>
+      <ol class="ap-final-marks">
+        <li
+          v-for="(right, position) in results"
+          :key="position"
+          :class="right ? 'is-correct' : 'is-wrong'"
+        >
+          <svg class="ap-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path :d="right ? 'M5 12l5 5 9-10' : 'M6 6l12 12M18 6L6 18'" />
+          </svg>
+          <span class="ap-sr">{{ strings.questionResult(position + 1, right) }}</span>
+        </li>
+      </ol>
+      <button type="button" class="ap-button" @click="restart">
+        <svg class="ap-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5" />
+        </svg>
+        {{ strings.retry }}
+      </button>
     </div>
 
     <form v-else @submit.prevent="advance">
       <p class="ap-hint">{{ strings.progress(index + 1, total) }}</p>
+      <div class="ap-progress" aria-hidden="true">
+        <span
+          v-for="(id, position) in questionOrder"
+          :key="id"
+          :class="{
+            'is-correct': position < index && results[position],
+            'is-wrong': position < index && !results[position],
+            'is-current': position === index,
+          }"
+        />
+      </div>
       <fieldset class="mc-question">
         <legend class="mc-prompt">{{ resolveText(question.prompt, locale) }}</legend>
         <img v-if="question.image" class="ap-image" :src="question.image" alt="" />
         <p class="ap-hint">{{ allowsMany ? strings.chooseMany : strings.chooseOne }}</p>
 
         <label
-          v-for="option in question.options"
+          v-for="(option, position) in question.options"
           :key="option.id"
-          class="mc-option"
+          class="ap-block mc-option"
           :class="{
             'is-selected': selected.includes(option.id),
             'is-correct': checked && option.correct,
             'is-wrong': checked && !option.correct && selected.includes(option.id),
+            'is-locked': checked && !option.correct && !selected.includes(option.id),
           }"
         >
           <input
@@ -134,22 +177,48 @@ function advance() {
             :disabled="checked"
             @change="toggle(option.id)"
           />
+          <span class="ap-badge" aria-hidden="true">
+            <svg v-if="checked && option.correct" class="ap-icon" viewBox="0 0 24 24">
+              <path d="M5 12l5 5 9-10" />
+            </svg>
+            <svg
+              v-else-if="checked && selected.includes(option.id)"
+              class="ap-icon"
+              viewBox="0 0 24 24"
+            >
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+            <template v-else>{{ letter(position) }}</template>
+          </span>
           <span class="mc-option-text">{{ resolveText(option.text, locale) }}</span>
-          <span v-if="checked && option.correct" class="mc-mark" aria-hidden="true">✓</span>
-          <span
-            v-else-if="checked && selected.includes(option.id)"
-            class="mc-mark"
-            aria-hidden="true"
-            >✗</span
-          >
+          <span v-if="checked && option.correct" class="ap-tag">{{ strings.correctAnswer }}</span>
+          <span v-else-if="checked && selected.includes(option.id)" class="ap-tag">
+            {{ strings.yourAnswer }}
+          </span>
         </label>
       </fieldset>
 
-      <p class="ap-feedback" :class="answeredCorrectly ? 'is-correct' : 'is-wrong'" role="status">
-        <template v-if="checked">
-          {{ answeredCorrectly ? strings.correct : strings.incorrect }}
-        </template>
-      </p>
+      <div class="ap-feedback" role="status">
+        <div
+          v-if="checked"
+          class="ap-feedback-card"
+          :class="answeredCorrectly ? 'is-correct' : 'is-wrong'"
+        >
+          <span class="ap-feedback-icon" aria-hidden="true">
+            <svg class="ap-icon" viewBox="0 0 24 24">
+              <path :d="answeredCorrectly ? 'M5 12l5 5 9-10' : 'M6 6l12 12M18 6L6 18'" />
+            </svg>
+          </span>
+          <span>
+            <strong class="ap-feedback-title">
+              {{ answeredCorrectly ? strings.correct : strings.incorrect }}
+            </strong>
+            <span class="ap-feedback-sub">
+              {{ answeredCorrectly ? strings.correctSub : strings.incorrectSub }}
+            </span>
+          </span>
+        </div>
+      </div>
 
       <button type="submit" class="ap-button" :disabled="!checked && selected.length === 0">
         {{ !checked ? strings.check : isLast ? strings.finish : strings.next }}
@@ -169,61 +238,33 @@ function advance() {
 .mc-prompt {
   padding: 0;
   margin-bottom: 0.75rem;
-  font-size: 1.125rem;
-  font-weight: 600;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.2;
   overflow-wrap: anywhere;
 }
 
 .mc-option {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 0.5rem;
-  padding: 0.75rem 1rem;
-  border: 2px solid var(--player-border, #cbd5e1);
-  border-radius: 0.5rem;
-  cursor: pointer;
+  position: relative;
+  margin-bottom: 10px;
+}
+
+/* The radio or checkbox stays, for the keyboard; the block shows its state. */
+.mc-option input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
 }
 
 .mc-option:focus-within {
-  outline: 2px solid var(--player-accent, #4f46e5);
-  outline-offset: 2px;
-}
-
-.mc-option input {
-  flex: none;
-  width: 1.125rem;
-  height: 1.125rem;
-  margin: 0;
-  accent-color: var(--player-accent, #4f46e5);
+  outline: 3px solid var(--player-accent, #4f46e5);
+  outline-offset: 3px;
 }
 
 .mc-option-text {
   flex: 1;
-  overflow-wrap: anywhere;
-}
-
-.mc-option.is-selected {
-  border-color: var(--player-accent, #4f46e5);
-}
-
-.mc-option.is-correct {
-  border-color: var(--player-correct, #15803d);
-  background: var(--player-correct-bg, #dcfce7);
-}
-
-.mc-option.is-wrong {
-  border-color: var(--player-wrong, #b91c1c);
-  background: var(--player-wrong-bg, #fee2e2);
-}
-
-.mc-option.is-correct,
-.mc-option.is-wrong {
-  cursor: default;
-}
-
-.mc-mark {
-  flex: none;
-  font-weight: 700;
+  min-width: 0;
 }
 </style>

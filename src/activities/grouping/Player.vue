@@ -129,6 +129,10 @@ function onPointerUp(event: PointerEvent) {
 const isDragging = (itemId: string) =>
   drag.value?.id === itemId && Math.hypot(drag.value.dx, drag.value.dy) >= DRAG_THRESHOLD
 
+/** A zone the selected item can go to: any but the one it is already in. */
+const isTarget = (zone: string) =>
+  !checked.value && selected.value !== undefined && (placed.value[selected.value] ?? POOL) !== zone
+
 function dragStyle(itemId: string) {
   return isDragging(itemId)
     ? { transform: `translate(${drag.value?.dx}px, ${drag.value?.dy}px)` }
@@ -147,19 +151,20 @@ function dragStyle(itemId: string) {
         v-for="zone in [{ id: POOL, name: strings.pool }, ...groups]"
         :key="zone.id"
         class="gp-zone"
-        :class="{ 'is-pool': zone.id === POOL, 'is-target': selected && !checked }"
+        :class="{ 'is-pool': zone.id === POOL, 'is-target': isTarget(zone.id) }"
         :data-zone="zone.id"
         @click="tapZone(zone.id)"
       >
         <button type="button" class="gp-zone-name" :disabled="!selected || checked">
-          {{ zone.name }}
+          <span>{{ zone.id === POOL ? `${zone.name} · ${itemsIn(POOL).length}` : zone.name }}</span>
+          <span v-if="isTarget(zone.id)" class="gp-place">{{ strings.placeHere }}</span>
         </button>
         <div class="gp-items">
           <button
             v-for="item in itemsIn(zone.id)"
             :key="item.id"
             type="button"
-            class="gp-item"
+            class="ap-block gp-item"
             :class="{
               'is-selected': selected === item.id,
               'is-dragging': isDragging(item.id),
@@ -176,17 +181,36 @@ function dragStyle(itemId: string) {
           >
             <img v-if="item.image" class="gp-image" :src="item.image" alt="" draggable="false" />
             <span v-if="item.text">{{ item.text }}</span>
-            <span v-if="checked" aria-hidden="true">
-              {{ placed[item.id] === item.groupId ? '✓' : '✗' }}
-            </span>
+            <svg v-if="checked" class="ap-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                :d="placed[item.id] === item.groupId ? 'M5 12l5 5 9-10' : 'M6 6l12 12M18 6L6 18'"
+              />
+            </svg>
           </button>
         </div>
       </div>
 
-      <p class="ap-feedback is-correct" role="status">
-        <template v-if="checked">{{ strings.score(score, items.length) }}</template>
-      </p>
+      <div class="ap-feedback" role="status">
+        <div
+          v-if="checked"
+          class="ap-feedback-card"
+          :class="{ 'is-correct': score === items.length }"
+        >
+          <span class="ap-feedback-icon" aria-hidden="true">
+            <svg v-if="score === items.length" class="ap-icon" viewBox="0 0 24 24">
+              <path d="M5 12l5 5 9-10" />
+            </svg>
+            <svg v-else class="gp-star" viewBox="0 0 24 24">
+              <path
+                d="M12 2.8l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.8l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"
+              />
+            </svg>
+          </span>
+          <strong class="ap-feedback-title">{{ strings.score(score, items.length) }}</strong>
+        </div>
+      </div>
       <div class="ap-actions">
+        <p v-if="!checked && !allPlaced" class="ap-hint">{{ strings.placeAll }}</p>
         <button
           v-if="!checked"
           type="button"
@@ -197,6 +221,9 @@ function dragStyle(itemId: string) {
           {{ strings.check }}
         </button>
         <button v-else type="button" class="ap-button" @click="restart">
+          <svg class="ap-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5" />
+          </svg>
           {{ strings.retry }}
         </button>
       </div>
@@ -205,15 +232,19 @@ function dragStyle(itemId: string) {
 </template>
 
 <style scoped>
+/* A group: a dashed box that waits for its items. */
 .gp-zone {
   margin-bottom: 0.75rem;
-  padding: 0.75rem;
-  border: 2px dashed var(--player-border);
-  border-radius: 0.5rem;
+  padding: 14px;
+  border: 3px dashed var(--player-border);
+  border-radius: 18px;
 }
 
+/* The pool of items still to place: a soft fill, no dashes. */
 .gp-zone.is-pool {
   border-style: solid;
+  border-color: var(--player-soft);
+  background: var(--player-soft);
 }
 
 .gp-zone.is-target {
@@ -222,63 +253,62 @@ function dragStyle(itemId: string) {
 }
 
 .gp-zone-name {
-  display: block;
-  margin: 0 0 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+  width: 100%;
+  margin: 0 0 0.625rem;
   padding: 0;
   border: 0;
   color: inherit;
   background: none;
   font: inherit;
-  font-weight: 700;
+  font-size: 1.125rem;
+  font-weight: 800;
   text-align: left;
   overflow-wrap: anywhere;
+}
+
+.is-pool > .gp-zone-name {
+  color: var(--player-muted);
+  font-size: 0.8125rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
 
 .gp-zone-name:enabled {
   cursor: pointer;
 }
 
-.gp-zone-name:disabled {
-  color: inherit;
-}
-
-.gp-zone-name:focus-visible {
-  outline: 2px solid var(--player-accent);
-  outline-offset: 2px;
+.gp-place {
+  color: var(--player-accent);
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .gp-items {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  min-height: 2.75rem;
+  gap: 8px;
+  min-height: 56px;
 }
 
 .gp-item {
   display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  padding: 0.5rem 0.75rem;
-  border: 2px solid var(--player-border);
-  border-radius: 0.5rem;
-  color: inherit;
-  background: var(--player-surface);
-  font: inherit;
-  font-weight: 600;
-  overflow-wrap: anywhere;
+  gap: 6px;
+  max-width: 100%;
+  padding: 6px 16px;
+  border-radius: 14px;
+  font-size: 1.0625rem;
+  font-weight: 800;
   cursor: grab;
   /* Let a finger drag the item instead of scrolling the page. */
   touch-action: none;
   user-select: none;
-}
-
-.gp-item:focus-visible {
-  outline: 2px solid var(--player-accent);
-  outline-offset: 2px;
-}
-
-.gp-item.is-selected {
-  border-color: var(--player-accent);
 }
 
 .gp-item.is-dragging {
@@ -288,20 +318,19 @@ function dragStyle(itemId: string) {
   cursor: grabbing;
 }
 
-.gp-item.is-correct {
-  border-color: var(--player-correct);
-  background: var(--player-correct-bg);
-  cursor: default;
-}
-
+.gp-item.is-correct,
 .gp-item.is-wrong {
-  border-color: var(--player-wrong);
-  background: var(--player-wrong-bg);
   cursor: default;
 }
 
 .gp-image {
   max-height: 3.5rem;
-  border-radius: 0.25rem;
+  border-radius: 8px;
+}
+
+.gp-star {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: currentColor;
 }
 </style>

@@ -99,10 +99,10 @@ function select(side: 'left' | 'right', id: string) {
             v-for="pair in pairs"
             :key="pair.id"
             type="button"
-            class="mt-item"
+            class="ap-block mt-item"
             :class="{
               'is-selected': selectedLeft === pair.id,
-              'is-matched': matchedLeft.includes(pair.id),
+              'is-matched is-correct': matchedLeft.includes(pair.id),
               'is-wrong': wrong && selectedLeft === pair.id,
             }"
             :disabled="matchedLeft.includes(pair.id)"
@@ -110,7 +110,30 @@ function select(side: 'left' | 'right', id: string) {
             @click="select('left', pair.id)"
           >
             <img v-if="pair.image" class="mt-image" :src="pair.image" alt="" />
-            <span v-if="pair.prompt">{{ pair.prompt }}</span>
+            <span
+              v-if="
+                pair.prompt || matchedLeft.includes(pair.id) || (wrong && selectedLeft === pair.id)
+              "
+              class="mt-text"
+            >
+              <svg
+                v-if="matchedLeft.includes(pair.id)"
+                class="ap-icon"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path d="M5 12l5 5 9-10" />
+              </svg>
+              <svg
+                v-else-if="wrong && selectedLeft === pair.id"
+                class="ap-icon"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+              {{ pair.prompt }}
+            </span>
           </button>
         </div>
         <div class="mt-column">
@@ -118,27 +141,67 @@ function select(side: 'left' | 'right', id: string) {
             v-for="pair in rightItems"
             :key="pair.id"
             type="button"
-            class="mt-item"
+            class="ap-block mt-item"
             :class="{
               'is-selected': selectedRight === pair.id,
-              'is-matched': usedRight.includes(pair.id),
+              'is-matched is-correct': usedRight.includes(pair.id),
               'is-wrong': wrong && selectedRight === pair.id,
             }"
             :disabled="usedRight.includes(pair.id)"
             :aria-pressed="selectedRight === pair.id"
             @click="select('right', pair.id)"
           >
-            {{ pair.match }}
+            <span class="mt-text">
+              <svg
+                v-if="usedRight.includes(pair.id)"
+                class="ap-icon"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path d="M5 12l5 5 9-10" />
+              </svg>
+              <svg
+                v-else-if="wrong && selectedRight === pair.id"
+                class="ap-icon"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+              {{ pair.match }}
+            </span>
           </button>
         </div>
       </div>
 
-      <p class="ap-feedback" :class="wrong ? 'is-wrong' : 'is-correct'" role="status">
-        <template v-if="wrong">{{ strings.incorrect }}</template>
-        <template v-else-if="finished">{{ strings.completed }}</template>
-      </p>
-      <p class="ap-hint">{{ strings.mistakes(mistakes) }}</p>
+      <div class="ap-feedback mt-feedback" role="status">
+        <div v-if="wrong" class="ap-feedback-card is-wrong">
+          <span class="ap-feedback-icon" aria-hidden="true">
+            <svg class="ap-icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </span>
+          <strong class="ap-feedback-title">{{ strings.incorrect }}</strong>
+        </div>
+        <div v-else-if="finished" class="ap-final is-compact">
+          <div class="ap-confetti" aria-hidden="true"><i v-for="piece in 7" :key="piece" /></div>
+          <div class="ap-medal" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M12 2.8l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.8l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"
+              />
+            </svg>
+          </div>
+          <p class="ap-final-title">{{ strings.finalTitle }}</p>
+          <p class="ap-score">{{ strings.completed }}</p>
+        </div>
+      </div>
+      <div class="ap-counters">
+        <p>{{ strings.pairs(matchedLeft.length, pairs.length) }}</p>
+        <p>{{ strings.mistakes(mistakes) }}</p>
+      </div>
       <button v-if="finished" type="button" class="ap-button" @click="restart">
+        <svg class="ap-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5" />
+        </svg>
         {{ strings.retry }}
       </button>
     </template>
@@ -148,58 +211,45 @@ function select(side: 'left' | 'right', id: string) {
 <style scoped>
 .mt-columns {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
 }
 
 .mt-column {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 10px;
 }
 
 .mt-item {
-  display: flex;
   flex: 1;
   flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  min-height: 104px;
+  border-radius: 18px;
+  font-weight: 800;
+  text-align: center;
+}
+
+/* The check or the cross sits before the text, on the same line. */
+.mt-text {
+  display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.375rem;
-  min-height: 3rem;
-  padding: 0.625rem 0.75rem;
-  border: 2px solid var(--player-border);
-  border-radius: 0.5rem;
-  color: inherit;
-  background: var(--player-surface);
-  font: inherit;
-  font-weight: 600;
-  overflow-wrap: anywhere;
-  cursor: pointer;
+  gap: 6px;
+  max-width: 100%;
+  min-width: 0;
 }
 
-.mt-item:focus-visible {
-  outline: 2px solid var(--player-accent);
-  outline-offset: 2px;
-}
-
-.mt-item.is-selected {
-  border-color: var(--player-accent);
-}
-
-.mt-item.is-matched {
-  border-color: var(--player-correct);
-  background: var(--player-correct-bg);
-  cursor: default;
-}
-
-.mt-item.is-wrong {
-  border-color: var(--player-wrong);
-  background: var(--player-wrong-bg);
+/* Keeps the room of the "Incorrect" card, which only shows for an instant. */
+.mt-feedback {
+  min-height: 64px;
 }
 
 .mt-image {
   max-width: 100%;
   max-height: 6rem;
-  border-radius: 0.375rem;
+  border-radius: 10px;
 }
 </style>

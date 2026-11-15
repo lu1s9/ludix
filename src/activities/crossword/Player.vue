@@ -164,7 +164,7 @@ function cellLabel(cellKey: string): string {
       <div
         ref="board"
         class="cw-board"
-        :style="{ gridTemplateColumns: `repeat(${layout.width}, minmax(0, 2.25rem))` }"
+        :style="{ gridTemplateColumns: `repeat(${layout.width}, minmax(0, 2.75rem))` }"
       >
         <template v-for="row in layout.height" :key="row">
           <template v-for="col in layout.width" :key="col">
@@ -181,6 +181,17 @@ function cellLabel(cellKey: string): string {
               <span v-if="cells.get(key(row - 1, col - 1))?.number" class="cw-number">
                 {{ cells.get(key(row - 1, col - 1))?.number }}
               </span>
+              <svg
+                v-if="
+                  checked &&
+                  letters[key(row - 1, col - 1)] !== cells.get(key(row - 1, col - 1))?.solution
+                "
+                class="ap-icon cw-mark"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
               <input
                 type="text"
                 class="cw-input"
@@ -221,15 +232,34 @@ function cellLabel(cellKey: string): string {
         </section>
       </div>
 
-      <p class="ap-feedback" :class="solved ? 'is-correct' : 'is-wrong'" role="status">
-        <template v-if="solved">{{ strings.completed }}</template>
-        <template v-else-if="checked">{{ strings.incorrect }}</template>
-      </p>
+      <div class="ap-feedback" role="status">
+        <div v-if="solved" class="ap-final is-compact">
+          <div class="ap-confetti" aria-hidden="true"><i v-for="piece in 7" :key="piece" /></div>
+          <div class="ap-medal" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M12 2.8l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.8l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"
+              />
+            </svg>
+          </div>
+          <p class="ap-final-title">{{ strings.finalTitle }}</p>
+          <p class="ap-score">{{ strings.completed }}</p>
+        </div>
+        <div v-else-if="checked" class="ap-feedback-card is-wrong">
+          <span class="ap-feedback-icon" aria-hidden="true">
+            <svg class="ap-icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </span>
+          <strong class="ap-feedback-title">{{ strings.incorrect }}</strong>
+        </div>
+      </div>
       <div class="ap-actions">
         <button v-if="!solved" type="button" class="ap-button" @click="checked = true">
           {{ strings.check }}
         </button>
         <button v-else type="button" class="ap-button" @click="restart">
+          <svg class="ap-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5" />
+          </svg>
           {{ strings.retry }}
         </button>
       </div>
@@ -240,30 +270,34 @@ function cellLabel(cellKey: string): string {
 <style scoped>
 .cw-board {
   display: grid;
-  gap: 2px;
+  gap: 3px;
   justify-content: start;
 }
 
 .cw-cell {
   position: relative;
   display: block;
+  box-sizing: border-box;
   aspect-ratio: 1;
-  border: 2px solid var(--player-text);
-  border-radius: 0.125rem;
+  border: 2px solid var(--player-muted);
+  border-radius: 0.375rem;
   background: var(--player-surface);
 }
 
 .cw-cell.is-active-word {
+  border-color: var(--player-accent);
   background: var(--player-accent-soft);
 }
 
 .cw-cell.is-wrong {
   border-color: var(--player-wrong);
+  color: var(--player-wrong-text);
   background: var(--player-wrong-bg);
 }
 
 .cw-cell:focus-within {
-  outline: 2px solid var(--player-accent);
+  z-index: 1;
+  outline: 3px solid var(--player-accent);
   outline-offset: 1px;
 }
 
@@ -272,7 +306,20 @@ function cellLabel(cellKey: string): string {
   top: 0;
   left: 2px;
   font-size: 0.5625rem;
+  font-weight: 700;
   line-height: 1.2;
+  pointer-events: none;
+}
+
+/* A wrong letter is not told by its colour alone. */
+.cw-mark {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 0.5rem;
+  height: 0.5rem;
+  stroke-width: 4;
+  color: var(--player-wrong);
   pointer-events: none;
 }
 
@@ -284,7 +331,8 @@ function cellLabel(cellKey: string): string {
   color: inherit;
   background: transparent;
   font: inherit;
-  font-weight: 700;
+  font-size: 1.125rem;
+  font-weight: 800;
   text-align: center;
   text-transform: uppercase;
   caret-color: transparent;
@@ -302,23 +350,29 @@ function cellLabel(cellKey: string): string {
 }
 
 .cw-clues-title {
-  margin: 0 0 0.25rem;
+  margin: 0 0 0.375rem;
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .cw-clue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
   margin: 0 0 0.75rem;
   padding: 0;
   list-style: none;
 }
 
+/* A clue is a button too: tall enough for a finger. */
 .cw-clue {
   display: block;
+  box-sizing: border-box;
   width: 100%;
-  padding: 0.25rem 0.375rem;
-  border: 0;
-  border-radius: 0.25rem;
+  min-height: 56px;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid transparent;
+  border-radius: 12px;
   color: inherit;
   background: none;
   font: inherit;
@@ -328,12 +382,8 @@ function cellLabel(cellKey: string): string {
 }
 
 .cw-clue.is-active {
+  border-color: var(--player-accent);
   background: var(--player-accent-soft);
-}
-
-.cw-clue:focus-visible {
-  outline: 2px solid var(--player-accent);
-  outline-offset: 1px;
 }
 
 .cw-length {
