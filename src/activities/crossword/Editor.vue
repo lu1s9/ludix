@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { addBlockClass, cardClass, dangerButtonClass } from '@/components/editorStyles'
+import BlockList from '@/components/BlockList.vue'
+import { fieldLabelClass, warningClass } from '@/components/editorStyles'
 import LocalizedInput from '@/components/LocalizedInput.vue'
 import { generateCrossword } from '@/core/generators/crossword'
 import type { CrosswordContent, Locale } from '@/core/types'
@@ -37,22 +38,20 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="space-y-6">
-    <section
-      v-for="(entry, index) in content.entries"
-      :key="entry.id"
-      :class="cardClass"
-      :aria-label="t('crossword.entry', { n: index + 1 })"
-    >
-      <div class="flex items-center justify-between gap-3">
-        <h3 class="font-semibold">{{ t('crossword.entry', { n: index + 1 }) }}</h3>
-        <button type="button" :class="dangerButtonClass" @click="content.entries.splice(index, 1)">
-          {{ t('crossword.remove') }}
-        </button>
-      </div>
-      <div class="mt-3 grid gap-4 sm:grid-cols-[1fr_2fr]">
-        <div>
-          <label :for="`answer-${entry.id}`" class="text-sm font-medium text-slate-700">
+  <BlockList
+    :title="t('crossword.items')"
+    :items="content.entries"
+    :item-label="(n) => t('crossword.entry', { n })"
+    :remove-label="(n) => t('crossword.remove', { n })"
+    :add-label="t('crossword.add')"
+    labelled
+    @add="content.entries.push(createEntry())"
+    @remove="content.entries.splice($event, 1)"
+  >
+    <template #default="{ item: entry }">
+      <div class="flex flex-wrap gap-3">
+        <div class="flex-[1_1_9rem]">
+          <label :for="`answer-${entry.id}`" :class="fieldLabelClass">
             {{ t('crossword.answer') }}
           </label>
           <LocalizedInput
@@ -63,8 +62,8 @@ onMounted(() => {
             :placeholder="t('crossword.answerPlaceholder')"
           />
         </div>
-        <div>
-          <label :for="`clue-${entry.id}`" class="text-sm font-medium text-slate-700">
+        <div class="flex-[3_1_15rem]">
+          <label :for="`clue-${entry.id}`" :class="fieldLabelClass">
             {{ t('crossword.clue') }}
           </label>
           <LocalizedInput
@@ -76,13 +75,9 @@ onMounted(() => {
           />
         </div>
       </div>
-      <p v-if="skipped.includes(entry.id)" class="mt-2 text-sm text-amber-800" role="status">
+      <p v-if="skipped.includes(entry.id)" :class="warningClass" role="status">
         {{ t('crossword.skipped') }}
       </p>
-    </section>
-
-    <button type="button" :class="addBlockClass" @click="content.entries.push(createEntry())">
-      {{ t('crossword.add') }}
-    </button>
-  </div>
+    </template>
+  </BlockList>
 </template>

@@ -1,14 +1,22 @@
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, provide, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { registry } from '@/activities/registry'
-import CsvImport from '@/components/CsvImport.vue'
-import { checkboxClass } from '@/components/editorStyles'
-import ExportPanel from '@/components/ExportPanel.vue'
+import { importTargetKey } from '@/components/BlockList.vue'
+import {
+  cardClass,
+  fieldLabelClass,
+  iconAttrs,
+  linkButtonClass,
+  segmentClass,
+  segmentTrayClass,
+} from '@/components/editorStyles'
+import EditorTopBar from '@/components/EditorTopBar.vue'
 import LocalizedInput from '@/components/LocalizedInput.vue'
-import SharePanel from '@/components/SharePanel.vue'
+import ThemeSwatches from '@/components/ThemeSwatches.vue'
+import { resolveText } from '@/core/activity'
 import type { ActivityStorage } from '@/core/storage'
-import { LANGUAGES, LOCALES, THEME_IDS, type Activity, type Locale } from '@/core/types'
+import { LANGUAGES, LOCALES, type Activity, type Locale } from '@/core/types'
 import PlayerShell from '@/player/PlayerShell.vue'
 import { activeStorage } from '@/session'
 
@@ -32,20 +40,20 @@ const locale = computed<Locale>(() =>
     : (activity.value?.locales[0] ?? 'es'),
 )
 
-function toggleLanguage(language: Locale, event: Event) {
+/** Adds or takes out one of the languages of the activity. */
+function toggleLanguage(language: Locale) {
   if (!activity.value) return
-  const wanted = (event.target as HTMLInputElement).checked
+  const wanted = !activity.value.locales.includes(language)
   const next = LOCALES.filter((item) =>
     item === language ? wanted : activity.value?.locales.includes(item),
   )
   // An activity always has at least one language.
-  if (next.length === 0) {
-    ;(event.target as HTMLInputElement).checked = true
-    return
-  }
+  if (next.length === 0) return
   activity.value.locales = next
   if (wanted) editing.value = language
 }
+
+provide(importTargetKey, { activity, locale })
 
 // Where this activity was loaded from. Edits go back there even if the
 // person signs out meanwhile, so account data never lands on the device.
@@ -110,60 +118,31 @@ onBeforeUnmount(() => {
   document.removeEventListener('visibilitychange', onVisibilityChange)
   saveIfPending()
 })
-
-const inputClass =
-  'w-full rounded-md border border-slate-300 bg-white px-3 py-2 focus:border-indigo-600 focus:outline-none focus:ring-1 focus:ring-indigo-600'
-const tabClass =
-  'flex-1 rounded-md px-3 py-1.5 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600'
 </script>
 
 <template>
-  <p v-if="loadState === 'loading'" class="text-slate-600">{{ t('common.loading') }}</p>
+  <p v-if="loadState === 'loading'" class="pt-10 text-ink-muted">{{ t('common.loading') }}</p>
 
-  <div v-else-if="loadState === 'missing' || !activity || !definition">
-    <p class="text-slate-600">{{ t('common.notFound') }}</p>
-    <RouterLink :to="{ name: 'library' }" class="mt-2 inline-block text-indigo-700 hover:underline">
+  <div v-else-if="loadState === 'missing' || !activity || !definition" class="pt-10">
+    <p class="text-ink-muted">{{ t('common.notFound') }}</p>
+    <RouterLink :to="{ name: 'library' }" :class="[linkButtonClass, 'mt-2']">
       {{ t('common.backToActivities') }}
     </RouterLink>
   </div>
 
   <div v-else>
-    <div class="flex flex-wrap items-center justify-between gap-3">
-      <RouterLink :to="{ name: 'library' }" class="text-sm text-indigo-700 hover:underline">
-        ← {{ t('common.backToActivities') }}
-      </RouterLink>
-      <div class="flex items-center gap-4">
-        <span
-          class="text-sm"
-          :class="saveState === 'error' ? 'font-medium text-red-700' : 'text-slate-500'"
-          role="status"
-        >
-          {{ t(`editor.${saveState}`) }}
-        </span>
-        <RouterLink
-          :to="{ name: 'print', params: { id: activity.id } }"
-          class="text-sm font-medium text-indigo-700 hover:underline"
-        >
-          {{ t('print.print') }}
-        </RouterLink>
-        <RouterLink
-          :to="{ name: 'play', params: { id: activity.id } }"
-          class="rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
-        >
-          {{ t('common.play') }}
-        </RouterLink>
-      </div>
-    </div>
+    <EditorTopBar
+      :activity="activity"
+      :title="resolveText(activity.title, locale)"
+      :save-state="saveState"
+    />
 
-    <ExportPanel :activity="activity" class="mt-4" />
-    <SharePanel :activity="activity" class="mt-3" />
-
-    <div class="mt-4 flex gap-1 rounded-lg bg-slate-200 p-1 lg:hidden">
+    <div :class="[segmentTrayClass, 'mt-4 lg:hidden']">
       <button
         v-for="option in ['edit', 'preview'] as const"
         :key="option"
         type="button"
-        :class="[tabClass, panel === option ? 'bg-white shadow-sm' : 'text-slate-600']"
+        :class="segmentClass"
         :aria-pressed="panel === option"
         @click="panel = option"
       >
@@ -171,50 +150,22 @@ const tabClass =
       </button>
     </div>
 
-    <div class="mt-4 grid gap-6 lg:grid-cols-2">
-      <section :class="{ 'hidden lg:block': panel !== 'edit' }">
-        <div class="space-y-4 rounded-xl border border-slate-200 bg-white p-4">
-          <fieldset class="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <legend class="float-left mr-4 font-semibold">{{ t('editor.languages') }}</legend>
-            <label v-for="language in LOCALES" :key="language" class="flex items-center gap-2">
-              <input
-                type="checkbox"
-                :class="checkboxClass"
-                :checked="activity.locales.includes(language)"
-                @change="toggleLanguage(language, $event)"
-              />
-              {{ LANGUAGES[language] }}
-            </label>
-          </fieldset>
-          <div
-            v-if="activity.locales.length > 1"
-            class="flex gap-1 rounded-lg bg-slate-200 p-1"
-            role="group"
-            :aria-label="t('editor.writingIn')"
-          >
-            <button
-              v-for="language in activity.locales"
-              :key="language"
-              type="button"
-              :class="[tabClass, locale === language ? 'bg-white shadow-sm' : 'text-slate-600']"
-              :aria-pressed="locale === language"
-              @click="editing = language"
-            >
-              {{ LANGUAGES[language] }}
-            </button>
-          </div>
+    <div class="mt-4 grid items-start gap-6 lg:mt-6 lg:grid-cols-[minmax(0,1fr)_27.5rem]">
+      <div :class="{ 'hidden lg:block': panel !== 'edit' }">
+        <section :class="[cardClass, 'space-y-4']" :aria-label="t('editor.general')">
           <div>
-            <label for="activity-title" class="font-semibold">{{ t('editor.title') }}</label>
+            <label for="activity-title" :class="fieldLabelClass">{{ t('editor.title') }}</label>
             <LocalizedInput
               id="activity-title"
               v-model="activity.title"
               :locale="locale"
-              class="mt-1"
+              display
+              class="-ml-2.5"
               :placeholder="t('editor.titlePlaceholder')"
             />
           </div>
           <div>
-            <label for="activity-instructions" class="font-semibold">
+            <label for="activity-instructions" :class="fieldLabelClass">
               {{ t('editor.instructions') }}
             </label>
             <LocalizedInput
@@ -227,15 +178,50 @@ const tabClass =
               @update:model-value="activity.instructions = $event"
             />
           </div>
-          <div class="flex items-center gap-3">
-            <label for="activity-theme" class="font-semibold">{{ t('editor.theme') }}</label>
-            <select id="activity-theme" v-model="activity.theme" :class="[inputClass, 'w-auto']">
-              <option v-for="theme in THEME_IDS" :key="theme" :value="theme">
-                {{ t(`themes.${theme}`) }}
-              </option>
-            </select>
+          <div class="flex flex-wrap gap-x-8 gap-y-4">
+            <fieldset>
+              <legend :class="fieldLabelClass">{{ t('editor.languages') }}</legend>
+              <div class="mt-1 flex flex-wrap gap-2">
+                <!-- The mark changes with the state: a check when the language is in, a plus when not. -->
+                <button
+                  v-for="language in LOCALES"
+                  :key="language"
+                  type="button"
+                  class="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full border px-4 text-sm font-semibold"
+                  :class="
+                    activity.locales.includes(language)
+                      ? 'border-ink bg-ink text-white'
+                      : 'border-line-strong bg-white text-ink hover:bg-sand'
+                  "
+                  :aria-pressed="activity.locales.includes(language)"
+                  @click="toggleLanguage(language)"
+                >
+                  <svg v-bind="iconAttrs" stroke-width="3" class="size-3.5">
+                    <path v-if="activity.locales.includes(language)" d="M5 12.5l4.5 4.5L19 7.5" />
+                    <path v-else d="M12 5v14M5 12h14" />
+                  </svg>
+                  {{ LANGUAGES[language] }}
+                </button>
+              </div>
+            </fieldset>
+            <ThemeSwatches v-model="activity.theme" />
           </div>
-        </div>
+          <div v-if="activity.locales.length > 1">
+            <span id="writing-in" :class="fieldLabelClass">{{ t('editor.writingIn') }}</span>
+            <div :class="[segmentTrayClass, 'mt-1']" role="group" aria-labelledby="writing-in">
+              <button
+                v-for="language in activity.locales"
+                :key="language"
+                type="button"
+                :class="segmentClass"
+                :aria-pressed="locale === language"
+                @click="editing = language"
+              >
+                {{ LANGUAGES[language] }}
+              </button>
+            </div>
+          </div>
+        </section>
         <component
           :is="definition.Editor"
           :key="locale"
@@ -243,19 +229,20 @@ const tabClass =
           :locale="locale"
           class="mt-6"
         />
-        <CsvImport :activity="activity" :locale="locale" class="mt-6" />
-      </section>
+      </div>
 
-      <section :class="{ 'hidden lg:block': panel !== 'preview' }">
-        <div class="lg:sticky lg:top-4">
-          <h2 class="hidden text-sm font-medium text-slate-500 lg:block">
-            {{ t('editor.preview') }}
-          </h2>
-          <div class="overflow-hidden rounded-xl border border-slate-200 lg:mt-2">
+      <aside :class="{ 'hidden lg:block': panel !== 'preview' }" :aria-label="t('editor.preview')">
+        <div class="lg:sticky lg:top-24">
+          <p class="hidden text-[13px] font-semibold text-ink-muted lg:block">
+            {{ t('editor.preview') }} · {{ t('editor.previewHint') }}
+          </p>
+          <div
+            class="overflow-hidden rounded-card border border-line lg:mt-2.5 lg:max-h-[calc(100vh-9rem)] lg:overflow-y-auto"
+          >
             <PlayerShell :activity="activity" :locale="locale" :player="definition.Player" />
           </div>
         </div>
-      </section>
+      </aside>
     </div>
   </div>
 </template>

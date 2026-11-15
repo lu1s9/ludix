@@ -18,8 +18,10 @@ const linkClass =
 
 <template>
   <header class="border-b border-line bg-paper">
+    <!-- As wide as the page below it: the Editor is wider than the rest. -->
     <div
-      class="mx-auto flex max-w-280 flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 sm:px-6 sm:py-4"
+      class="mx-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 sm:px-6 sm:py-4"
+      :class="$route.meta.wide ? 'max-w-340' : 'max-w-280'"
     >
       <RouterLink
         :to="{ name: 'home' }"

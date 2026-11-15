@@ -69,16 +69,27 @@
   "library": {
     "title": "My activities",
     "empty": "You have not created any activities yet.",
-    "createFirst": "Create my first activity",
     "updated": "Edited on {date}",
-    "confirmDelete": "Delete \"{title}\"? This cannot be undone.",
+    "confirmDelete": "Delete \"{title}\"?",
     "loadError": "Your activities could not be loaded.",
     "inAccount": "Saved in your account ({email}).",
     "onDevice": "You have 1 activity saved only on this device. | You have {n} activities saved only on this device.",
     "moveToAccount": "Move them to my account",
     "moveError": "Not all of them could be moved. The rest are still on this device.",
-    "import": "Import activity (JSON)",
-    "importError": "The file could not be imported. It must be a JSON file downloaded from this app."
+    "import": "Open an editable copy",
+    "importError": "The file could not be imported. It must be a JSON file downloaded from this app.",
+    "inBrowser": "They are saved in this browser.",
+    "signInHint": "Sign in to see them on other devices too.",
+    "create": "Create activity",
+    "emptyHint": "Your first activity is a few minutes away. Pick a type to start:",
+    "importHere": "Were you given an editable copy? Open it here",
+    "playNamed": "Play \"{title}\"",
+    "moreActions": "More actions for \"{title}\"",
+    "deleteWarning": "This cannot be undone.",
+    "deleteNote": "To keep a copy, download it from the Editor first.",
+    "deleteConfirm": "Yes, delete",
+    "deleteCancel": "Cancel",
+    "deleteError": "It could not be deleted. The activity is still in your list; try again."
   },
   "editor": {
     "title": "Title",
@@ -87,6 +98,8 @@
     "instructionsPlaceholder": "What the player should do",
     "edit": "Edit",
     "preview": "Preview",
+    "previewHint": "how players will see it",
+    "general": "General details",
     "saving": "Saving…",
     "saved": "Saved",
     "error": "Could not save",
@@ -114,7 +127,9 @@
     "error": "Could not sign in. Please try again in a few minutes."
   },
   "share": {
-    "title": "Share with a link",
+    "share": "Share",
+    "close": "Close",
+    "withLink": "With a link",
     "signInFirst": "You need an account to share with a link.",
     "toggle": "Anyone with the link can play",
     "link": "Link to play",
@@ -127,16 +142,22 @@
     "goHome": "Go to the home page"
   },
   "export": {
-    "download": "Download HTML",
+    "title": "Download",
+    "download": "Download",
+    "offline": "Play without internet",
+    "offlineHint": "A file that opens with a double click.",
+    "editable": "Editable copy",
+    "editableHint": "To back it up or give it to someone else.",
     "downloadError": "The file could not be created. Please try again.",
-    "embed": "Embed code",
+    "embed": "Embed on your site",
+    "embedHint": "For a blog or school platform.",
+    "showCode": "Show code",
     "embedHelp": "Download the HTML and upload it to your website or platform. Then paste the address where it lives to get the code that embeds it in another page.",
     "urlLabel": "Address of the file you uploaded",
     "urlPlaceholder": "https://your-site.org/activity.html",
     "codeLabel": "Code",
     "copy": "Copy code",
-    "copied": "Copied",
-    "downloadJson": "Download JSON"
+    "copied": "Copied"
   },
   "image": {
     "add": "+ Add image",
@@ -145,6 +166,7 @@
   },
   "csv": {
     "title": "Import from a spreadsheet",
+    "open": "Paste from a spreadsheet",
     "intro": "Copy the cells from your spreadsheet and paste them here, or choose a CSV file. Each row adds one item to the activity.",
     "columnsLabel": "Columns:",
     "paste": "Rows",
@@ -186,9 +208,10 @@
     "down": "Down"
   },
   "trueFalse": {
+    "items": "Statements",
     "statement": "Statement {n}",
     "placeholder": "Write a statement",
-    "remove": "Remove statement",
+    "remove": "Remove statement {n}",
     "add": "+ Add statement",
     "answerLegend": "The statement is:",
     "true": "True",
@@ -196,30 +219,33 @@
     "shuffle": "Shuffle the order of the statements when playing"
   },
   "matching": {
+    "items": "Pairs",
     "pair": "Pair {n}",
     "prompt": "Item (text, image or both)",
     "promptPlaceholder": "For example: Dog",
     "match": "Its match",
     "matchPlaceholder": "For example: Perro",
-    "remove": "Remove pair",
+    "remove": "Remove pair {n}",
     "add": "+ Add pair"
   },
   "memory": {
     "hint": "Each pair is two cards. Leave the second one empty to use two identical cards.",
+    "items": "Pairs",
     "pair": "Pair {n}",
     "first": "Card 1",
     "second": "Card 2",
     "textPlaceholder": "Card text",
-    "remove": "Remove pair",
+    "remove": "Remove pair {n}",
     "add": "+ Add pair"
   },
   "grouping": {
+    "items": "Groups",
     "group": "Group {n}",
     "namePlaceholder": "Group name",
     "itemPlaceholder": "Item {n}",
     "addItem": "+ Add item",
     "removeItem": "Remove item {n}",
-    "removeGroup": "Remove group",
+    "removeGroup": "Remove group {n}",
     "addGroup": "+ Add group"
   },
   "wordSearch": {
@@ -234,19 +260,21 @@
     "regenerate": "Generate another grid"
   },
   "crossword": {
+    "items": "Words",
     "entry": "Word {n}",
     "answer": "Answer",
     "answerPlaceholder": "For example: Moon",
     "clue": "Clue",
     "cluePlaceholder": "For example: Earth's natural satellite",
-    "remove": "Remove word",
+    "remove": "Remove word {n}",
     "add": "+ Add word",
     "skipped": "This word could not be crossed with the others, so it is not in the crossword."
   },
   "multipleChoice": {
+    "items": "Questions",
     "question": "Question {n}",
     "promptPlaceholder": "Write the question",
-    "removeQuestion": "Remove question",
+    "removeQuestion": "Remove question {n}",
     "addQuestion": "+ Add question",
     "optionsLegend": "Options (tick the correct ones)",
     "optionPlaceholder": "Option {n}",

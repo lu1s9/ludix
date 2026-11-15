@@ -5,6 +5,7 @@ import { buildActivityHtml, buildEmbedCode, exportFileName, fetchPlayerAssets } 
 import { resolveText } from '@/core/activity'
 import { isRemoteImage, mapImages } from '@/core/imageRefs'
 import type { Activity } from '@/core/types'
+import { fieldLabelClass, iconAttrs, inputClass, secondaryButtonClass } from './editorStyles'
 
 const props = defineProps<{ activity: Activity }>()
 const { t } = useI18n()
@@ -74,74 +75,103 @@ async function copyEmbedCode() {
   }
 }
 
-const buttonClass =
-  'rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 disabled:cursor-wait disabled:opacity-60'
-const inputClass =
-  'w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm focus:border-indigo-600 focus:outline-none focus:ring-1 focus:ring-indigo-600'
+const downloads = [
+  { format: 'html', title: 'export.offline', hint: 'export.offlineHint' },
+  { format: 'json', title: 'export.editable', hint: 'export.editableHint' },
+] as const
+
+const rowClass = 'flex items-center gap-3 border-b border-line py-2.5'
+const tileClass = 'flex size-10 flex-none items-center justify-center rounded-btn bg-sand text-ink'
 </script>
 
 <template>
-  <div>
-    <div class="flex flex-wrap items-center gap-2">
+  <section>
+    <h3 class="text-sm font-extrabold tracking-wider uppercase">{{ t('export.title') }}</h3>
+
+    <div v-for="item in downloads" :key="item.format" :class="rowClass">
+      <span :class="tileClass">
+        <svg v-bind="iconAttrs" class="size-5">
+          <path v-if="item.format === 'html'" d="M12 4v11M7 11l5 5 5-5M5 20h14" />
+          <path
+            v-else
+            d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6"
+          />
+        </svg>
+      </span>
+      <span class="flex min-w-0 flex-1 flex-col gap-0.5">
+        <span :id="`export-${item.format}`" class="text-[15px] font-semibold">
+          {{ t(item.title) }}
+        </span>
+        <span class="text-[13px] text-ink-muted">{{ t(item.hint) }}</span>
+      </span>
+      <!-- Named "Download" plus the row title, so the two buttons differ. -->
       <button
-        v-for="format in ['html', 'json'] as const"
-        :key="format"
+        :id="`export-${item.format}-button`"
         type="button"
-        :class="buttonClass"
+        :class="secondaryButtonClass"
+        :aria-labelledby="`export-${item.format}-button export-${item.format}`"
         :disabled="downloadState === 'working'"
-        @click="download(format)"
+        @click="download(item.format)"
       >
-        {{ t(format === 'html' ? 'export.download' : 'export.downloadJson') }}
+        {{ t('export.download') }}
       </button>
+    </div>
+
+    <div :class="[rowClass, { 'border-b-0': !embedOpen }]">
+      <span :class="tileClass">
+        <svg v-bind="iconAttrs" class="size-5">
+          <path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14" />
+        </svg>
+      </span>
+      <span class="flex min-w-0 flex-1 flex-col gap-0.5">
+        <span class="text-[15px] font-semibold">{{ t('export.embed') }}</span>
+        <span class="text-[13px] text-ink-muted">{{ t('export.embedHint') }}</span>
+      </span>
       <button
         type="button"
-        :class="buttonClass"
+        :class="secondaryButtonClass"
         :aria-expanded="embedOpen"
         aria-controls="embed-panel"
         @click="embedOpen = !embedOpen"
       >
-        {{ t('export.embed') }}
+        {{ t('export.showCode') }}
       </button>
     </div>
-    <p v-if="downloadState === 'error'" class="mt-2 text-sm text-red-700" role="alert">
+    <p v-if="downloadState === 'error'" class="mt-2 text-sm font-medium text-danger" role="alert">
       {{ t('export.downloadError') }}
     </p>
 
-    <div
-      v-if="embedOpen"
-      id="embed-panel"
-      class="mt-3 space-y-3 rounded-xl border border-slate-200 bg-white p-4"
-    >
-      <p class="text-sm text-slate-600">{{ t('export.embedHelp') }}</p>
+    <div v-if="embedOpen" id="embed-panel" class="mt-3 space-y-3">
+      <p class="text-sm text-ink-muted">{{ t('export.embedHelp') }}</p>
       <div>
-        <label for="hosted-url" class="text-sm font-medium">{{ t('export.urlLabel') }}</label>
+        <label for="hosted-url" :class="fieldLabelClass">{{ t('export.urlLabel') }}</label>
         <input
           id="hosted-url"
           v-model="hostedUrl"
           type="url"
-          :class="[inputClass, 'mt-1']"
+          :class="[inputClass, 'mt-1 text-sm']"
           :placeholder="t('export.urlPlaceholder')"
         />
       </div>
       <div>
-        <label for="embed-code" class="text-sm font-medium">{{ t('export.codeLabel') }}</label>
+        <label for="embed-code" :class="fieldLabelClass">{{ t('export.codeLabel') }}</label>
         <textarea
           id="embed-code"
           readonly
           rows="3"
-          :class="[inputClass, 'mt-1 font-mono']"
+          :class="[inputClass, 'mt-1 font-mono text-sm']"
           :value="embedCode"
           @focus="($event.target as HTMLTextAreaElement).select()"
         />
       </div>
       <div class="flex items-center gap-3">
-        <button type="button" :class="buttonClass" @click="copyEmbedCode">
+        <button type="button" :class="secondaryButtonClass" @click="copyEmbedCode">
           {{ t('export.copy') }}
         </button>
-        <span class="text-sm text-green-700" role="status">
+        <span class="text-sm font-medium" role="status">
           {{ copied ? t('export.copied') : '' }}
         </span>
       </div>
     </div>
-  </div>
+  </section>
 </template>

@@ -69,16 +69,27 @@
   "library": {
     "title": "Mis actividades",
     "empty": "Todavía no has creado ninguna actividad.",
-    "createFirst": "Crear mi primera actividad",
     "updated": "Editada el {date}",
-    "confirmDelete": "¿Borrar «{title}»? Esta acción no se puede deshacer.",
+    "confirmDelete": "¿Borrar «{title}»?",
     "loadError": "No se pudieron cargar tus actividades.",
     "inAccount": "Guardadas en tu cuenta ({email}).",
     "onDevice": "Tienes 1 actividad guardada solo en este dispositivo. | Tienes {n} actividades guardadas solo en este dispositivo.",
     "moveToAccount": "Pasarlas a mi cuenta",
     "moveError": "No se pudieron pasar todas. Las que faltan siguen en este dispositivo.",
-    "import": "Importar actividad (JSON)",
-    "importError": "No se pudo importar el archivo. Debe ser un JSON descargado desde esta aplicación."
+    "import": "Abrir una copia editable",
+    "importError": "No se pudo importar el archivo. Debe ser un JSON descargado desde esta aplicación.",
+    "inBrowser": "Se guardan en este navegador.",
+    "signInHint": "Inicia sesión para verlas también en otros dispositivos.",
+    "create": "Crear actividad",
+    "emptyHint": "Tu primera actividad está a unos minutos. Elige un tipo para empezar:",
+    "importHere": "¿Te pasaron una copia editable? Ábrela aquí",
+    "playNamed": "Jugar «{title}»",
+    "moreActions": "Más acciones para «{title}»",
+    "deleteWarning": "Esta acción no se puede deshacer.",
+    "deleteNote": "Si quieres conservar una copia, descárgala antes desde el Editor.",
+    "deleteConfirm": "Sí, borrar",
+    "deleteCancel": "Cancelar",
+    "deleteError": "No se pudo borrar. La actividad sigue en tu lista; inténtalo de nuevo."
   },
   "editor": {
     "title": "Título",
@@ -87,6 +98,8 @@
     "instructionsPlaceholder": "Lo que debe hacer quien juegue",
     "edit": "Editar",
     "preview": "Vista previa",
+    "previewHint": "así lo verá quien juegue",
+    "general": "Datos generales",
     "saving": "Guardando…",
     "saved": "Guardado",
     "error": "No se pudo guardar",
@@ -114,7 +127,9 @@
     "error": "No se pudo iniciar sesión. Inténtalo de nuevo en unos minutos."
   },
   "share": {
-    "title": "Compartir con un enlace",
+    "share": "Compartir",
+    "close": "Cerrar",
+    "withLink": "Con un enlace",
     "signInFirst": "Para compartir con un enlace necesitas una cuenta.",
     "toggle": "Cualquier persona con el enlace puede jugar",
     "link": "Enlace para jugar",
@@ -127,16 +142,22 @@
     "goHome": "Ir al inicio"
   },
   "export": {
-    "download": "Descargar HTML",
+    "title": "Descargar",
+    "download": "Descargar",
+    "offline": "Para jugar sin internet",
+    "offlineHint": "Un archivo que se abre con doble clic.",
+    "editable": "Copia editable",
+    "editableHint": "Para respaldarla o dársela a otra persona.",
     "downloadError": "No se pudo generar el archivo. Inténtalo de nuevo.",
-    "embed": "Código para insertar",
+    "embed": "Insertar en tu sitio",
+    "embedHint": "Para un blog o plataforma escolar.",
+    "showCode": "Ver código",
     "embedHelp": "Descarga el HTML y súbelo a tu sitio web o plataforma. Luego pega aquí la dirección donde quedó para obtener el código que lo inserta en otra página.",
     "urlLabel": "Dirección del archivo que subiste",
     "urlPlaceholder": "https://tu-sitio.org/actividad.html",
     "codeLabel": "Código",
     "copy": "Copiar código",
-    "copied": "Copiado",
-    "downloadJson": "Descargar JSON"
+    "copied": "Copiado"
   },
   "image": {
     "add": "+ Agregar imagen",
@@ -145,6 +166,7 @@
   },
   "csv": {
     "title": "Importar desde una hoja de cálculo",
+    "open": "Pegar desde una hoja de cálculo",
     "intro": "Copia las celdas de tu hoja de cálculo y pégalas aquí, o elige un archivo CSV. Cada fila agrega un elemento a la actividad.",
     "columnsLabel": "Columnas:",
     "paste": "Filas",
@@ -186,9 +208,10 @@
     "down": "Verticales"
   },
   "trueFalse": {
+    "items": "Afirmaciones",
     "statement": "Afirmación {n}",
     "placeholder": "Escribe una afirmación",
-    "remove": "Quitar afirmación",
+    "remove": "Quitar la afirmación {n}",
     "add": "+ Agregar afirmación",
     "answerLegend": "La afirmación es:",
     "true": "Verdadera",
@@ -196,30 +219,33 @@
     "shuffle": "Mezclar el orden de las afirmaciones al jugar"
   },
   "matching": {
+    "items": "Parejas",
     "pair": "Pareja {n}",
     "prompt": "Elemento (texto, imagen o ambos)",
     "promptPlaceholder": "Por ejemplo: Perro",
     "match": "Su pareja",
     "matchPlaceholder": "Por ejemplo: Dog",
-    "remove": "Quitar pareja",
+    "remove": "Quitar la pareja {n}",
     "add": "+ Agregar pareja"
   },
   "memory": {
     "hint": "Cada pareja son dos cartas. Deja la segunda vacía para usar dos cartas iguales.",
+    "items": "Parejas",
     "pair": "Pareja {n}",
     "first": "Carta 1",
     "second": "Carta 2",
     "textPlaceholder": "Texto de la carta",
-    "remove": "Quitar pareja",
+    "remove": "Quitar la pareja {n}",
     "add": "+ Agregar pareja"
   },
   "grouping": {
+    "items": "Grupos",
     "group": "Grupo {n}",
     "namePlaceholder": "Nombre del grupo",
     "itemPlaceholder": "Elemento {n}",
     "addItem": "+ Agregar elemento",
     "removeItem": "Quitar el elemento {n}",
-    "removeGroup": "Quitar grupo",
+    "removeGroup": "Quitar el grupo {n}",
     "addGroup": "+ Agregar grupo"
   },
   "wordSearch": {
@@ -234,19 +260,21 @@
     "regenerate": "Generar otra cuadrícula"
   },
   "crossword": {
+    "items": "Palabras",
     "entry": "Palabra {n}",
     "answer": "Respuesta",
     "answerPlaceholder": "Por ejemplo: Luna",
     "clue": "Pista",
     "cluePlaceholder": "Por ejemplo: Satélite natural de la Tierra",
-    "remove": "Quitar palabra",
+    "remove": "Quitar la palabra {n}",
     "add": "+ Agregar palabra",
     "skipped": "Esta palabra no se pudo cruzar con las demás, así que no aparece en el crucigrama."
   },
   "multipleChoice": {
+    "items": "Preguntas",
     "question": "Pregunta {n}",
     "promptPlaceholder": "Escribe la pregunta",
-    "removeQuestion": "Quitar pregunta",
+    "removeQuestion": "Quitar la pregunta {n}",
     "addQuestion": "+ Agregar pregunta",
     "optionsLegend": "Opciones (marca las correctas)",
     "optionPlaceholder": "Opción {n}",

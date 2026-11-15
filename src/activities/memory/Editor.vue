@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
-import { addBlockClass, cardClass, dangerButtonClass } from '@/components/editorStyles'
+import BlockList from '@/components/BlockList.vue'
+import { fieldLabelClass } from '@/components/editorStyles'
 import ImagePicker from '@/components/ImagePicker.vue'
 import LocalizedInput from '@/components/LocalizedInput.vue'
 import type { Locale, MemoryContent } from '@/core/types'
@@ -13,24 +14,23 @@ const { t } = useI18n()
 </script>
 
 <template>
-  <div class="space-y-6">
-    <p class="text-sm text-slate-600">{{ t('memory.hint') }}</p>
-
-    <section
-      v-for="(pair, index) in content.pairs"
-      :key="pair.id"
-      :class="cardClass"
-      :aria-label="t('memory.pair', { n: index + 1 })"
-    >
-      <div class="flex items-center justify-between gap-3">
-        <h3 class="font-semibold">{{ t('memory.pair', { n: index + 1 }) }}</h3>
-        <button type="button" :class="dangerButtonClass" @click="content.pairs.splice(index, 1)">
-          {{ t('memory.remove') }}
-        </button>
-      </div>
-      <div class="mt-3 grid gap-4 sm:grid-cols-2">
-        <div v-for="side in ['first', 'second'] as const" :key="side">
-          <label :for="`${side}-${pair.id}`" class="text-sm font-medium text-slate-700">
+  <BlockList
+    :title="t('memory.items')"
+    :items="content.pairs"
+    :item-label="(n) => t('memory.pair', { n })"
+    :remove-label="(n) => t('memory.remove', { n })"
+    :add-label="t('memory.add')"
+    labelled
+    @add="content.pairs.push(createPair())"
+    @remove="content.pairs.splice($event, 1)"
+  >
+    <template #hint>
+      <p class="mt-2 text-sm text-ink-muted">{{ t('memory.hint') }}</p>
+    </template>
+    <template #default="{ item: pair }">
+      <div class="flex flex-wrap gap-3">
+        <div v-for="side in ['first', 'second'] as const" :key="side" class="flex-[1_1_13rem]">
+          <label :for="`${side}-${pair.id}`" :class="fieldLabelClass">
             {{ t(`memory.${side}`) }}
           </label>
           <LocalizedInput
@@ -40,13 +40,9 @@ const { t } = useI18n()
             class="mt-1"
             :placeholder="t('memory.textPlaceholder')"
           />
-          <ImagePicker v-model="pair[side].image" class="mt-2" />
+          <ImagePicker v-model="pair[side].image" class="mt-1" />
         </div>
       </div>
-    </section>
-
-    <button type="button" :class="addBlockClass" @click="content.pairs.push(createPair())">
-      {{ t('memory.add') }}
-    </button>
-  </div>
+    </template>
+  </BlockList>
 </template>

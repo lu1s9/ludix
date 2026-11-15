@@ -26,10 +26,12 @@ watchEffect(() => {
       {{ t('app.skipToContent') }}
     </a>
     <AppHeader class="print:hidden" />
+    <!-- The editor is wider than the other pages and brings its own bar on top. -->
     <main
       id="main"
       tabindex="-1"
-      class="mx-auto w-full max-w-280 flex-1 px-4 py-10 sm:px-6 print:max-w-none print:p-0"
+      class="mx-auto w-full flex-1 px-4 sm:px-6 print:max-w-none print:p-0"
+      :class="$route.meta.wide ? 'max-w-340 pb-10' : 'max-w-280 py-10'"
     >
       <RouterView />
     </main>

@@ -1,13 +1,10 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
-import {
-  addBlockClass,
-  cardClass,
-  dangerButtonClass,
-  linkButtonClass,
-} from '@/components/editorStyles'
+import BlockList from '@/components/BlockList.vue'
+import { linkButtonClass } from '@/components/editorStyles'
 import ImagePicker from '@/components/ImagePicker.vue'
 import LocalizedInput from '@/components/LocalizedInput.vue'
+import RemoveButton from '@/components/RemoveButton.vue'
 import type { GroupingContent, Locale } from '@/core/types'
 import { createGroup, createItem } from './defaults'
 
@@ -18,65 +15,47 @@ const { t } = useI18n()
 </script>
 
 <template>
-  <div class="space-y-6">
-    <section
-      v-for="(group, groupIndex) in content.groups"
-      :key="group.id"
-      :class="cardClass"
-      :aria-label="t('grouping.group', { n: groupIndex + 1 })"
-    >
-      <div class="flex items-center justify-between gap-3">
-        <label :for="`group-${group.id}`" class="font-semibold">
-          {{ t('grouping.group', { n: groupIndex + 1 }) }}
-        </label>
-        <button
-          type="button"
-          :class="dangerButtonClass"
-          @click="content.groups.splice(groupIndex, 1)"
-        >
-          {{ t('grouping.removeGroup') }}
-        </button>
-      </div>
+  <BlockList
+    :title="t('grouping.items')"
+    :items="content.groups"
+    :item-label="(n) => t('grouping.group', { n })"
+    :remove-label="(n) => t('grouping.removeGroup', { n })"
+    :add-label="t('grouping.addGroup')"
+    @add="content.groups.push(createGroup())"
+    @remove="content.groups.splice($event, 1)"
+  >
+    <template #default="{ item: group, index }">
       <LocalizedInput
-        :id="`group-${group.id}`"
         v-model="group.name"
         :locale="locale"
-        class="mt-2"
         :placeholder="t('grouping.namePlaceholder')"
+        :aria-label="t('grouping.group', { n: index + 1 })"
       />
 
-      <ul class="mt-4 space-y-3">
+      <ul class="mt-2 space-y-1.5">
         <li v-for="(item, itemIndex) in group.items" :key="item.id">
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2.5">
             <LocalizedInput
               v-model="item.text"
               :locale="locale"
               :placeholder="t('grouping.itemPlaceholder', { n: itemIndex + 1 })"
               :aria-label="t('grouping.itemPlaceholder', { n: itemIndex + 1 })"
             />
-            <button
-              type="button"
-              :class="[dangerButtonClass, 'size-8 flex-none']"
-              :aria-label="t('grouping.removeItem', { n: itemIndex + 1 })"
+            <RemoveButton
+              :label="t('grouping.removeItem', { n: itemIndex + 1 })"
               @click="group.items.splice(itemIndex, 1)"
-            >
-              ✕
-            </button>
+            />
           </div>
-          <ImagePicker v-model="item.image" class="mt-1" />
+          <ImagePicker v-model="item.image" />
         </li>
       </ul>
       <button
         type="button"
-        :class="[linkButtonClass, 'mt-3']"
+        :class="[linkButtonClass, 'mt-1']"
         @click="group.items.push(createItem())"
       >
         {{ t('grouping.addItem') }}
       </button>
-    </section>
-
-    <button type="button" :class="addBlockClass" @click="content.groups.push(createGroup())">
-      {{ t('grouping.addGroup') }}
-    </button>
-  </div>
+    </template>
+  </BlockList>
 </template>

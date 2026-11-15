@@ -2,13 +2,15 @@
 // A text field that edits one language of a LocalizedText.
 // Extra attributes (id, placeholder, aria-label…) go to the field itself.
 import type { Locale, LocalizedText } from '@/core/types'
-import { inputClass } from './editorStyles'
+import { inputClass, titleInputClass } from './editorStyles'
 
 const text = defineModel<LocalizedText>({ required: true })
 const props = defineProps<{
   locale: Locale
   /** A text area instead of a single line. */
   multiline?: boolean
+  /** The large field of the activity title, edited in place. */
+  display?: boolean
 }>()
 
 function update(event: Event) {
@@ -25,5 +27,11 @@ function update(event: Event) {
     :value="text[locale] ?? ''"
     @input="update"
   />
-  <input v-else type="text" :class="inputClass" :value="text[locale] ?? ''" @input="update" />
+  <input
+    v-else
+    type="text"
+    :class="display ? titleInputClass : inputClass"
+    :value="text[locale] ?? ''"
+    @input="update"
+  />
 </template>

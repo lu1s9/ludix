@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { compressImage } from '@/core/images'
-import { dangerButtonClass, linkButtonClass } from './editorStyles'
+import { dangerButtonClass, fileLabelFocusClass, linkButtonClass } from './editorStyles'
 
 /** The image as a data URI, or undefined when there is none. */
 const image = defineModel<string | undefined>({ required: true })
@@ -28,15 +28,15 @@ async function pick(event: Event) {
 <template>
   <div>
     <div v-if="image" class="flex items-end gap-3">
-      <img :src="image" alt="" class="max-h-24 rounded-md border border-slate-200" />
+      <img :src="image" alt="" class="max-h-24 rounded-cell border border-line" />
       <button type="button" :class="dangerButtonClass" @click="image = undefined">
         {{ t('image.remove') }}
       </button>
     </div>
-    <label v-else :class="[linkButtonClass, 'cursor-pointer focus-within:underline']">
+    <label v-else :class="[linkButtonClass, fileLabelFocusClass]">
       {{ t('image.add') }}
       <input type="file" accept="image/*" class="sr-only" @change="pick" />
     </label>
-    <p v-if="failed" class="mt-1 text-sm text-red-700" role="alert">{{ t('image.error') }}</p>
+    <p v-if="failed" class="mt-1 text-sm text-danger" role="alert">{{ t('image.error') }}</p>
   </div>
 </template>

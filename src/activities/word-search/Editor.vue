@@ -1,13 +1,15 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
+import BlockList from '@/components/BlockList.vue'
 import {
-  addBlockClass,
   cardClass,
   checkboxClass,
-  dangerButtonClass,
+  checkLabelClass,
+  fieldLabelClass,
   inputClass,
   linkButtonClass,
+  warningClass,
 } from '@/components/editorStyles'
 import LocalizedInput from '@/components/LocalizedInput.vue'
 import { generateWordSearch } from '@/core/generators/wordSearch'
@@ -42,48 +44,43 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="space-y-6">
-    <section :class="cardClass">
-      <h3 class="font-semibold">{{ t('wordSearch.words') }}</h3>
-      <ul class="mt-3 space-y-2">
-        <li v-for="(word, index) in content.words" :key="word.id" class="flex items-center gap-2">
-          <LocalizedInput
-            v-model="word.text"
-            :locale="locale"
-            :placeholder="t('wordSearch.wordPlaceholder', { n: index + 1 })"
-            :aria-label="t('wordSearch.wordPlaceholder', { n: index + 1 })"
-          />
-          <button
-            type="button"
-            :class="[dangerButtonClass, 'size-8 flex-none']"
-            :aria-label="t('wordSearch.removeWord', { n: index + 1 })"
-            @click="content.words.splice(index, 1)"
-          >
-            ✕
-          </button>
-        </li>
-      </ul>
-      <p v-if="skipped.length" class="mt-2 text-sm text-amber-800" role="status">
-        {{ t('wordSearch.skipped', { words: skipped.join(', ') }) }}
-      </p>
-    </section>
+  <div>
+    <BlockList
+      :title="t('wordSearch.words')"
+      :items="content.words"
+      :item-label="(n) => t('wordSearch.wordPlaceholder', { n })"
+      :remove-label="(n) => t('wordSearch.removeWord', { n })"
+      :add-label="t('wordSearch.addWord')"
+      @add="content.words.push(createWord())"
+      @remove="content.words.splice($event, 1)"
+    >
+      <template #default="{ item: word, index }">
+        <LocalizedInput
+          v-model="word.text"
+          :locale="locale"
+          :placeholder="t('wordSearch.wordPlaceholder', { n: index + 1 })"
+          :aria-label="t('wordSearch.wordPlaceholder', { n: index + 1 })"
+        />
+      </template>
+      <template #notice>
+        <p v-if="skipped.length" :class="warningClass" role="status">
+          {{ t('wordSearch.skipped', { words: skipped.join(', ') }) }}
+        </p>
+      </template>
+    </BlockList>
 
-    <button type="button" :class="addBlockClass" @click="content.words.push(createWord())">
-      {{ t('wordSearch.addWord') }}
-    </button>
-
-    <section :class="[cardClass, 'space-y-3']">
+    <section :class="[cardClass, 'mt-6']">
       <div class="flex items-center gap-3">
-        <label for="word-search-size" class="font-medium">{{ t('wordSearch.size') }}</label>
+        <label for="word-search-size" :class="fieldLabelClass">{{ t('wordSearch.size') }}</label>
         <select id="word-search-size" v-model.number="content.size" :class="[inputClass, 'w-auto']">
           <option v-for="size in SIZES" :key="size" :value="size">{{ size }} × {{ size }}</option>
         </select>
       </div>
-      <label class="flex items-center gap-2">
+      <label :class="[checkLabelClass, 'mt-2']">
         <input v-model="content.diagonals" type="checkbox" :class="checkboxClass" />
         <span>{{ t('wordSearch.diagonals') }}</span>
       </label>
-      <label class="flex items-center gap-2">
+      <label :class="checkLabelClass">
         <input v-model="content.backwards" type="checkbox" :class="checkboxClass" />
         <span>{{ t('wordSearch.backwards') }}</span>
       </label>

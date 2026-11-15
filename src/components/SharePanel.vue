@@ -7,7 +7,13 @@ import { resolveText } from '@/core/activity'
 import { buildEmbedCode } from '@/core/export'
 import type { Activity } from '@/core/types'
 import { cloudStorage } from '@/session'
-import { checkboxClass, inputClass, linkButtonClass } from './editorStyles'
+import {
+  checkboxClass,
+  checkLabelClass,
+  fieldLabelClass,
+  inputClass,
+  linkButtonClass,
+} from './editorStyles'
 
 const props = defineProps<{ activity: Activity }>()
 const { t } = useI18n()
@@ -68,18 +74,18 @@ watch(cloudStorage, load, { immediate: true })
 </script>
 
 <template>
-  <section v-if="cloudEnabled" class="rounded-xl border border-slate-200 bg-white p-4">
-    <h2 class="font-semibold">{{ t('share.title') }}</h2>
+  <section v-if="cloudEnabled">
+    <h3 class="text-sm font-extrabold tracking-wider uppercase">{{ t('share.withLink') }}</h3>
 
-    <p v-if="!cloudStorage" class="mt-1 text-sm text-slate-600">
+    <p v-if="!cloudStorage" class="mt-1 text-sm text-ink-muted">
       {{ t('share.signInFirst') }}
-      <RouterLink :to="{ name: 'login' }" class="font-medium text-indigo-700 hover:underline">
-        {{ t('nav.signIn') }}
+      <RouterLink :to="{ name: 'login' }" :class="linkButtonClass">
+        {{ t('nav.signIn') }} →
       </RouterLink>
     </p>
 
     <template v-else>
-      <label class="mt-2 flex items-center gap-2">
+      <label :class="[checkLabelClass, 'mt-1']">
         <input
           type="checkbox"
           :class="checkboxClass"
@@ -89,13 +95,13 @@ watch(cloudStorage, load, { immediate: true })
         />
         <span>{{ t('share.toggle') }}</span>
       </label>
-      <p v-if="state === 'error'" class="mt-2 text-sm text-red-700" role="alert">
+      <p v-if="state === 'error'" class="mt-1 text-sm font-medium text-danger" role="alert">
         {{ t('share.error') }}
       </p>
 
-      <div v-if="shared" class="mt-3 space-y-3">
+      <div v-if="shared" class="mt-2 space-y-3">
         <div>
-          <label for="share-link" class="text-sm font-medium">{{ t('share.link') }}</label>
+          <label for="share-link" :class="fieldLabelClass">{{ t('share.link') }}</label>
           <input
             id="share-link"
             readonly
@@ -103,12 +109,12 @@ watch(cloudStorage, load, { immediate: true })
             :value="link"
             @focus="select"
           />
-          <button type="button" :class="[linkButtonClass, 'mt-1']" @click="copy('link')">
+          <button type="button" :class="linkButtonClass" @click="copy('link')">
             {{ copied === 'link' ? t('export.copied') : t('share.copyLink') }}
           </button>
         </div>
         <div>
-          <label for="share-embed" class="text-sm font-medium">{{ t('share.embed') }}</label>
+          <label for="share-embed" :class="fieldLabelClass">{{ t('share.embed') }}</label>
           <textarea
             id="share-embed"
             readonly
@@ -117,7 +123,7 @@ watch(cloudStorage, load, { immediate: true })
             :value="embedCode"
             @focus="select"
           />
-          <button type="button" :class="[linkButtonClass, 'mt-1']" @click="copy('embed')">
+          <button type="button" :class="linkButtonClass" @click="copy('embed')">
             {{ copied === 'embed' ? t('export.copied') : t('export.copy') }}
           </button>
         </div>

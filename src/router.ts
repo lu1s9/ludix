@@ -24,7 +24,7 @@ export const router = createRouter({
       name: 'edit',
       component: EditorPage,
       props: true,
-      meta: { title: 'common.edit' },
+      meta: { title: 'common.edit', wide: true },
     },
     {
       path: '/play/:id',
