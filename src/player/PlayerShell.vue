@@ -73,6 +73,9 @@ const strings = computed(() => playerStrings[current.value])
   --player-correct-bg: #dcfce7;
   --player-wrong: #b91c1c;
   --player-wrong-bg: #fee2e2;
+  /* Text on top of the correct and wrong backgrounds. */
+  --player-correct-text: #14532d;
+  --player-wrong-text: #7f1d1d;
   /* Text on top of the accent colour, a subtle fill, and a tint of the accent. */
   --player-on-accent: #ffffff;
   --player-soft: #f1f5f9;
@@ -84,7 +87,10 @@ const strings = computed(() => playerStrings[current.value])
   padding: 1.5rem;
   color: var(--player-text);
   background: var(--player-surface);
+  /* Rounded where the system has it (Apple); the system font elsewhere. */
   font-family:
+    ui-rounded,
+    'SF Pro Rounded',
     system-ui,
     -apple-system,
     'Segoe UI',
@@ -96,22 +102,16 @@ const strings = computed(() => playerStrings[current.value])
 /* Themes only change the variables; no player has colours of its own. */
 .player-shell[data-theme='ocean'] {
   --player-accent: #0369a1;
-  --player-border: #93c5fd;
-  --player-soft: #f0f9ff;
   --player-accent-soft: #e0f2fe;
 }
 
 .player-shell[data-theme='forest'] {
   --player-accent: #3f6212;
-  --player-border: #bef264;
-  --player-soft: #f7fee7;
   --player-accent-soft: #ecfccb;
 }
 
 .player-shell[data-theme='sunset'] {
   --player-accent: #c2410c;
-  --player-border: #fdba74;
-  --player-soft: #fff7ed;
   --player-accent-soft: #ffedd5;
 }
 
@@ -125,6 +125,8 @@ const strings = computed(() => playerStrings[current.value])
   --player-correct-bg: #14532d;
   --player-wrong: #fca5a5;
   --player-wrong-bg: #7f1d1d;
+  --player-correct-text: #dcfce7;
+  --player-wrong-text: #fee2e2;
   --player-on-accent: #0f172a;
   --player-soft: #1e293b;
   --player-accent-soft: #3730a3;
