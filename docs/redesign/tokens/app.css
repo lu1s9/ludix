@@ -1,0 +1,41 @@
+/* Aplicación Tada — estilo Estudio (Tailwind v4) */
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400..700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", Inter, sans-serif;
+  --font-sans: Inter, system-ui, sans-serif;
+
+  --color-paper: #FAF8F5;       /* fondo general */
+  --color-ink: #1C1B1F;         /* texto y acción principal */
+  --color-ink-muted: #5B5750;   /* texto secundario */
+  --color-ink-faint: #8A8378;   /* números, ayudas */
+  --color-line: #ECE7DF;        /* bordes de tarjeta */
+  --color-line-strong: #DED8CE; /* bordes de campo */
+  --color-sand: #EFEAE2;        /* rellenos, activo */
+  --color-brand: #E8553D;       /* marca: logo y detalles, NO botones */
+  --color-danger: #B42318;
+  --color-danger-soft: #FDECE8;
+  --color-warn: #92400E;        /* texto de aviso */
+  --color-warn-soft: #FEF3C7;
+  --color-warn-line: #D97706;
+
+  /* Color por tipo de actividad: fondo del ícono / ícono */
+  --color-type-mc-bg: #DBEAFE;   --color-type-mc: #1D4ED8;
+  --color-type-tf-bg: #DCFCE7;   --color-type-tf: #15803D;
+  --color-type-match-bg: #EDE9FE; --color-type-match: #6D28D9;
+  --color-type-memory-bg: #FCE7F3; --color-type-memory: #BE185D;
+  --color-type-group-bg: #FEF3C7; --color-type-group: #B45309;
+  --color-type-search-bg: #CCFBF1; --color-type-search: #0F766E;
+  --color-type-cross-bg: #FFEDD5; --color-type-cross: #C2410C;
+
+  --radius-cell: 8px;
+  --radius-btn: 10px;
+  --radius-row: 14px;
+  --radius-card: 18px;
+}
+
+@layer base {
+  body { @apply bg-paper text-ink font-sans; }
+  :focus-visible { outline: 3px solid var(--color-ink); outline-offset: 2px; }
+}

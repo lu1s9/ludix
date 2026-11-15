@@ -1,0 +1,73 @@
+/* Reproductor Tada — estilo Bloques.
+   Sin Tailwind ni fuentes web: va incrustado en el HTML descargado (< 150 KB). */
+
+.tada-player {
+  font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+
+  --bg: #FFFFFF;
+  --text: #0F172A;
+  --muted: #475569;
+  --border: #CBD5E1;
+  --fill: #F1F5F9;
+  --on-accent: #FFFFFF;
+
+  --ok: #15803D;  --ok-bg: #DCFCE7;  --ok-text: #14532D;
+  --bad: #B91C1C; --bad-bg: #FEE2E2; --bad-text: #7F1D1D;
+
+  background: var(--bg);
+  color: var(--text);
+}
+
+[data-theme="clasico"]   { --accent: #4F46E5; --tint: #E0E7FF; }
+[data-theme="oceano"]    { --accent: #0369A1; --tint: #E0F2FE; }
+[data-theme="bosque"]    { --accent: #3F6212; --tint: #ECFCCB; }
+[data-theme="atardecer"] { --accent: #C2410C; --tint: #FFEDD5; }
+[data-theme="noche"] {
+  --accent: #A5B4FC; --on-accent: #0F172A;
+  --tint: #1E293B;   --bg: #0F172A;
+  --text: #E2E8F0;   --muted: #94A3B8;
+  --border: #334155; --fill: #1E293B;
+  --ok: #4ADE80;  --ok-bg: #052E16;  --ok-text: #BBF7D0;
+  --bad: #F87171; --bad-bg: #450A0A; --bad-text: #FECACA;
+}
+
+.tada-player :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+/* El "bloque": identidad del reproductor */
+.block {
+  display: flex; align-items: center; gap: 12px;
+  min-height: 56px; padding: 10px 14px; box-sizing: border-box;
+  border: 2px solid var(--border); border-bottom-width: 5px; border-radius: 16px;
+  background: var(--bg); color: var(--text);
+  font-family: inherit; font-weight: 700; font-size: 18px; line-height: 1.2; cursor: pointer;
+}
+.block[aria-pressed="true"], .block.is-selected {
+  border: 3px solid var(--accent); border-bottom-width: 6px; background: var(--tint);
+}
+.block.is-correct { border-color: var(--ok);  background: var(--ok-bg);  color: var(--ok-text);  cursor: default; }
+.block.is-wrong   { border-color: var(--bad); background: var(--bad-bg); color: var(--bad-text); cursor: default; }
+.block.is-locked  { opacity: .6; cursor: default; }
+
+.badge { flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
+         background: var(--fill); font-weight: 800; }
+.is-selected .badge { background: var(--accent); color: var(--on-accent); }
+.is-correct  .badge { background: var(--ok);  color: #FFFFFF; }
+.is-wrong    .badge { background: var(--bad); color: #FFFFFF; }
+
+.btn-main {
+  width: 100%; min-height: 58px; border: 0; border-radius: 16px;
+  border-bottom: 5px solid rgba(0,0,0,.3);
+  background: var(--accent); color: var(--on-accent);
+  font-family: inherit; font-weight: 800; font-size: 19px; cursor: pointer;
+}
+.btn-main:disabled { background: var(--fill); color: var(--muted); border-bottom-color: var(--border); cursor: not-allowed; }
+
+.feedback { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 16px; }
+.feedback.ok  { background: var(--ok-bg);  color: var(--ok-text); }
+.feedback.bad { background: var(--bad-bg); color: var(--bad-text); }
+
+.progress { display: grid; grid-auto-flow: column; gap: 6px; }
+.progress > span { height: 10px; border-radius: 5px; background: var(--fill); }
+.progress > .done-ok  { background: var(--ok); }
+.progress > .done-bad { background: var(--bad); }
+.progress > .current  { background: var(--accent); }

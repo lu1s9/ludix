@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Editor · Tada</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=Inter:wght@400..700&amp;display=swap">
+<style>
+body{margin:0;background:#FAF8F5}
+a{color:#1C1B1F}a:hover{color:#E8553D}
+:focus-visible{outline:3px solid #1C1B1F;outline-offset:2px}
+.fld{width:100%;box-sizing:border-box;border:1px solid #DED8CE;border-radius:10px;padding:10px 12px;font:400 15px Inter,system-ui,sans-serif;color:#1C1B1F;background:#FFFFFF;min-height:44px}
+.fld:focus{border-color:#1C1B1F;outline:none;box-shadow:0 0 0 3px #EFEAE2}
+.ibtn:hover{background:#FDECE8 !important;color:#B42318 !important}
+</style>
+</helmet>
+<div style="position: relative; font-family: Inter, system-ui, sans-serif; color: #1C1B1F; background: #FAF8F5; min-height: 1080px">
+
+  <header style="position: sticky; top: 0; z-index: 5; background: rgba(250,248,245,0.94); border-bottom: 1px solid #ECE7DF">
+    <div style="max-width: 1360px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; gap: 12px 16px; flex-wrap: wrap">
+      <a href="Main.dc.html" style="display: flex; align-items: center; gap: 6px; text-decoration: none; font-weight: 500; font-size: 15px; padding: 10px 8px; border-radius: 10px; color: #5B5750">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Mis actividades
+      </a>
+      <span style="width: 1px; height: 24px; background: #DED8CE" aria-hidden="true"></span>
+      <div style="display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1 1 240px">
+        <span style="flex: none; width: 34px; height: 34px; border-radius: 10px; background: #FFEDD5; color: #C2410C; display: flex; align-items: center; justify-content: center" title="Crucigrama"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg></span>
+        <div style="display: flex; flex-direction: column; min-width: 0">
+          <span style="font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 700; font-size: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">El sistema solar</span>
+          <span style="font-size: 13px; color: #5B5750; display: flex; align-items: center; gap: 6px">Crucigrama · <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Guardado</span>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
+        <a href="#" style="display: flex; align-items: center; gap: 8px; padding: 10px 14px; min-height: 44px; box-sizing: border-box; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 15px">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6M7 18H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v7H7z"/></svg>Imprimir
+        </a>
+        <button type="button" onClick="{{ toggleShare }}" aria-expanded="{{ shareOpenStr }}" style="display: flex; align-items: center; gap: 8px; padding: 10px 16px; min-height: 44px; border-radius: 10px; border: 1px solid #1C1B1F; background: #FFFFFF; color: #1C1B1F; font: 600 15px Inter, sans-serif; cursor: pointer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Compartir
+        </button>
+        <a href="Jugar-pregunta.dc.html" style="display: flex; align-items: center; gap: 8px; padding: 10px 18px; min-height: 44px; box-sizing: border-box; border-radius: 10px; background: #1C1B1F; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 15px">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>Jugar
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div style="max-width: 1360px; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+
+    <main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+
+      <section style="background: #FFFFFF; border: 1px solid #ECE7DF; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 18px" aria-label="Datos generales">
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <label for="titulo" style="font-size: 13px; font-weight: 600; color: #5B5750">Título</label>
+          <input id="titulo" class="fld" value="El sistema solar" style="font-family: 'Bricolage Grotesque', Inter, sans-serif; font-size: 24px; font-weight: 700; border-color: transparent; padding: 6px 10px; margin-left: -10px; background: transparent">
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <label for="instr" style="font-size: 13px; font-weight: 600; color: #5B5750">Instrucciones <span style="font-weight: 400">(opcional)</span></label>
+          <textarea id="instr" class="fld" rows="2" value="Completa el crucigrama con lo que aprendimos en clase." style="resize: vertical; line-height: 1.5"></textarea>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: flex-start">
+          <fieldset style="border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px">
+            <legend style="font-size: 13px; font-weight: 600; color: #5B5750; padding: 0; margin-bottom: 8px">Idiomas</legend>
+            <div style="display: flex; gap: 8px">
+              <button type="button" aria-pressed="true" style="display: flex; align-items: center; gap: 6px; padding: 8px 14px; min-height: 40px; border-radius: 999px; border: 1px solid #1C1B1F; background: #1C1B1F; color: #FFFFFF; font: 600 14px Inter, sans-serif; cursor: pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Español</button>
+              <button type="button" aria-pressed="false" style="display: flex; align-items: center; gap: 6px; padding: 8px 14px; min-height: 40px; border-radius: 999px; border: 1px dashed #A8A196; background: transparent; color: #5B5750; font: 600 14px Inter, sans-serif; cursor: pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>English</button>
+            </div>
+          </fieldset>
+          <fieldset style="border: 0; padding: 0; margin: 0">
+            <legend style="font-size: 13px; font-weight: 600; color: #5B5750; padding: 0; margin-bottom: 8px">Tema: <span style="color: #1C1B1F">{{ themeName }}</span></legend>
+            <div style="display: flex; gap: 6px">
+              <sc-for list="{{ themes }}" as="t" hint-placeholder-count="5">
+                <button type="button" onClick="{{ t.pick }}" aria-label="{{ t.name }}" aria-pressed="{{ t.pressed }}" style="{{ t.ring }}">
+                  <span style="{{ t.dot }}"></span>
+                </button>
+              </sc-for>
+            </div>
+          </fieldset>
+        </div>
+      </section>
+
+      <section style="display: flex; flex-direction: column; gap: 12px" aria-labelledby="palabras">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap">
+          <h2 id="palabras" style="margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 700; font-size: 20px">Palabras <span style="color: #8A8378; font-weight: 600">· 5</span></h2>
+          <button type="button" style="display: flex; align-items: center; gap: 8px; padding: 8px 12px; min-height: 40px; border-radius: 10px; border: 1px solid #DED8CE; background: #FFFFFF; color: #1C1B1F; font: 600 14px Inter, sans-serif; cursor: pointer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>Pegar desde una hoja de cálculo
+          </button>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <div style="display: flex; align-items: flex-end; gap: 12px; padding: 14px 14px 14px 16px; background: #FFFFFF; border: 1px solid #ECE7DF; border-radius: 14px; flex-wrap: wrap">
+            <span style="flex: none; width: 28px; height: 44px; display: flex; align-items: center; font-weight: 700; color: #8A8378">1</span>
+            <div style="flex: 1 1 140px; display: flex; flex-direction: column; gap: 4px"><label for="r1" style="font-size: 12px; font-weight: 600; color: #5B5750">Respuesta</label><input id="r1" class="fld" value="estrella"></div>
+            <div style="flex: 3 1 240px; display: flex; flex-direction: column; gap: 4px"><label for="p1" style="font-size: 12px; font-weight: 600; color: #5B5750">Pista</label><input id="p1" class="fld" value="Brilla con luz propia"></div>
+            <button type="button" class="ibtn" aria-label="Quitar palabra 1" style="flex: none; width: 44px; height: 44px; border-radius: 10px; border: 0; background: transparent; color: #8A8378; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
+          </div>
+          <div style="display: flex; align-items: flex-end; gap: 12px; padding: 14px 14px 14px 16px; background: #FFFFFF; border: 1px solid #ECE7DF; border-radius: 14px; flex-wrap: wrap">
+            <span style="flex: none; width: 28px; height: 44px; display: flex; align-items: center; font-weight: 700; color: #8A8378">2</span>
+            <div style="flex: 1 1 140px; display: flex; flex-direction: column; gap: 4px"><label for="r2" style="font-size: 12px; font-weight: 600; color: #5B5750">Respuesta</label><input id="r2" class="fld" value="luna"></div>
+            <div style="flex: 3 1 240px; display: flex; flex-direction: column; gap: 4px"><label for="p2" style="font-size: 12px; font-weight: 600; color: #5B5750">Pista</label><input id="p2" class="fld" value="Satélite natural de la Tierra"></div>
+            <button type="button" class="ibtn" aria-label="Quitar palabra 2" style="flex: none; width: 44px; height: 44px; border-radius: 10px; border: 0; background: transparent; color: #8A8378; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
+          </div>
+          <div style="display: flex; align-items: flex-end; gap: 12px; padding: 14px 14px 14px 16px; background: #FFFFFF; border: 1px solid #ECE7DF; border-radius: 14px; flex-wrap: wrap">
+            <span style="flex: none; width: 28px; height: 44px; display: flex; align-items: center; font-weight: 700; color: #8A8378">3</span>
+            <div style="flex: 1 1 140px; display: flex; flex-direction: column; gap: 4px"><label for="r3" style="font-size: 12px; font-weight: 600; color: #5B5750">Respuesta</label><input id="r3" class="fld" value="planeta"></div>
+            <div style="flex: 3 1 240px; display: flex; flex-direction: column; gap: 4px"><label for="p3" style="font-size: 12px; font-weight: 600; color: #5B5750">Pista</label><input id="p3" class="fld" value="Gira alrededor de una estrella"></div>
+            <button type="button" class="ibtn" aria-label="Quitar palabra 3" style="flex: none; width: 44px; height: 44px; border-radius: 10px; border: 0; background: transparent; color: #8A8378; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
+          </div>
+          <div style="display: flex; align-items: flex-end; gap: 12px; padding: 14px 14px 14px 16px; background: #FFFFFF; border: 1px solid #ECE7DF; border-radius: 14px; flex-wrap: wrap">
+            <span style="flex: none; width: 28px; height: 44px; display: flex; align-items: center; font-weight: 700; color: #8A8378">4</span>
+            <div style="flex: 1 1 140px; display: flex; flex-direction: column; gap: 4px"><label for="r4" style="font-size: 12px; font-weight: 600; color: #5B5750">Respuesta</label><input id="r4" class="fld" value="cometa"></div>
+            <div style="flex: 3 1 240px; display: flex; flex-direction: column; gap: 4px"><label for="p4" style="font-size: 12px; font-weight: 600; color: #5B5750">Pista</label><input id="p4" class="fld" value="Tiene una cola brillante"></div>
+            <button type="button" class="ibtn" aria-label="Quitar palabra 4" style="flex: none; width: 44px; height: 44px; border-radius: 10px; border: 0; background: transparent; color: #8A8378; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
+          </div>
+          <div style="display: flex; align-items: flex-end; gap: 12px; padding: 14px 14px 14px 16px; background: #FFFFFF; border: 1px solid #ECE7DF; border-radius: 14px; flex-wrap: wrap">
+            <span style="flex: none; width: 28px; height: 44px; display: flex; align-items: center; font-weight: 700; color: #8A8378">5</span>
+            <div style="flex: 1 1 140px; display: flex; flex-direction: column; gap: 4px"><label for="r5" style="font-size: 12px; font-weight: 600; color: #5B5750">Respuesta</label><input id="r5" class="fld" value="sol"></div>
+            <div style="flex: 3 1 240px; display: flex; flex-direction: column; gap: 4px"><label for="p5" style="font-size: 12px; font-weight: 600; color: #5B5750">Pista</label><input id="p5" class="fld" value="La estrella más cercana"></div>
+            <button type="button" class="ibtn" aria-label="Quitar palabra 5" style="flex: none; width: 44px; height: 44px; border-radius: 10px; border: 0; background: transparent; color: #8A8378; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
+          </div>
+        </div>
+
+        <button type="button" style="display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; border-radius: 14px; border: 2px dashed #DED8CE; background: transparent; color: #1C1B1F; font: 600 15px Inter, sans-serif; cursor: pointer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Agregar palabra
+        </button>
+      </section>
+    </main>
+
+    <aside style="flex: 1 1 440px; min-width: 0; position: sticky; top: 92px; display: flex; flex-direction: column; gap: 10px" aria-label="Vista previa">
+      <div style="display: flex; align-items: center; justify-content: space-between">
+        <span style="font-size: 13px; font-weight: 600; color: #5B5750">Vista previa · así lo verá quien juegue</span>
+      </div>
+      <div style="{{ prevCard }}">
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <h3 style="margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.01em">El sistema solar</h3>
+          <p style="{{ prevMuted }}">Completa el crucigrama con lo que aprendimos en clase.</p>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(8, 40px); grid-auto-rows: 40px; gap: 3px; align-self: center">
+          <sc-for list="{{ cells }}" as="c" hint-placeholder-count="64">
+            <div style="{{ c.style }}"><span style="position: absolute; left: 3px; top: 1px; font-size: 10px; font-weight: 700">{{ c.num }}</span>{{ c.letter }}</div>
+          </sc-for>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; font-size: 15px; line-height: 1.35">
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <span style="font-weight: 800; font-size: 14px; text-transform: uppercase; letter-spacing: 0.04em">Horizontales</span>
+            <span style="{{ activeClue }}"><b>4.</b> Brilla con luz propia (8)</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <span style="font-weight: 800; font-size: 14px; text-transform: uppercase; letter-spacing: 0.04em">Verticales</span>
+            <span style="padding: 6px 8px"><b>1.</b> Gira alrededor de una estrella (7)</span>
+            <span style="padding: 6px 8px"><b>2.</b> Tiene una cola brillante (6)</span>
+            <span style="padding: 6px 8px"><b>3.</b> La estrella más cercana (3)</span>
+            <span style="padding: 6px 8px"><b>5.</b> Satélite natural de la Tierra (4)</span>
+          </div>
+        </div>
+        <button type="button" style="{{ prevBtn }}">Comprobar</button>
+      </div>
+    </aside>
+  </div>
+
+  <sc-if value="{{ shareOpen }}" hint-placeholder-val="{{ false }}">
+    <div role="dialog" aria-label="Compartir" style="position: absolute; z-index: 10; top: 72px; right: 24px; width: 400px; max-width: calc(100% - 48px); background: #FFFFFF; border: 1px solid #ECE7DF; border-radius: 18px; box-shadow: 0 24px 60px -24px rgba(28,27,31,0.4); padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; align-items: center; justify-content: space-between">
+        <span style="font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 700; font-size: 20px">Compartir</span>
+        <button type="button" onClick="{{ toggleShare }}" aria-label="Cerrar" style="width: 40px; height: 40px; border-radius: 10px; border: 0; background: #F4F0EA; color: #1C1B1F; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 8px; padding: 14px; background: #FAF8F5; border-radius: 14px">
+        <span style="font-weight: 600; font-size: 15px">Con un enlace</span>
+        <span style="font-size: 14px; color: #5B5750; line-height: 1.45">Cualquier persona con el enlace podrá jugarla, sin cuenta. Para crear el enlace necesitas iniciar sesión.</span>
+        <a href="#" style="align-self: flex-start; font-weight: 600; font-size: 14px; padding: 6px 0">Iniciar sesión →</a>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 13px; font-weight: 600; color: #5B5750; margin-bottom: 4px">Descargar</span>
+        <div style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #F0EBE4">
+          <span style="flex: none; width: 40px; height: 40px; border-radius: 10px; background: #F4F0EA; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0M12 19h.01"/><path d="M3 3l18 18"/></svg></span>
+          <span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 15px">Para jugar sin internet</span><span style="font-size: 13px; color: #5B5750">Un archivo que se abre con doble clic.</span></span>
+          <button type="button" style="padding: 8px 12px; min-height: 40px; border-radius: 10px; border: 1px solid #DED8CE; background: #FFFFFF; font: 600 14px Inter, sans-serif; color: #1C1B1F; cursor: pointer">Descargar</button>
+        </div>
+        <div style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #F0EBE4">
+          <span style="flex: none; width: 40px; height: 40px; border-radius: 10px; background: #F4F0EA; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 15l2 2 4-4"/></svg></span>
+          <span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 15px">Copia editable</span><span style="font-size: 13px; color: #5B5750">Para respaldarla o dársela a otra persona.</span></span>
+          <button type="button" style="padding: 8px 12px; min-height: 40px; border-radius: 10px; border: 1px solid #DED8CE; background: #FFFFFF; font: 600 14px Inter, sans-serif; color: #1C1B1F; cursor: pointer">Descargar</button>
+        </div>
+        <div style="display: flex; align-items: center; gap: 12px; padding: 10px 0">
+          <span style="flex: none; width: 40px; height: 40px; border-radius: 10px; background: #F4F0EA; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span>
+          <span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 15px">Insertar en tu sitio</span><span style="font-size: 13px; color: #5B5750">Para un blog o plataforma escolar.</span></span>
+          <button type="button" style="padding: 8px 12px; min-height: 40px; border-radius: 10px; border: 1px solid #DED8CE; background: #FFFFFF; font: 600 14px Inter, sans-serif; color: #1C1B1F; cursor: pointer">Ver código</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { shareOpen: true, theme: 'oceano' };
+  }
+  renderVals() {
+    var T = {
+      clasico:   { name: 'Clásico',   accent: '#4F46E5', tint: '#E0E7FF', bg: '#FFFFFF', text: '#0F172A', muted: '#475569', cell: '#FFFFFF', line: '#0F172A', onAccent: '#FFFFFF' },
+      oceano:    { name: 'Océano',    accent: '#0369A1', tint: '#E0F2FE', bg: '#FFFFFF', text: '#0F172A', muted: '#475569', cell: '#FFFFFF', line: '#0F172A', onAccent: '#FFFFFF' },
+      bosque:    { name: 'Bosque',    accent: '#3F6212', tint: '#ECFCCB', bg: '#FFFFFF', text: '#0F172A', muted: '#475569', cell: '#FFFFFF', line: '#0F172A', onAccent: '#FFFFFF' },
+      atardecer: { name: 'Atardecer', accent: '#C2410C', tint: '#FFEDD5', bg: '#FFFFFF', text: '#0F172A', muted: '#475569', cell: '#FFFFFF', line: '#0F172A', onAccent: '#FFFFFF' },
+      noche:     { name: 'Noche',     accent: '#A5B4FC', tint: '#1E293B', bg: '#0F172A', text: '#E2E8F0', muted: '#94A3B8', cell: '#0B1222', line: '#94A3B8', onAccent: '#0F172A' }
+    };
+    var self = this;
+    var cur = T[this.state.theme];
+    var themes = Object.keys(T).map(function (k) {
+      var on = self.state.theme === k;
+      return {
+        name: T[k].name,
+        pressed: on ? 'true' : 'false',
+        pick: function () { self.setState({ theme: k }); },
+        ring: 'width: 40px; height: 40px; border-radius: 999px; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; background: #FFFFFF; border: 2px solid ' + (on ? '#1C1B1F' : 'transparent'),
+        dot: 'width: 28px; height: 28px; border-radius: 999px; display: block; background: ' + (k === 'noche' ? 'linear-gradient(135deg, #0F172A 50%, #A5B4FC 50%)' : T[k].accent)
+      };
+    });
+
+    var words = [
+      { r: 0, c: 0, d: 'v', w: 'PLANETA', n: 1 },
+      { r: 0, c: 2, d: 'v', w: 'COMETA', n: 2 },
+      { r: 2, c: 6, d: 'v', w: 'SOL', n: 3 },
+      { r: 4, c: 0, d: 'h', w: 'ESTRELLA', n: 4 },
+      { r: 4, c: 5, d: 'v', w: 'LUNA', n: 5 }
+    ];
+    var grid = {};
+    words.forEach(function (wd) {
+      for (var i = 0; i < wd.w.length; i++) {
+        var rr = wd.d === 'v' ? wd.r + i : wd.r;
+        var cc = wd.d === 'h' ? wd.c + i : wd.c;
+        var key = rr + ',' + cc;
+        grid[key] = grid[key] || { num: '' };
+        if (i === 0) grid[key].num = String(wd.n);
+      }
+    });
+    var typed = { '4,0': 'E', '4,1': 'S', '4,2': 'T', '4,3': 'R' };
+    var cells = [];
+    for (var r = 0; r < 8; r++) {
+      for (var c = 0; c < 8; c++) {
+        var k2 = r + ',' + c;
+        var g = grid[k2];
+        if (!g) { cells.push({ num: '', letter: '', style: 'width: 40px; height: 40px' }); continue; }
+        var active = r === 4;
+        var cursor = r === 4 && c === 4;
+        var st = 'position: relative; width: 40px; height: 40px; box-sizing: border-box; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; ';
+        st += 'color: ' + cur.text + '; background: ' + (active ? cur.tint : cur.cell) + '; ';
+        st += cursor ? ('border: 3px solid ' + cur.accent + '; border-bottom-width: 5px') : ('border: 2px solid ' + (active ? cur.accent : cur.line) + '; border-bottom-width: 4px');
+        cells.push({ num: g.num, letter: typed[k2] || '', style: st });
+      }
+    }
+
+    return {
+      shareOpen: this.state.shareOpen,
+      shareOpenStr: this.state.shareOpen ? 'true' : 'false',
+      toggleShare: function () { self.setState({ shareOpen: !self.state.shareOpen }); },
+      themes: themes,
+      themeName: cur.name,
+      cells: cells,
+      prevCard: 'background: ' + cur.bg + '; color: ' + cur.text + '; border: 1px solid ' + (this.state.theme === 'noche' ? '#1E293B' : '#ECE7DF') + '; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 20px; font-family: ui-rounded, \'SF Pro Rounded\', system-ui, sans-serif',
+      prevMuted: 'margin: 0; font-size: 16px; line-height: 1.45; color: ' + cur.muted,
+      activeClue: 'padding: 6px 8px; border-radius: 8px; background: ' + cur.tint + '; box-shadow: inset 3px 0 0 ' + cur.accent,
+      prevBtn: 'align-self: flex-start; min-height: 52px; padding: 0 28px; border-radius: 14px; border: 0; border-bottom: 4px solid rgba(0,0,0,0.28); background: ' + cur.accent + '; color: ' + cur.onAccent + '; font: 800 17px ui-rounded, system-ui, sans-serif; cursor: pointer'
+    };
+  }
+}
+</script>
+</body>
+</html>

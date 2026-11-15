@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Campos del editor · Tada</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=Inter:wght@400..700&amp;display=swap">
+<style>
+body{margin:0;background:#FAF8F5}
+a{color:#1C1B1F}a:hover{color:#E8553D}
+:focus-visible{outline:3px solid #1C1B1F;outline-offset:2px}
+.fld{width:100%;box-sizing:border-box;border:1px solid #DED8CE;border-radius:10px;padding:10px 12px;font:400 15px Inter,system-ui,sans-serif;color:#1C1B1F;background:#FFFFFF;min-height:44px}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #1C1B1F; background: #FAF8F5; min-height: 2500px">
+  <div style="max-width: 1180px; margin: 0 auto; padding: 56px 32px 80px; display: flex; flex-direction: column; gap: 44px">
+
+    <header style="display: flex; flex-direction: column; gap: 10px">
+      <span style="font-size: 13px; font-weight: 600; color: #5B5750">EDITOR · CAMPOS</span>
+      <h1 style="margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 800; font-size: 48px; letter-spacing: -0.03em">Los campos del editor</h1>
+      <p style="margin: 0; font-size: 17px; color: #5B5750; max-width: 760px; line-height: 1.5">Las piezas con que se arma cualquiera de los siete editores. Regla general: <b style="color: #1C1B1F">nunca se bloquea el guardado</b>. Lo incompleto se marca y se omite al jugar, pero se guarda tal cual.</p>
+    </header>
+
+    <!-- Texto -->
+    <section style="display: flex; flex-direction: column; gap: 16px">
+      <h2 style="margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 700; font-size: 26px">Texto</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px">
+        <div style="display: flex; flex-direction: column; gap: 6px; padding: 18px; background: #FFFFFF; border: 1px solid #ECE7DF; border-radius: 16px">
+          <span style="font-size: 12px; font-weight: 700; color: #8A8378">NORMAL</span>
+          <label for="t1" style="font-size: 13px; font-weight: 600; color: #5B5750">Pregunta</label>
+          <input id="t1" class="fld" value="¿Cuál es el planeta más grande?">
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px; padding: 18px; background: #FFFFFF; border: 1px solid #ECE7DF; border-radius: 16px">
+          <span style="font-size: 12px; font-weight: 700; color: #8A8378">CON FOCO</span>
+          <label for="t2" style="font-size: 13px; font-weight: 600; color: #5B5750">Pregunta</label>
+          <input id="t2" class="fld" value="¿Cuál es el planeta" style="border-color: #1C1B1F; box-shadow: 0 0 0 3px #EFEAE2">
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px; padding: 18px; background: #FFFFFF; border: 1px solid #ECE7DF; border-radius: 16px">
+          <span style="font-size: 12px; font-weight: 700; color: #8A8378">CERCA DEL LÍMITE (desde 90%)</span>
+          <div style="display: flex; justify-content: space-between"><label for="t3" style="font-size: 13px; font-weight: 600; color: #5B5750">Opción</label><span style="font-size: 12px; font-weight: 700; color: #92400E">74 / 80</span></div>
+          <input id="t3" class="fld" value="La respuesta correcta es la que tiene más lunas de todo el sistema solar" style="border-color: #D97706">
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px; padding: 18px; background: #FFFFFF; border: 1px solid #ECE7DF; border-radius: 16px">
+          <span style="font-size: 12px; font-weight: 700; color: #8A8378">FALTA (al salir del campo)</span>
+          <label for="t4" style="font-size: 13px; font-weight: 600; color: #5B5750">Pregunta</label>
+          <input id="t4" class="fld" value="" aria-describedby="t4e" style="border-color: #D97706">
+          <span id="t4e" style="font-size: 13px; color: #92400E; display: flex; gap: 6px; align-items: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>Escribe la pregunta para que aparezca al jugar.</span>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px; padding: 18px; background: #FFFFFF; border: 1px solid #ECE7DF; border-radius: 16px; max-width: 640px">
+        <span style="font-size: 12px; font-weight: 700; color: #8A8378">TEXTO LARGO · crece con el contenido (hasta 6 líneas)</span>
+        <label for="t5" style="font-size: 13px; font-weight: 600; color: #5B5750">Instrucciones <span style="font-weight: 400">(opcional)</span></label>
+        <textarea id="t5" class="fld" rows="3" value="Lee cada pregunta con calma. Puedes volver a jugar las veces que quieras." style="resize: vertical; line-height: 1.5"></textarea>
+      </div>
+      <p style="margin: 0; font-size: 14px; color: #5B5750">Ámbar, no rojo: es un aviso, no un error; la persona no hizo nada mal, solo no ha terminado. El contador aparece solo cerca del límite, para no llenar la pantalla de números.</p>
+    </section>
+
+    <!-- Elección -->
+    <section style="display: flex; flex-direction: column; gap: 16px">
+      <h2 style="margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 700; font-size: 26px">Elegir</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+        <div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 8px; padding: 18px; background: #FFFFFF; border: 1px solid #ECE7DF; border-radius: 16px">
+          <span style="font-size: 12px; font-weight: 700; color: #8A8378">OPCIONES CON CORRECTA</span>
+          <span style="font-size: 13px; font-weight: 600; color: #5B5750">Opciones · toca ✓ para marcar las correctas</span>
+          <div style="display: flex; gap: 8px; align-items: center">
+            <button type="button" aria-pressed="false" aria-label="Marcar como correcta" style="flex: none; width: 44px; height: 44px; border-radius: 10px; border: 2px solid #DED8CE; background: #FFFFFF; color: #C9C2B6; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></button>
+            <input class="fld" value="Marte" aria-label="Opción 1">
+            <button type="button" aria-label="Quitar opción 1" style="flex: none; width: 44px; height: 44px; border: 0; border-radius: 10px; background: transparent; color: #8A8378">✕</button>
+          </div>
+          <div style="display: flex; gap: 8px; align-items: center">
+            <button type="button" aria-pressed="true" aria-label="Correcta" style="flex: none; width: 44px; height: 44px; border-radius: 10px; border: 2px solid #15803D; background: #15803D; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></button>
+            <input class="fld" value="Júpiter" aria-label="Opción 2" style="border-color: #86EFAC; background: #F0FDF4">
+            <button type="button" aria-label="Quitar opción 2" style="flex: none; width: 44px; height: 44px; border: 0; border-radius: 10px; background: transparent; color: #8A8378">✕</button>
+          </div>
+          <div style="display: flex; gap: 8px; align-items: center">
+            <button type="button" aria-pressed="false" aria-label="Marcar como correcta" style="flex: none; width: 44px; height: 44px; border-radius: 10px; border: 2px solid #DED8CE; background: #FFFFFF; color: #C9C2B6; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></button>
+            <input class="fld" value="Venus" aria-label="Opción 3">
+            <button type="button" aria-label="Quitar opción 3" style="flex: none; width: 44px; height: 44px; border: 0; border-radius: 10px; background: transparent; color: #8A8378">✕</button>
+          </div>
+          <button type="button" style="align-self: flex-start; border: 0; background: transparent; padding: 10px 4px; font: 600 14px Inter, sans-serif; color: #1C1B1F">+ Agregar opción <span style="color: #8A8378; font-weight: 500">(3 de 6)</span></button>
+        </div>
+        <div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+          <div style="display: flex; flex-direction: column; gap: 8px; padding: 18px; background: #FFFFFF; border: 1px solid #ECE7DF; border-radius: 16px">
+            <span style="font-size: 12px; font-weight: 700; color: #8A8378">VERDADERO / FALSO</span>
+            <span style="font-size: 13px; font-weight: 600; color: #5B5750">La afirmación es</span>
+            <div role="radiogroup" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: #EFEAE2; border-radius: 12px; padding: 4px; gap: 4px">
+              <button type="button" role="radio" aria-checked="true" style="min-height: 44px; border: 0; border-radius: 9px; background: #FFFFFF; font: 600 15px Inter, sans-serif; color: #15803D; display: flex; align-items: center; justify-content: center; gap: 6px">✓ Verdadera</button>
+              <button type="button" role="radio" aria-checked="false" style="min-height: 44px; border: 0; border-radius: 9px; background: transparent; font: 600 15px Inter, sans-serif; color: #5B5750">✗ Falsa</button>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px; padding: 18px; background: #FFFFFF; border: 1px solid #ECE7DF; border-radius: 16px">
+            <span style="font-size: 12px; font-weight: 700; color: #8A8378">TAMAÑO · INTERRUPTORES</span>
+            <span style="font-size: 13px; font-weight: 600; color: #5B5750">Tamaño de la cuadrícula</span>
+            <div role="radiogroup" style="display: flex; background: #EFEAE2; border-radius: 12px; padding: 4px; gap: 4px; flex-wrap: wrap">
+              <button type="button" role="radio" aria-checked="false" style="flex: 1; min-height: 40px; border: 0; border-radius: 9px; background: transparent; font: 600 14px Inter, sans-serif; color: #5B5750">8×8</button>
+              <button type="button" role="radio" aria-checked="true" style="flex: 1; min-height: 40px; border: 0; border-radius: 9px; background: #FFFFFF; font: 600 14px Inter, sans-serif">10×10</button>
+              <button type="button" role="radio" aria-checked="false" style="flex: 1; min-height: 40px; border: 0; border-radius: 9px; background: transparent; font: 600 14px Inter, sans-serif; color: #5B5750">12×12</button>
+              <button type="button" role="radio" aria-checked="false" style="flex: 1; min-height: 40px; border: 0; border-radius: 9px; background: transparent; font: 600 14px Inter, sans-serif; color: #5B5750">14×14</button>
+              <button type="button" role="radio" aria-checked="false" style="flex: 1; min-height: 40px; border: 0; border-radius: 9px; background: transparent; font: 600 14px Inter, sans-serif; color: #5B5750">16×16</button>
+            </div>
+            <button type="button" role="switch" aria-checked="true" style="display: flex; align-items: center; justify-content: space-between; border: 0; background: transparent; padding: 8px 0; min-height: 44px; font: 500 15px Inter, sans-serif; color: #1C1B1F">Palabras en diagonal<span style="width: 44px; height: 26px; border-radius: 999px; background: #1C1B1F; padding: 3px; box-sizing: border-box; display: flex; justify-content: flex-end"><span style="width: 20px; height: 20px; border-radius: 999px; background: #FFFFFF"></span></span></button>
+            <button type="button" role="switch" aria-checked="false" style="display: flex; align-items: center; justify-content: space-between; border: 0; background: transparent; padding: 8px 0; min-height: 44px; font: 500 15px Inter, sans-serif; color: #1C1B1F">Palabras escritas al revés<span style="width: 44px; height: 26px; border-radius: 999px; background: #C9C2B6; padding: 3px; box-sizing: border-box; display: flex"><span style="width: 20px; height: 20px; border-radius: 999px; background: #FFFFFF"></span></span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Imagen -->
+    <section style="display: flex; flex-direction: column; gap: 16px">
+      <h2 style="margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 700; font-size: 26px">Imagen</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px">
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <span style="font-size: 12px; font-weight: 700; color: #8A8378">VACÍO</span>
+          <button type="button" style="height: 170px; border-radius: 14px; border: 2px dashed #DED8CE; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; font: 600 15px Inter, sans-serif; color: #1C1B1F; cursor: pointer"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>Agregar imagen<span style="font-weight: 400; font-size: 13px; color: #5B5750">o arrástrala aquí</span></button>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <span style="font-size: 12px; font-weight: 700; color: #8A8378">AJUSTANDO (se reduce y comprime sola)</span>
+          <div aria-busy="true" style="height: 170px; border-radius: 14px; border: 1px solid #ECE7DF; background: #F4F0EA; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: #5B5750; font-size: 14px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9"/></svg>Ajustando imagen…</div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <span style="font-size: 12px; font-weight: 700; color: #8A8378">CON IMAGEN</span>
+          <div style="border-radius: 14px; border: 1px solid #ECE7DF; background: #FFFFFF; overflow: hidden">
+            <div role="img" aria-label="Vista de la imagen" style="height: 116px; background: #DBEAFE; display: flex; align-items: center; justify-content: center; color: #1D4ED8; font-size: 13px; font-weight: 600">[imagen]</div>
+            <div style="display: flex; justify-content: space-between; padding: 6px 8px">
+              <button type="button" style="border: 0; background: transparent; padding: 8px; min-height: 40px; font: 600 14px Inter, sans-serif; color: #1C1B1F">Cambiar</button>
+              <button type="button" style="border: 0; background: transparent; padding: 8px; min-height: 40px; font: 600 14px Inter, sans-serif; color: #B42318">Quitar</button>
+            </div>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <span style="font-size: 12px; font-weight: 700; color: #8A8378">ERROR</span>
+          <div role="alert" style="height: 170px; box-sizing: border-box; border-radius: 14px; border: 2px dashed #F5C2B8; background: #FFF7F5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 16px; text-align: center; color: #7A1A0E; font-size: 14px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>No se pudo leer la imagen.<button type="button" style="border: 1px solid #F5C2B8; border-radius: 10px; background: #FFFFFF; padding: 8px 12px; min-height: 40px; font: 600 14px Inter, sans-serif; color: #7A1A0E">Elegir otro archivo</button></div>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px; max-width: 560px">
+        <label for="alt" style="font-size: 13px; font-weight: 600; color: #5B5750">Descripción de la imagen <span style="font-weight: 400">(opcional, para lectores de pantalla)</span></label>
+        <input id="alt" class="fld" value="Júpiter con sus franjas de colores">
+        <span style="font-size: 13px; color: #5B5750">Propuesta nueva: hoy el sistema no la pide. Hace accesible el reproductor para estudiantes con baja visión.</span>
+      </div>
+    </section>
+
+    <!-- Carta / pareja -->
+    <section style="display: flex; flex-direction: column; gap: 16px">
+      <h2 style="margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 700; font-size: 26px">Texto + imagen (cartas y parejas)</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch; padding: 16px; background: #FFFFFF; border: 1px solid #ECE7DF; border-radius: 16px; max-width: 760px">
+        <span style="flex: none; width: 28px; display: flex; align-items: center; font-weight: 700; color: #8A8378">3</span>
+        <div style="flex: 1 1 220px; display: flex; gap: 10px; align-items: center; padding: 10px; border: 1px solid #ECE7DF; border-radius: 12px">
+          <span role="img" aria-label="Imagen de la carta 1" style="flex: none; width: 64px; height: 64px; border-radius: 10px; background: #FCE7F3"></span>
+          <div style="flex: 1; display: flex; flex-direction: column; gap: 4px"><label for="c1" style="font-size: 12px; font-weight: 600; color: #5B5750">Carta 1</label><input id="c1" class="fld" value="" placeholder="Texto (opcional)"></div>
+        </div>
+        <div style="flex: 1 1 220px; display: flex; gap: 10px; align-items: center; padding: 10px; border: 1px solid #ECE7DF; border-radius: 12px">
+          <button type="button" aria-label="Agregar imagen a la carta 2" style="flex: none; width: 64px; height: 64px; border-radius: 10px; border: 2px dashed #DED8CE; background: #FFFFFF; color: #8A8378; font-size: 22px">+</button>
+          <div style="flex: 1; display: flex; flex-direction: column; gap: 4px"><label for="c2" style="font-size: 12px; font-weight: 600; color: #5B5750">Carta 2</label><input id="c2" class="fld" value="flamenco"></div>
+        </div>
+        <button type="button" aria-label="Quitar pareja 3" style="flex: none; width: 44px; border: 0; border-radius: 10px; background: transparent; color: #8A8378"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
+      </div>
+      <p style="margin: 0; font-size: 14px; color: #5B5750">La imagen pequeña dentro de la fila (64 px) permite ver muchas parejas sin desplazarse. Tocarla abre las opciones Cambiar / Quitar.</p>
+    </section>
+
+    <!-- Lista de palabras -->
+    <section style="display: flex; flex-direction: column; gap: 16px">
+      <h2 style="margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 700; font-size: 26px">Lista de palabras (sopa de letras)</h2>
+      <div style="display: flex; flex-direction: column; gap: 10px; padding: 18px; background: #FFFFFF; border: 1px solid #ECE7DF; border-radius: 16px; max-width: 760px">
+        <div style="display: flex; justify-content: space-between; align-items: center"><label for="pal" style="font-size: 13px; font-weight: 600; color: #5B5750">Palabras a encontrar</label><span style="font-size: 13px; font-weight: 700; color: #5B5750">6 / 10</span></div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; padding: 10px; border: 1px solid #1C1B1F; border-radius: 12px; box-shadow: 0 0 0 3px #EFEAE2">
+          <span style="display: flex; align-items: center; gap: 4px; padding: 4px 4px 4px 12px; border-radius: 999px; background: #EFEAE2; font-weight: 600; font-size: 14px">SOL<button type="button" aria-label="Quitar SOL" style="width: 28px; height: 28px; border: 0; border-radius: 999px; background: transparent">✕</button></span>
+          <span style="display: flex; align-items: center; gap: 4px; padding: 4px 4px 4px 12px; border-radius: 999px; background: #EFEAE2; font-weight: 600; font-size: 14px">LUNA<button type="button" aria-label="Quitar LUNA" style="width: 28px; height: 28px; border: 0; border-radius: 999px; background: transparent">✕</button></span>
+          <span style="display: flex; align-items: center; gap: 4px; padding: 4px 4px 4px 12px; border-radius: 999px; background: #EFEAE2; font-weight: 600; font-size: 14px">MARTE<button type="button" aria-label="Quitar MARTE" style="width: 28px; height: 28px; border: 0; border-radius: 999px; background: transparent">✕</button></span>
+          <span style="display: flex; align-items: center; gap: 4px; padding: 4px 4px 4px 12px; border-radius: 999px; background: #EFEAE2; font-weight: 600; font-size: 14px">TIERRA<button type="button" aria-label="Quitar TIERRA" style="width: 28px; height: 28px; border: 0; border-radius: 999px; background: transparent">✕</button></span>
+          <span style="display: flex; align-items: center; gap: 4px; padding: 4px 4px 4px 12px; border-radius: 999px; background: #EFEAE2; font-weight: 600; font-size: 14px">COMETA<button type="button" aria-label="Quitar COMETA" style="width: 28px; height: 28px; border: 0; border-radius: 999px; background: transparent">✕</button></span>
+          <span title="No cabe en 10×10" style="display: flex; align-items: center; gap: 4px; padding: 4px 4px 4px 12px; border-radius: 999px; background: #FEF3C7; color: #78350F; border: 1px solid #F59E0B; font-weight: 600; font-size: 14px">⚠ CONSTELACIÓN<button type="button" aria-label="Quitar CONSTELACIÓN" style="width: 28px; height: 28px; border: 0; border-radius: 999px; background: transparent; color: #78350F">✕</button></span>
+          <input id="pal" placeholder="Escribe y presiona Enter" style="flex: 1 1 160px; border: 0; outline: none; font: 400 15px Inter, sans-serif; min-height: 36px">
+        </div>
+        <span style="font-size: 13px; color: #92400E">«CONSTELACIÓN» tiene 12 letras y no cabe en 10×10. Usa 12×12 o una palabra más corta.</span>
+        <span style="font-size: 13px; color: #5B5750">Puedes pegar varias a la vez, separadas por coma o salto de línea.</span>
+      </div>
+    </section>
+
+    <!-- Elemento incompleto -->
+    <section style="display: flex; flex-direction: column; gap: 16px">
+      <h2 style="margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 700; font-size: 26px">Bloque incompleto</h2>
+      <div style="display: flex; flex-direction: column; gap: 10px; padding: 16px; background: #FFFFFF; border: 1px solid #F59E0B; border-radius: 16px; max-width: 760px">
+        <div style="display: flex; justify-content: space-between; align-items: center"><b style="font-size: 15px">Pregunta 4</b><span style="font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #FEF3C7; color: #78350F">Incompleta · no aparece al jugar</span></div>
+        <ul style="margin: 0; padding-left: 18px; font-size: 14px; color: #92400E; line-height: 1.6"><li>Marca al menos una opción como correcta.</li></ul>
+      </div>
+      <div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; background: #FEF3C7; color: #78350F; font-size: 15px; max-width: 760px; flex-wrap: wrap">
+        <span style="flex: 1 1 280px">2 preguntas incompletas no aparecerán al jugar.</span>
+        <button type="button" style="border: 0; background: transparent; text-decoration: underline; font: 600 14px Inter, sans-serif; color: #78350F; padding: 8px; min-height: 40px">Ir a la primera</button>
+      </div>
+      <p style="margin: 0; font-size: 14px; color: #5B5750">El resumen va arriba de la lista y también junto al botón "Jugar", para que nadie se lleve una sorpresa frente al grupo.</p>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2500}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

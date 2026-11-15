@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Mis actividades · Tada</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=Inter:wght@400..700&amp;display=swap">
+<style>
+body{margin:0;background:#FAF8F5}
+a{color:#1C1B1F}a:hover{color:#E8553D}
+:focus-visible{outline:3px solid #1C1B1F;outline-offset:2px}
+.row:hover{background:#FCFBF9}
+.mitem:hover{background:#F4F0EA}
+.mdel:hover{background:#FDECE8}
+</style>
+</helmet>
+<div style="position: relative; font-family: Inter, system-ui, sans-serif; color: #1C1B1F; background: #FAF8F5; min-height: 1000px; display: flex; flex-direction: column">
+
+  <header style="border-bottom: 1px solid #ECE7DF">
+    <div style="max-width: 1120px; margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+      <a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #1C1B1F" aria-label="Tada, ir al inicio">
+        <span style="width: 34px; height: 34px; border-radius: 10px; background: #E8553D; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9z"/><circle cx="19" cy="4.5" r="1.4"/><circle cx="5" cy="19" r="1.1"/></svg></span>
+        <span style="font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.02em">Tada</span>
+      </a>
+      <nav style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap" aria-label="Principal">
+        <a href="Actividades.dc.html" aria-current="page" style="padding: 10px 14px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 15px; background: #EFEAE2">Mis actividades</a>
+        <a href="#" style="padding: 10px 14px; border-radius: 10px; text-decoration: none; font-weight: 500; font-size: 15px">Cerrar sesión</a>
+        <div style="display: flex; background: #EFEAE2; border-radius: 10px; padding: 3px" role="group" aria-label="Idioma">
+          <button type="button" aria-pressed="true" style="border: 0; background: #FFFFFF; color: #1C1B1F; font: 600 14px Inter, sans-serif; padding: 8px 12px; border-radius: 8px; min-height: 36px">ES</button>
+          <button type="button" aria-pressed="false" style="border: 0; background: transparent; color: #5B5750; font: 600 14px Inter, sans-serif; padding: 8px 12px; border-radius: 8px; min-height: 36px">EN</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main style="flex: 1; width: 100%; max-width: 1120px; margin: 0 auto; padding: 40px 24px 56px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <h1 style="margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 800; font-size: 40px; letter-spacing: -0.02em">Mis actividades</h1>
+        <span style="font-size: 15px; color: #5B5750; display: flex; align-items: center; gap: 6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 0 0 4.5 12 3.5 3.5 0 0 0 6 19z"/></svg>6 actividades guardadas en tu cuenta (maestra.luisa@ejemplo.com)</span>
+      </div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap">
+        <button type="button" style="display: flex; align-items: center; gap: 8px; padding: 10px 16px; min-height: 44px; border-radius: 10px; border: 1px solid #DED8CE; background: #FFFFFF; color: #1C1B1F; font: 600 15px Inter, sans-serif; cursor: pointer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 19h14"/></svg>Abrir una copia editable
+        </button>
+        <a href="Main.dc.html" style="display: flex; align-items: center; gap: 8px; padding: 10px 18px; min-height: 44px; box-sizing: border-box; border-radius: 10px; background: #1C1B1F; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 15px">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Crear actividad
+        </a>
+      </div>
+    </div>
+
+    <div role="status" style="display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 14px; background: #FEF3C7; color: #78350F; flex-wrap: wrap">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
+      <span style="flex: 1 1 260px; font-size: 15px">Tienes <b>2 actividades</b> guardadas solo en este dispositivo.</span>
+      <button type="button" style="padding: 8px 14px; min-height: 40px; border-radius: 10px; border: 0; background: #78350F; color: #FFFFFF; font: 600 14px Inter, sans-serif; cursor: pointer">Pasarlas a mi cuenta</button>
+    </div>
+
+    <ul style="list-style: none; margin: 0; padding: 0; background: #FFFFFF; border: 1px solid #ECE7DF; border-radius: 18px">
+      <sc-for list="{{ rows }}" as="r" hint-placeholder-count="6">
+        <li class="row" style="{{ r.rowStyle }}">
+          <span style="{{ r.tile }}">
+            <sc-if value="{{ r.isCruc }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg></sc-if>
+            <sc-if value="{{ r.isOM }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="7" r="2.5"/><path d="M11.5 7H20M11.5 17H20"/><circle cx="6" cy="17" r="2.5"/></svg></sc-if>
+            <sc-if value="{{ r.isMem }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="9" height="13" rx="2"/><rect x="12.5" y="5" width="9" height="13" rx="2"/></svg></sc-if>
+            <sc-if value="{{ r.isAgr }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h7v7H3zM14 13h7v7h-7z"/><path d="M6.5 3v6M4.5 7l2 2 2-2M17.5 3v6M15.5 7l2 2 2-2"/></svg></sc-if>
+            <sc-if value="{{ r.isSopa }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M5.5 5.5l13 13" stroke-width="3"/></svg></sc-if>
+            <sc-if value="{{ r.isFV }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12.5l3 3 5-6.5"/><path d="M15 8.5l6 6M21 8.5l-6 6"/></svg></sc-if>
+          </span>
+          <a href="Editor.dc.html" style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 2px; text-decoration: none; padding: 6px 0">
+            <span style="font-weight: 600; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ r.title }}</span>
+            <span style="font-size: 14px; color: #5B5750">{{ r.meta }}</span>
+          </a>
+          <div style="display: flex; align-items: center; gap: 6px; margin-left: auto">
+            <a href="Jugar-pregunta.dc.html" style="display: flex; align-items: center; gap: 8px; padding: 8px 14px; min-height: 44px; box-sizing: border-box; border-radius: 10px; border: 1px solid #DED8CE; text-decoration: none; font-weight: 600; font-size: 15px">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>Jugar
+            </a>
+            <div style="position: relative">
+              <button type="button" onClick="{{ r.toggle }}" aria-haspopup="menu" aria-expanded="{{ r.openStr }}" aria-label="Más acciones para {{ r.title }}" style="{{ r.moreStyle }}">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
+              </button>
+              <sc-if value="{{ r.open }}" hint-placeholder-val="{{ false }}">
+                <div role="menu" style="position: absolute; right: 0; top: 50px; z-index: 6; width: 200px; background: #FFFFFF; border: 1px solid #ECE7DF; border-radius: 14px; box-shadow: 0 16px 40px -16px rgba(28,27,31,0.35); padding: 6px; display: flex; flex-direction: column">
+                  <a role="menuitem" class="mitem" href="Editor.dc.html" style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; min-height: 44px; box-sizing: border-box; border-radius: 10px; text-decoration: none; font-size: 15px; font-weight: 500"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Editar</a>
+                  <a role="menuitem" class="mitem" href="Imprimir.dc.html" style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; min-height: 44px; box-sizing: border-box; border-radius: 10px; text-decoration: none; font-size: 15px; font-weight: 500"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6M7 18H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v7H7z"/></svg>Imprimir</a>
+                  <span style="height: 1px; background: #F0EBE4; margin: 4px 6px" aria-hidden="true"></span>
+                  <button type="button" role="menuitem" class="mdel" onClick="{{ r.askDelete }}" style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; min-height: 44px; border-radius: 10px; border: 0; background: transparent; color: #B42318; font: 500 15px Inter, sans-serif; cursor: pointer; text-align: left"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Borrar</button>
+                </div>
+              </sc-if>
+            </div>
+          </div>
+        </li>
+      </sc-for>
+    </ul>
+  </main>
+
+  <footer style="border-top: 1px solid #ECE7DF">
+    <div style="max-width: 1120px; margin: 0 auto; padding: 20px 24px; font-size: 14px; color: #5B5750">Software libre bajo licencia AGPL‑3.0.</div>
+  </footer>
+
+  <sc-if value="{{ confirming }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; z-index: 20; background: rgba(28,27,31,0.45); display: flex; align-items: flex-start; justify-content: center; padding: 200px 24px 24px">
+      <div role="alertdialog" aria-labelledby="cf-t" style="width: 420px; max-width: 100%; background: #FFFFFF; border-radius: 20px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px">
+        <span style="width: 44px; height: 44px; border-radius: 12px; background: #FDECE8; color: #B42318; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></span>
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <span id="cf-t" style="font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 700; font-size: 20px">¿Borrar «{{ confirmTitle }}»?</span>
+          <span style="font-size: 15px; color: #5B5750; line-height: 1.5">Esta acción no se puede deshacer. Si quieres conservar una copia, descárgala antes desde el Editor.</span>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap">
+          <button type="button" onClick="{{ cancel }}" style="padding: 10px 16px; min-height: 44px; border-radius: 10px; border: 1px solid #DED8CE; background: #FFFFFF; color: #1C1B1F; font: 600 15px Inter, sans-serif; cursor: pointer">Cancelar</button>
+          <button type="button" onClick="{{ cancel }}" style="padding: 10px 16px; min-height: 44px; border-radius: 10px; border: 0; background: #B42318; color: #FFFFFF; font: 600 15px Inter, sans-serif; cursor: pointer">Sí, borrar</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { menu: 0, confirm: null };
+  }
+  renderVals() {
+    var self = this;
+    var C = {
+      cruc: ['#FFEDD5', '#C2410C', 'Crucigrama'],
+      om:   ['#DBEAFE', '#1D4ED8', 'Opción múltiple'],
+      mem:  ['#FCE7F3', '#BE185D', 'Memorama'],
+      agr:  ['#FEF3C7', '#B45309', 'Agrupar'],
+      sopa: ['#CCFBF1', '#0F766E', 'Sopa de letras'],
+      fv:   ['#DCFCE7', '#15803D', 'Falso o verdadero']
+    };
+    var data = [
+      { t: 'El sistema solar', k: 'cruc', d: 'Editada hoy' },
+      { t: 'Capitales de Europa', k: 'om', d: 'Editada ayer' },
+      { t: 'Animales del bosque', k: 'mem', d: 'Editada el 10 nov 2026' },
+      { t: 'Seres vivos y no vivos', k: 'agr', d: 'Editada el 6 nov 2026' },
+      { t: 'Verbos en inglés', k: 'sopa', d: 'Editada el 2 nov 2026' },
+      { t: 'Mitos y verdades del agua', k: 'fv', d: 'Editada el 28 oct 2026' }
+    ];
+    var rows = data.map(function (x, i) {
+      var c = C[x.k];
+      var open = self.state.menu === i;
+      return {
+        title: x.t,
+        meta: c[2] + ' · ' + x.d,
+        isCruc: x.k === 'cruc', isOM: x.k === 'om', isMem: x.k === 'mem', isAgr: x.k === 'agr', isSopa: x.k === 'sopa', isFV: x.k === 'fv',
+        tile: 'flex: none; width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: ' + c[0] + '; color: ' + c[1],
+        rowStyle: 'display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 12px 16px; ' + (i > 0 ? 'border-top: 1px solid #F0EBE4; ' : '') + (i === 0 ? 'border-radius: 18px 18px 0 0; ' : '') + (i === data.length - 1 ? 'border-radius: 0 0 18px 18px; ' : '') + 'position: relative; z-index: ' + (open ? 4 : 1),
+        open: open,
+        openStr: open ? 'true' : 'false',
+        moreStyle: 'width: 44px; height: 44px; border-radius: 10px; border: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #1C1B1F; background: ' + (open ? '#EFEAE2' : 'transparent'),
+        toggle: function () { self.setState({ menu: self.state.menu === i ? null : i }); },
+        askDelete: function () { self.setState({ confirm: i, menu: null }); }
+      };
+    });
+    return {
+      rows: rows,
+      confirming: this.state.confirm !== null,
+      confirmTitle: this.state.confirm !== null ? data[this.state.confirm].t : '',
+      cancel: function () { self.setState({ confirm: null }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Guía visual · Tada</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=Inter:wght@400..700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+body{margin:0;background:#FAF8F5}
+a{color:#1C1B1F}a:hover{color:#E8553D}
+:focus-visible{outline:3px solid #1C1B1F;outline-offset:2px}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #1C1B1F; background: #FAF8F5; min-height: 2600px">
+  <div style="max-width: 1280px; margin: 0 auto; padding: 56px 32px 80px; display: flex; flex-direction: column; gap: 56px">
+
+    <header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <span style="display: flex; align-items: center; gap: 10px">
+          <span style="width: 34px; height: 34px; border-radius: 10px; background: #E8553D; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9z"/><circle cx="19" cy="4.5" r="1.4"/><circle cx="5" cy="19" r="1.1"/></svg></span>
+          <span style="font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 800; font-size: 24px">Tada</span>
+        </span>
+        <h1 style="margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 800; font-size: 52px; letter-spacing: -0.03em">Guía visual</h1>
+        <p style="margin: 0; font-size: 17px; color: #5B5750; max-width: 680px; line-height: 1.5">Dos estilos que comparten íconos y marca: <b style="color: #1C1B1F">Estudio</b> para la aplicación (persona adulta que trabaja) y <b style="color: #1C1B1F">Bloques</b> para el reproductor (quien juega).</p>
+      </div>
+    </header>
+
+    <!-- 1. Color de la aplicación -->
+    <section style="display: flex; flex-direction: column; gap: 20px">
+      <h2 style="margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 700; font-size: 28px">1 · Color de la aplicación</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px">
+        <sc-for list="{{ appColors }}" as="c" hint-placeholder-count="10">
+          <div style="background: #FFFFFF; border: 1px solid #ECE7DF; border-radius: 14px; overflow: hidden">
+            <div style="{{ c.sw }}"></div>
+            <div style="padding: 10px 12px; display: flex; flex-direction: column; gap: 2px">
+              <span style="font-weight: 600; font-size: 14px">{{ c.name }}</span>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B5750">{{ c.hex }}</span>
+              <span style="font-size: 12px; color: #5B5750">{{ c.use }}</span>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <p style="margin: 0; font-size: 14px; color: #5B5750">El coral es de marca, no de acción: va en el logo y detalles. Las acciones principales son tinta (#1C1B1F) para no competir con los temas del reproductor.</p>
+    </section>
+
+    <!-- 2. Tipos de actividad -->
+    <section style="display: flex; flex-direction: column; gap: 20px">
+      <h2 style="margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 700; font-size: 28px">2 · Íconos y color por tipo de actividad</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px">
+        <div style="display: flex; flex-direction: column; gap: 10px; padding: 16px; background: #FFFFFF; border: 1px solid #ECE7DF; border-radius: 14px"><span style="width: 52px; height: 52px; border-radius: 14px; background: #DBEAFE; color: #1D4ED8; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="7" r="2.5"/><path d="M11.5 7H20M11.5 17H20"/><circle cx="6" cy="17" r="2.5"/><path d="M4.8 17l1 1 1.7-2"/></svg></span><b style="font-size: 14px">Opción múltiple</b><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B5750">#DBEAFE / #1D4ED8</span></div>
+        <div style="display: flex; flex-direction: column; gap: 10px; padding: 16px; background: #FFFFFF; border: 1px solid #ECE7DF; border-radius: 14px"><span style="width: 52px; height: 52px; border-radius: 14px; background: #DCFCE7; color: #15803D; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12.5l3 3 5-6.5"/><path d="M15 8.5l6 6M21 8.5l-6 6"/></svg></span><b style="font-size: 14px">Falso o verdadero</b><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B5750">#DCFCE7 / #15803D</span></div>
+        <div style="display: flex; flex-direction: column; gap: 10px; padding: 16px; background: #FFFFFF; border: 1px solid #ECE7DF; border-radius: 14px"><span style="width: 52px; height: 52px; border-radius: 14px; background: #EDE9FE; color: #6D28D9; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="6" r="2"/><path d="M7 6c6 0 4 12 10 12M7 18c6 0 4-12 10-12"/></svg></span><b style="font-size: 14px">Relacionar</b><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B5750">#EDE9FE / #6D28D9</span></div>
+        <div style="display: flex; flex-direction: column; gap: 10px; padding: 16px; background: #FFFFFF; border: 1px solid #ECE7DF; border-radius: 14px"><span style="width: 52px; height: 52px; border-radius: 14px; background: #FCE7F3; color: #BE185D; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="9" height="13" rx="2"/><rect x="12.5" y="5" width="9" height="13" rx="2"/><path d="M5.5 10a1.5 1.5 0 1 1 2 1.4V12.5M7 15h.01"/></svg></span><b style="font-size: 14px">Memorama</b><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B5750">#FCE7F3 / #BE185D</span></div>
+        <div style="display: flex; flex-direction: column; gap: 10px; padding: 16px; background: #FFFFFF; border: 1px solid #ECE7DF; border-radius: 14px"><span style="width: 52px; height: 52px; border-radius: 14px; background: #FEF3C7; color: #B45309; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h7v7H3zM14 13h7v7h-7z"/><path d="M6.5 3v6M4.5 7l2 2 2-2M17.5 3v6M15.5 7l2 2 2-2"/></svg></span><b style="font-size: 14px">Agrupar</b><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B5750">#FEF3C7 / #B45309</span></div>
+        <div style="display: flex; flex-direction: column; gap: 10px; padding: 16px; background: #FFFFFF; border: 1px solid #ECE7DF; border-radius: 14px"><span style="width: 52px; height: 52px; border-radius: 14px; background: #CCFBF1; color: #0F766E; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18" stroke-width="1.2"/><path d="M5.5 5.5l13 13" stroke-width="3"/></svg></span><b style="font-size: 14px">Sopa de letras</b><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B5750">#CCFBF1 / #0F766E</span></div>
+        <div style="display: flex; flex-direction: column; gap: 10px; padding: 16px; background: #FFFFFF; border: 1px solid #ECE7DF; border-radius: 14px"><span style="width: 52px; height: 52px; border-radius: 14px; background: #FFEDD5; color: #C2410C; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/><path d="M9 9h6v6H9z" stroke-width="1.2"/></svg></span><b style="font-size: 14px">Crucigrama</b><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B5750">#FFEDD5 / #C2410C</span></div>
+      </div>
+      <p style="margin: 0; font-size: 14px; color: #5B5750">Íconos: SVG de trazo, 24×24, trazo 2, extremos redondeados, color por <code style="font-family: 'JetBrains Mono', monospace">currentColor</code>. Se usan en línea (sin archivos externos), así también caben en el HTML descargado. El color del texto sobre blanco cumple 4,5:1 o más.</p>
+    </section>
+
+    <!-- 3. Temas del reproductor -->
+    <section style="display: flex; flex-direction: column; gap: 20px">
+      <h2 style="margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 700; font-size: 28px">3 · Temas del reproductor</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px">
+        <sc-for list="{{ themes }}" as="t" hint-placeholder-count="5">
+          <div style="{{ t.card }}">
+            <div style="display: flex; justify-content: space-between; align-items: baseline"><b style="font-size: 18px">{{ t.name }}</b><span style="{{ t.mutedStyle }}">{{ t.mood }}</span></div>
+            <span style="{{ t.btn }}">Comprobar</span>
+            <span style="{{ t.opt }}">Opción seleccionada</span>
+            <span style="{{ t.ok }}">✓ ¡Correcto!</span>
+            <span style="{{ t.bad }}">✗ Incorrecto</span>
+            <span style="{{ t.code }}">acento {{ t.accent }} · tinte {{ t.tint }} · fondo {{ t.bg }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <p style="margin: 0; font-size: 14px; color: #5B5750">Cada tema define solo estas variables: acento, texto sobre acento, tinte, texto, texto secundario, borde, fondo, relleno, y acierto / error (texto, borde, fondo). Verde y rojo son iguales en los cuatro temas claros; Noche tiene los suyos.</p>
+    </section>
+
+    <!-- 4. Tipografía -->
+    <section style="display: flex; flex-direction: column; gap: 20px">
+      <h2 style="margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 700; font-size: 28px">4 · Tipografía</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 16px">
+        <div style="flex: 1 1 520px; min-width: 0; background: #FFFFFF; border: 1px solid #ECE7DF; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+          <span style="font-size: 13px; font-weight: 600; color: #5B5750">APLICACIÓN · Bricolage Grotesque (títulos) + Inter (texto) — fuentes web</span>
+          <div style="display: flex; align-items: baseline; gap: 16px"><span style="width: 90px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B5750">60 / 800</span><span style="font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 800; font-size: 48px; letter-spacing: -0.03em; line-height: 1">Título de portada</span></div>
+          <div style="display: flex; align-items: baseline; gap: 16px"><span style="width: 90px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B5750">40 / 800</span><span style="font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 800; font-size: 36px; letter-spacing: -0.02em">Título de pantalla</span></div>
+          <div style="display: flex; align-items: baseline; gap: 16px"><span style="width: 90px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B5750">20–28 / 700</span><span style="font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 700; font-size: 24px">Sección o tarjeta</span></div>
+          <div style="display: flex; align-items: baseline; gap: 16px"><span style="width: 90px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B5750">15–17 / 400</span><span style="font-size: 16px">Texto corriente y campos de formulario.</span></div>
+          <div style="display: flex; align-items: baseline; gap: 16px"><span style="width: 90px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B5750">13 / 600</span><span style="font-size: 13px; font-weight: 600; color: #5B5750">Etiqueta de campo</span></div>
+        </div>
+        <div style="flex: 1 1 400px; min-width: 0; background: #FFFFFF; border: 1px solid #ECE7DF; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 14px; font-family: ui-rounded, 'SF Pro Rounded', system-ui, sans-serif">
+          <span style="font-family: Inter, sans-serif; font-size: 13px; font-weight: 600; color: #5B5750">REPRODUCTOR · fuente redondeada del sistema — 0 KB</span>
+          <div style="display: flex; align-items: baseline; gap: 16px"><span style="width: 90px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B5750">38 / 900</span><span style="font-weight: 900; font-size: 34px">¡Lo lograste!</span></div>
+          <div style="display: flex; align-items: baseline; gap: 16px"><span style="width: 90px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B5750">24 / 800</span><span style="font-weight: 800; font-size: 24px">Pregunta</span></div>
+          <div style="display: flex; align-items: baseline; gap: 16px"><span style="width: 90px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B5750">18 / 700</span><span style="font-weight: 700; font-size: 18px">Opción u elemento</span></div>
+          <div style="display: flex; align-items: baseline; gap: 16px"><span style="width: 90px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B5750">14 / 700</span><span style="font-weight: 700; font-size: 14px; color: #475569">Indicación, avance, contador</span></div>
+          <code style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B5750">font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif</code>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Botones y estados -->
+    <section style="display: flex; flex-direction: column; gap: 20px">
+      <h2 style="margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 700; font-size: 28px">5 · Botones y estados</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 16px">
+        <div style="flex: 1 1 520px; min-width: 0; background: #FFFFFF; border: 1px solid #ECE7DF; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+          <span style="font-size: 13px; font-weight: 600; color: #5B5750">APLICACIÓN · alto mínimo 44 px · radio 10 px</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="button" style="padding: 10px 18px; min-height: 44px; border-radius: 10px; border: 0; background: #1C1B1F; color: #FFFFFF; font: 600 15px Inter, sans-serif">Principal</button>
+            <button type="button" style="padding: 10px 16px; min-height: 44px; border-radius: 10px; border: 1px solid #1C1B1F; background: #FFFFFF; color: #1C1B1F; font: 600 15px Inter, sans-serif">Secundario</button>
+            <button type="button" style="padding: 10px 16px; min-height: 44px; border-radius: 10px; border: 1px solid #DED8CE; background: #FFFFFF; color: #1C1B1F; font: 600 15px Inter, sans-serif">Discreto</button>
+            <button type="button" style="padding: 10px 14px; min-height: 44px; border-radius: 10px; border: 0; background: transparent; color: #1C1B1F; font: 600 15px Inter, sans-serif">Fantasma</button>
+            <button type="button" style="padding: 10px 16px; min-height: 44px; border-radius: 10px; border: 0; background: #B42318; color: #FFFFFF; font: 600 15px Inter, sans-serif">Borrar</button>
+            <button type="button" aria-label="Quitar" style="width: 44px; height: 44px; border-radius: 10px; border: 0; background: #FDECE8; color: #B42318; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <span style="padding: 10px 18px; min-height: 44px; box-sizing: border-box; display: flex; align-items: center; border-radius: 10px; background: #1C1B1F; color: #FFFFFF; font: 600 15px Inter, sans-serif; outline: 3px solid #1C1B1F; outline-offset: 3px">Con foco</span>
+            <span style="padding: 10px 18px; min-height: 44px; box-sizing: border-box; display: flex; align-items: center; border-radius: 10px; background: #E8E3DB; color: #8A8378; font: 600 15px Inter, sans-serif">Inactivo</span>
+            <span style="font-size: 13px; color: #5B5750">Quitar: ícono gris; se pone rojo al pasar el cursor o con foco. Borrar algo guardado: siempre con confirmación.</span>
+          </div>
+        </div>
+        <div style="flex: 1 1 400px; min-width: 0; background: #FFFFFF; border: 1px solid #ECE7DF; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 12px; font-family: ui-rounded, system-ui, sans-serif">
+          <span style="font-family: Inter, sans-serif; font-size: 13px; font-weight: 600; color: #5B5750">REPRODUCTOR · "bloque": borde 2 px + 5 px abajo · alto mínimo 56 px · radio 16 px</span>
+          <span style="display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 14px; border-radius: 16px; border: 2px solid #CBD5E1; border-bottom-width: 5px; font-weight: 700; font-size: 17px"><span style="width: 30px; height: 30px; border-radius: 9px; background: #F1F5F9; display: flex; align-items: center; justify-content: center">A</span>Normal</span>
+          <span style="display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 14px; border-radius: 16px; border: 3px solid #0369A1; border-bottom-width: 6px; background: #E0F2FE; font-weight: 700; font-size: 17px"><span style="width: 30px; height: 30px; border-radius: 9px; background: #0369A1; color: #FFFFFF; display: flex; align-items: center; justify-content: center">B</span>Seleccionado</span>
+          <span style="display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 14px; border-radius: 16px; border: 2px solid #15803D; border-bottom-width: 5px; background: #DCFCE7; color: #14532D; font-weight: 700; font-size: 17px"><span style="width: 30px; height: 30px; border-radius: 9px; background: #15803D; color: #FFFFFF; display: flex; align-items: center; justify-content: center">✓</span>Correcto<span style="margin-left: auto; font-size: 13px">Correcta</span></span>
+          <span style="display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 14px; border-radius: 16px; border: 2px solid #B91C1C; border-bottom-width: 5px; background: #FEE2E2; color: #7F1D1D; font-weight: 700; font-size: 17px"><span style="width: 30px; height: 30px; border-radius: 9px; background: #B91C1C; color: #FFFFFF; display: flex; align-items: center; justify-content: center">✗</span>Incorrecto<span style="margin-left: auto; font-size: 13px">Tu respuesta</span></span>
+          <span style="display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 14px; border-radius: 16px; border: 2px solid #CBD5E1; border-bottom-width: 5px; font-weight: 700; font-size: 17px; opacity: 0.6"><span style="width: 30px; height: 30px; border-radius: 9px; background: #F1F5F9; display: flex; align-items: center; justify-content: center">C</span>Bloqueado</span>
+          <span style="font-family: Inter, sans-serif; font-size: 13px; color: #5B5750">Acierto y error siempre llevan ícono + texto, nunca solo color.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Espaciado y radios -->
+    <section style="display: flex; flex-direction: column; gap: 20px">
+      <h2 style="margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 700; font-size: 28px">6 · Espaciado, radios y medidas</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 16px">
+        <div style="flex: 1 1 420px; min-width: 0; background: #FFFFFF; border: 1px solid #ECE7DF; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 13px; font-weight: 600; color: #5B5750">ESPACIADO · escala de 4 px (la de Tailwind)</span>
+          <div style="display: flex; align-items: flex-end; gap: 14px">
+            <span style="display: flex; flex-direction: column; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px"><span style="width: 8px; height: 8px; background: #E8553D; border-radius: 2px"></span>2</span>
+            <span style="display: flex; flex-direction: column; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px"><span style="width: 12px; height: 12px; background: #E8553D; border-radius: 2px"></span>3</span>
+            <span style="display: flex; flex-direction: column; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px"><span style="width: 16px; height: 16px; background: #E8553D; border-radius: 2px"></span>4</span>
+            <span style="display: flex; flex-direction: column; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px"><span style="width: 20px; height: 20px; background: #E8553D; border-radius: 2px"></span>5</span>
+            <span style="display: flex; flex-direction: column; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px"><span style="width: 24px; height: 24px; background: #E8553D; border-radius: 2px"></span>6</span>
+            <span style="display: flex; flex-direction: column; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px"><span style="width: 40px; height: 40px; background: #E8553D; border-radius: 2px"></span>10</span>
+            <span style="display: flex; flex-direction: column; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px"><span style="width: 56px; height: 56px; background: #E8553D; border-radius: 2px"></span>14</span>
+          </div>
+          <span style="font-size: 13px; color: #5B5750">Dentro de tarjetas: 4–6. Entre secciones: 10–14. Contenido: máximo 1120 px (Editor 1360 px).</span>
+        </div>
+        <div style="flex: 1 1 420px; min-width: 0; background: #FFFFFF; border: 1px solid #ECE7DF; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 13px; font-weight: 600; color: #5B5750">RADIOS</span>
+          <div style="display: flex; align-items: flex-end; gap: 14px; flex-wrap: wrap">
+            <span style="display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px"><span style="width: 56px; height: 56px; border: 2px solid #1C1B1F; border-radius: 8px"></span>8 · celdas</span>
+            <span style="display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px"><span style="width: 56px; height: 56px; border: 2px solid #1C1B1F; border-radius: 10px"></span>10 · botones</span>
+            <span style="display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px"><span style="width: 56px; height: 56px; border: 2px solid #1C1B1F; border-radius: 14px"></span>14 · filas</span>
+            <span style="display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px"><span style="width: 56px; height: 56px; border: 2px solid #1C1B1F; border-radius: 18px"></span>18 · tarjetas</span>
+            <span style="display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px"><span style="width: 56px; height: 56px; border: 2px solid #1C1B1F; border-radius: 999px"></span>pill</span>
+          </div>
+          <span style="font-size: 13px; color: #5B5750">Toques: 44 px mínimo en la aplicación, 56 px en el reproductor. Sombras: solo en lo que flota (menús, paneles).</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Tokens -->
+    <section style="display: flex; flex-direction: column; gap: 20px">
+      <h2 style="margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 700; font-size: 28px">7 · Tokens para Tailwind v4</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 16px">
+        <pre style="flex: 1 1 520px; min-width: 0; margin: 0; background: #1C1B1F; color: #F4F0EA; border-radius: 18px; padding: 24px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.6; overflow-x: auto; white-space: pre">/* app.css — aplicación */
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", Inter, sans-serif;
+  --font-sans: Inter, system-ui, sans-serif;
+
+  --color-paper: #FAF8F5;
+  --color-ink: #1C1B1F;
+  --color-ink-muted: #5B5750;
+  --color-ink-faint: #8A8378;
+  --color-line: #ECE7DF;
+  --color-line-strong: #DED8CE;
+  --color-sand: #EFEAE2;
+  --color-brand: #E8553D;
+  --color-danger: #B42318;
+  --color-danger-soft: #FDECE8;
+
+  --radius-btn: 10px;
+  --radius-row: 14px;
+  --radius-card: 18px;
+}</pre>
+        <pre style="flex: 1 1 520px; min-width: 0; margin: 0; background: #1C1B1F; color: #F4F0EA; border-radius: 18px; padding: 24px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.6; overflow-x: auto; white-space: pre">/* player.css — reproductor (va dentro del HTML) */
+.tada-player {
+  font-family: ui-rounded, "SF Pro Rounded",
+               system-ui, sans-serif;
+  --ok: #15803D;  --ok-bg: #DCFCE7;  --ok-text: #14532D;
+  --bad: #B91C1C; --bad-bg: #FEE2E2; --bad-text: #7F1D1D;
+}
+[data-theme="clasico"]   { --accent: #4F46E5; --tint: #E0E7FF; }
+[data-theme="oceano"]    { --accent: #0369A1; --tint: #E0F2FE; }
+[data-theme="bosque"]    { --accent: #3F6212; --tint: #ECFCCB; }
+[data-theme="atardecer"] { --accent: #C2410C; --tint: #FFEDD5; }
+[data-theme="noche"] {
+  --accent: #A5B4FC; --on-accent: #0F172A;
+  --tint: #1E293B;   --bg: #0F172A;
+  --text: #E2E8F0;   --muted: #94A3B8;
+  --ok: #4ADE80;  --ok-bg: #052E16;  --ok-text: #BBF7D0;
+  --bad: #F87171; --bad-bg: #450A0A; --bad-text: #FECACA;
+}
+
+.block {
+  border: 2px solid var(--border, #CBD5E1);
+  border-bottom-width: 5px;
+  border-radius: 16px;
+  min-height: 56px;
+}</pre>
+      </div>
+      <p style="margin: 0; font-size: 14px; color: #5B5750">La aplicación usa los tokens de Tailwind; el reproductor usa CSS propio con variables, para no meter Tailwind completo en cada archivo descargado (límite de 150 KB).</p>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2600}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var appColors = [
+      ['Papel', '#FAF8F5', 'Fondo general', false],
+      ['Tinta', '#1C1B1F', 'Texto y acción principal', false],
+      ['Tinta suave', '#5B5750', 'Texto secundario', false],
+      ['Tinta tenue', '#8A8378', 'Números, ayudas', false],
+      ['Línea', '#ECE7DF', 'Bordes de tarjeta', true],
+      ['Línea fuerte', '#DED8CE', 'Bordes de campo', true],
+      ['Arena', '#EFEAE2', 'Rellenos, activo', true],
+      ['Coral', '#E8553D', 'Marca (no acciones)', false],
+      ['Peligro', '#B42318', 'Borrar', false],
+      ['Aviso', '#FEF3C7', 'Avisos (texto #78350F)', true]
+    ].map(function (c) {
+      return { name: c[0], hex: c[1], use: c[2], sw: 'height: 72px; background: ' + c[1] + (c[3] ? '; border-bottom: 1px solid #ECE7DF' : '') };
+    });
+    var themes = [
+      { name: 'Clásico', mood: 'Neutro', accent: '#4F46E5', tint: '#E0E7FF', bg: '#FFFFFF', text: '#0F172A', muted: '#475569', on: '#FFFFFF', dark: false },
+      { name: 'Océano', mood: 'Fresco', accent: '#0369A1', tint: '#E0F2FE', bg: '#FFFFFF', text: '#0F172A', muted: '#475569', on: '#FFFFFF', dark: false },
+      { name: 'Bosque', mood: 'Natural', accent: '#3F6212', tint: '#ECFCCB', bg: '#FFFFFF', text: '#0F172A', muted: '#475569', on: '#FFFFFF', dark: false },
+      { name: 'Atardecer', mood: 'Cálido', accent: '#C2410C', tint: '#FFEDD5', bg: '#FFFFFF', text: '#0F172A', muted: '#475569', on: '#FFFFFF', dark: false },
+      { name: 'Noche', mood: 'Oscuro', accent: '#A5B4FC', tint: '#1E293B', bg: '#0F172A', text: '#E2E8F0', muted: '#94A3B8', on: '#0F172A', dark: true }
+    ].map(function (t) {
+      var ok = t.dark ? ['#BBF7D0', '#052E16', '#4ADE80'] : ['#14532D', '#DCFCE7', '#15803D'];
+      var bad = t.dark ? ['#FECACA', '#450A0A', '#F87171'] : ['#7F1D1D', '#FEE2E2', '#B91C1C'];
+      var chip = 'display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 12px; font-weight: 700; font-size: 15px; ';
+      return {
+        name: t.name, mood: t.mood, accent: t.accent, tint: t.tint, bg: t.bg,
+        card: 'display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 18px; font-family: ui-rounded, system-ui, sans-serif; background: ' + t.bg + '; color: ' + t.text + '; border: 1px solid ' + (t.dark ? '#1E293B' : '#ECE7DF'),
+        mutedStyle: 'font-size: 13px; font-weight: 700; color: ' + t.muted,
+        btn: chip + 'justify-content: center; background: ' + t.accent + '; color: ' + t.on + '; border-bottom: 4px solid rgba(0,0,0,0.28); font-weight: 800',
+        opt: chip + 'background: ' + t.tint + '; border: 3px solid ' + t.accent + '; border-bottom-width: 5px',
+        ok: chip + 'background: ' + ok[1] + '; color: ' + ok[0] + '; border: 2px solid ' + ok[2],
+        bad: chip + 'background: ' + bad[1] + '; color: ' + bad[0] + '; border: 2px solid ' + bad[2],
+        code: 'font-family: \'JetBrains Mono\', monospace; font-size: 11px; color: ' + t.muted
+      };
+    });
+    return { appColors: appColors, themes: themes };
+  }
+}
+</script>
+</body>
+</html>

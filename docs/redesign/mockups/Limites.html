@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Límites por actividad · Tada</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=Inter:wght@400..700&amp;display=swap">
+<style>
+body{margin:0;background:#FAF8F5}
+:focus-visible{outline:3px solid #1C1B1F;outline-offset:2px}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #1C1B1F; background: #FAF8F5; min-height: 1700px">
+  <div style="max-width: 1180px; margin: 0 auto; padding: 56px 32px 80px; display: flex; flex-direction: column; gap: 44px">
+
+    <header style="display: flex; flex-direction: column; gap: 10px">
+      <span style="font-size: 13px; font-weight: 600; color: #5B5750">EDITOR · LÍMITES</span>
+      <h1 style="margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 800; font-size: 48px; letter-spacing: -0.03em">Cuánto cabe en cada actividad</h1>
+      <p style="margin: 0; font-size: 17px; color: #5B5750; max-width: 760px; line-height: 1.5">Los límites existen para que la actividad <b style="color: #1C1B1F">se juegue bien en un celular de 320 px</b> y para que el archivo descargado pese poco. Se muestran antes de llegar a ellos, no como sorpresa.</p>
+    </header>
+
+    <section style="display: flex; flex-direction: column; gap: 16px">
+      <h2 style="margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 700; font-size: 26px">El indicador</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px">
+        <div style="display: flex; flex-direction: column; gap: 8px; padding: 18px; background: #FFFFFF; border: 1px solid #ECE7DF; border-radius: 16px">
+          <span style="font-size: 12px; font-weight: 700; color: #8A8378">CON ESPACIO</span>
+          <div style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 600"><span>6 de 12 parejas</span><span style="color: #5B5750">Caben 6 más</span></div>
+          <div style="height: 8px; border-radius: 4px; background: #EFEAE2"><div style="width: 50%; height: 100%; border-radius: 4px; background: #1C1B1F"></div></div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px; padding: 18px; background: #FFFFFF; border: 1px solid #ECE7DF; border-radius: 16px">
+          <span style="font-size: 12px; font-weight: 700; color: #8A8378">CERCA (desde el 80%)</span>
+          <div style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 600"><span>10 de 12 parejas</span><span style="color: #92400E">Quedan 2</span></div>
+          <div style="height: 8px; border-radius: 4px; background: #EFEAE2"><div style="width: 83%; height: 100%; border-radius: 4px; background: #D97706"></div></div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px; padding: 18px; background: #FFFFFF; border: 1px solid #ECE7DF; border-radius: 16px">
+          <span style="font-size: 12px; font-weight: 700; color: #8A8378">LLENO</span>
+          <div style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 600"><span>12 de 12 parejas</span><span style="color: #B42318">Máximo</span></div>
+          <div style="height: 8px; border-radius: 4px; background: #EFEAE2"><div style="width: 100%; height: 100%; border-radius: 4px; background: #B42318"></div></div>
+          <button type="button" disabled style="margin-top: 6px; min-height: 44px; border-radius: 12px; border: 2px dashed #DED8CE; background: transparent; font: 600 14px Inter, sans-serif; color: #8A8378">Llegaste al máximo de 12 parejas</button>
+          <span style="font-size: 13px; color: #5B5750">Con más, las cartas quedan demasiado chicas en un celular. Puedes crear otro memorama para el resto.</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px; padding: 18px; background: #FFFFFF; border: 1px solid #ECE7DF; border-radius: 16px">
+          <span style="font-size: 12px; font-weight: 700; color: #8A8378">LÍMITE QUE CAMBIA (sopa de letras)</span>
+          <div style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 600"><span>10 de 10 palabras</span><span style="color: #B42318">Máximo en 10×10</span></div>
+          <div style="height: 8px; border-radius: 4px; background: #EFEAE2"><div style="width: 100%; height: 100%; border-radius: 4px; background: #B42318"></div></div>
+          <span style="font-size: 13px; color: #5B5750">Para agregar más, <button type="button" style="border: 0; background: transparent; padding: 0; font: 600 13px Inter, sans-serif; text-decoration: underline; color: #1C1B1F">cambia a 12×12</button> (hasta 12 palabras).</span>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px; padding: 18px; background: #FFFFFF; border: 1px solid #ECE7DF; border-radius: 16px; max-width: 560px">
+        <span style="font-size: 12px; font-weight: 700; color: #8A8378">PESO DE LAS IMÁGENES · solo si la actividad tiene imágenes</span>
+        <div style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 600"><span>Imágenes: 1.4 MB de 4 MB</span><span style="color: #5B5750">14 imágenes</span></div>
+        <div style="height: 8px; border-radius: 4px; background: #EFEAE2"><div style="width: 35%; height: 100%; border-radius: 4px; background: #1C1B1F"></div></div>
+        <span style="font-size: 13px; color: #5B5750">Es el límite que de verdad afecta: las imágenes viajan dentro del archivo para jugar sin internet y se cargan en el celular de cada estudiante.</span>
+      </div>
+      <p style="margin: 0; font-size: 14px; color: #5B5750">El indicador va en el título de la lista ("Parejas", "Palabras"…). Al importar desde una hoja de cálculo o al soltar imágenes, se agrega hasta el límite y se dice exactamente qué quedó fuera.</p>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 16px">
+      <h2 style="margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 700; font-size: 26px">Límites propuestos</h2>
+      <div style="overflow-x: auto; background: #FFFFFF; border: 1px solid #ECE7DF; border-radius: 18px">
+        <table style="width: 100%; min-width: 900px; border-collapse: collapse; font-size: 14px; line-height: 1.45">
+          <thead>
+            <tr style="text-align: left; color: #5B5750; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em">
+              <th style="padding: 14px 16px; border-bottom: 1px solid #ECE7DF">Tipo</th>
+              <th style="padding: 14px 16px; border-bottom: 1px solid #ECE7DF">Elementos</th>
+              <th style="padding: 14px 16px; border-bottom: 1px solid #ECE7DF">Textos</th>
+              <th style="padding: 14px 16px; border-bottom: 1px solid #ECE7DF">Por qué</th>
+            </tr>
+          </thead>
+          <tbody>
+            <sc-for list="{{ rows }}" as="r" hint-placeholder-count="7">
+              <tr>
+                <td style="padding: 12px 16px; border-bottom: 1px solid #F4F0EA; vertical-align: top; font-weight: 600; white-space: nowrap"><span style="{{ r.dot }}"></span>{{ r.type }}</td>
+                <td style="padding: 12px 16px; border-bottom: 1px solid #F4F0EA; vertical-align: top">{{ r.items }}</td>
+                <td style="padding: 12px 16px; border-bottom: 1px solid #F4F0EA; vertical-align: top; color: #5B5750">{{ r.text }}</td>
+                <td style="padding: 12px 16px; border-bottom: 1px solid #F4F0EA; vertical-align: top; color: #5B5750">{{ r.why }}</td>
+              </tr>
+            </sc-for>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin: 0; font-size: 14px; color: #5B5750">Son una propuesta de partida, no una regla técnica: conviene definirlos en un solo archivo de configuración (por tipo) para poder ajustarlos después de ver cómo los usan los docentes.</p>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1700}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var rows = [
+      ['#1D4ED8', 'Opción múltiple', '1–30 preguntas · 2–6 opciones', 'Pregunta 200 · opción 80', 'Más de 6 opciones no caben a la vista en un celular; 30 preguntas ≈ 15 min de clase.'],
+      ['#15803D', 'Falso o verdadero', '1–40 afirmaciones', 'Afirmación 160', 'Cada una se responde rápido; más de 40 cansa.'],
+      ['#6D28D9', 'Relacionar', '3–8 parejas', 'Elemento 40 · pareja 40', 'Las dos columnas deben verse juntas para comparar; con más hay que desplazarse y se pierde la relación.'],
+      ['#BE185D', 'Memorama', '2–12 parejas (24 cartas)', 'Carta 24', '24 cartas = cuadrícula de 4×6 en celular; con más, las cartas son menores al tamaño cómodo para un dedo.'],
+      ['#B45309', 'Agrupar', '2–4 grupos · hasta 24 elementos', 'Grupo 30 · elemento 30', 'Los grupos se apilan en celular; más de 4 zonas obliga a desplazarse mientras se arrastra.'],
+      ['#0F766E', 'Sopa de letras', '8×8: 8 · 10×10: 10 · 12×12: 12 · 14×14: 15 · 16×16: 18 palabras', 'Palabra: hasta el tamaño de la cuadrícula', 'La lista de palabras debe caber bajo la cuadrícula, y la cuadrícula no debe saturarse.'],
+      ['#C2410C', 'Crucigrama', '3–15 palabras', 'Respuesta 15 · pista 100', 'Con más, la cuadrícula crece hasta no caber en celular, y más palabras quedan sin cruzar.']
+    ].map(function (r) {
+      return { dot: 'display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 8px; background: ' + r[0], type: r[1], items: r[2], text: r[3], why: r[4] };
+    });
+    return { rows: rows };
+  }
+}
+</script>
+</body>
+</html>

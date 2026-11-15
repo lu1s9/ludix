@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Memorama · agregar muchas imágenes · Tada</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=Inter:wght@400..700&amp;display=swap">
+<style>
+body{margin:0;background:#FAF8F5}
+a{color:#1C1B1F}a:hover{color:#E8553D}
+:focus-visible{outline:3px solid #1C1B1F;outline-offset:2px}
+.fld{width:100%;box-sizing:border-box;border:1px solid #DED8CE;border-radius:10px;padding:8px 10px;font:400 15px Inter,system-ui,sans-serif;color:#1C1B1F;background:#FFFFFF;min-height:40px}
+</style>
+</helmet>
+<div style="position: relative; font-family: Inter, system-ui, sans-serif; color: #1C1B1F; background: #FAF8F5; min-height: 1300px">
+
+  <div style="background: #1C1B1F; color: #FAF8F5">
+    <div style="max-width: 1000px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 14px">
+      <b style="margin-right: 6px">Simular estado:</b>
+      <sc-for list="{{ steps }}" as="st" hint-placeholder-count="5">
+        <button type="button" onClick="{{ st.go }}" aria-pressed="{{ st.on }}" style="{{ st.style }}">{{ st.label }}</button>
+      </sc-for>
+    </div>
+  </div>
+
+  <main style="max-width: 1000px; margin: 0 auto; padding: 32px 24px 64px; display: flex; flex-direction: column; gap: 18px">
+    <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 13px; font-weight: 600; color: #5B5750">Memorama · Animales de la granja</span>
+        <h1 style="margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 700; font-size: 28px">Parejas</h1>
+      </div>
+      <div style="min-width: 240px; display: flex; flex-direction: column; gap: 6px">
+        <div style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 600"><span>{{ countLabel }}</span><span style="{{ countHintStyle }}">{{ countHint }}</span></div>
+        <div style="height: 8px; border-radius: 4px; background: #EFEAE2; overflow: hidden" role="meter" aria-valuemin="0" aria-valuemax="12" aria-valuenow="{{ count }}" aria-label="Parejas usadas"><div style="{{ bar }}"></div></div>
+      </div>
+    </div>
+
+    <sc-if value="{{ showDrop }}" hint-placeholder-val="{{ true }}">
+      <div style="{{ dropStyle }}">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 6V4h14v14h-4"/><path d="M10 10v6M7 13h6"/></svg>
+        <b style="font-family: 'Bricolage Grotesque', Inter, sans-serif; font-size: 22px">{{ dropTitle }}</b>
+        <span style="font-size: 15px; color: #5B5750">{{ dropSub }}</span>
+        <sc-if value="{{ isIdle }}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 10px">
+            <button type="button" style="display: flex; align-items: center; gap: 8px; padding: 10px 18px; min-height: 44px; border-radius: 10px; border: 0; background: #1C1B1F; color: #FFFFFF; font: 600 15px Inter, sans-serif; cursor: pointer">Elegir varias imágenes</button>
+            <span style="font-size: 13px; color: #5B5750">También puedes pegarlas (Ctrl + V). En el celular, elige varias de tu galería.</span>
+          </div>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <label style="display: flex; align-items: center; gap: 10px; font-size: 15px; cursor: pointer">
+      <input type="checkbox" checked style="width: 20px; height: 20px; accent-color: #1C1B1F">
+      Usar el nombre de cada archivo como texto de la segunda carta <span style="color: #5B5750">(«vaca.jpg» → «vaca»)</span>
+    </label>
+
+    <sc-if value="{{ isProcessing }}" hint-placeholder-val="{{ false }}">
+      <div aria-live="polite" style="background: #FFFFFF; border: 1px solid #ECE7DF; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 600"><span>Ajustando imágenes… 4 de 9</span><span style="color: #5B5750">Puedes seguir editando</span></div>
+        <div style="height: 8px; border-radius: 4px; background: #EFEAE2; overflow: hidden"><div style="width: 44%; height: 100%; background: #1C1B1F"></div></div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; font-size: 13px">
+          <sc-for list="{{ files }}" as="f" hint-placeholder-count="9">
+            <span style="{{ f.style }}">{{ f.mark }} {{ f.name }}</span>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ showResult }}" hint-placeholder-val="{{ false }}">
+      <div role="status" style="{{ resultStyle }}">
+        <span style="font-weight: 600">{{ resultTitle }}</span>
+        <span style="{{ resultSubStyle }}">{{ resultSub }}</span>
+      </div>
+    </sc-if>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px">
+      <sc-for list="{{ pairs }}" as="p" hint-placeholder-count="4">
+        <div style="{{ p.card }}">
+          <span style="width: 22px; font-weight: 700; color: #8A8378; font-size: 14px">{{ p.n }}</span>
+          <span role="img" aria-label="Imagen {{ p.name }}" style="{{ p.thumb }}">{{ p.initial }}</span>
+          <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+            <span style="font-size: 12px; font-weight: 600; color: #5B5750">Carta 2</span>
+            <input class="fld" value="{{ p.name }}" aria-label="Texto de la carta 2, pareja {{ p.n }}">
+          </div>
+          <button type="button" aria-label="Quitar pareja {{ p.n }}" style="width: 40px; height: 40px; border: 0; border-radius: 10px; background: transparent; color: #8A8378">✕</button>
+        </div>
+      </sc-for>
+    </div>
+
+    <button type="button" disabled="{{ full }}" style="{{ addStyle }}">{{ addLabel }}</button>
+  </main>
+
+  <sc-if value="{{ isDragging }}" hint-placeholder-val="{{ false }}">
+    <div aria-hidden="true" style="position: absolute; inset: 0; z-index: 10; background: rgba(250,248,245,0.92); display: flex; align-items: center; justify-content: center; padding: 24px">
+      <div style="width: 100%; max-width: 760px; height: 420px; border: 4px dashed #1C1B1F; border-radius: 28px; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center">
+        <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#1C1B1F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 19h14"/></svg>
+        <b style="font-family: 'Bricolage Grotesque', Inter, sans-serif; font-size: 30px">Suelta para agregar 9 imágenes</b>
+        <span style="font-size: 16px; color: #5B5750">Cada imagen será una pareja nueva · caben 10 más</span>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { step: 'idle' };
+  }
+  renderVals() {
+    var self = this;
+    var step = this.state.step;
+    var MAX = 12;
+    var labels = [['idle', 'Vacío'], ['dragging', 'Arrastrando'], ['processing', 'Ajustando'], ['done', 'Listo'], ['over', 'Excede el límite']];
+    var steps = labels.map(function (l) {
+      var on = step === l[0];
+      return {
+        label: l[1], on: on ? 'true' : 'false',
+        go: function () { self.setState({ step: l[0] }); },
+        style: 'border: 1px solid ' + (on ? '#FAF8F5' : '#5B5750') + '; border-radius: 999px; padding: 6px 12px; min-height: 36px; font: 600 13px Inter, sans-serif; cursor: pointer; background: ' + (on ? '#FAF8F5' : 'transparent') + '; color: ' + (on ? '#1C1B1F' : '#FAF8F5')
+      };
+    });
+    var baseNames = ['vaca', 'caballo'];
+    var newNames = ['cerdo', 'oveja', 'gallina', 'pato', 'conejo', 'cabra', 'burro', 'pavo', 'gato'];
+    var extra = ['perro', 'ganso', 'tortuga'];
+    var tints = ['#FCE7F3', '#DBEAFE', '#DCFCE7', '#FEF3C7', '#EDE9FE', '#CCFBF1', '#FFEDD5'];
+    var fgs = ['#BE185D', '#1D4ED8', '#15803D', '#B45309', '#6D28D9', '#0F766E', '#C2410C'];
+    var names = baseNames.slice();
+    if (step === 'done') names = names.concat(newNames);
+    if (step === 'over') names = names.concat(newNames).concat(['perro']);
+    var pairs = names.map(function (n, i) {
+      var fresh = i >= 2 && (step === 'done' || step === 'over');
+      return {
+        n: i + 1, name: n, initial: n.charAt(0).toUpperCase(),
+        card: 'display: flex; align-items: center; gap: 10px; padding: 10px; background: #FFFFFF; border-radius: 14px; border: 1px solid ' + (fresh ? '#86EFAC' : '#ECE7DF'),
+        thumb: 'flex: none; width: 56px; height: 56px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; background: ' + tints[i % 7] + '; color: ' + fgs[i % 7]
+      };
+    });
+    var count = names.length;
+    var full = count >= MAX;
+    var near = count >= MAX - 2;
+    var files = newNames.map(function (n, i) {
+      var done = i < 4, cur = i === 4;
+      return {
+        name: n + '.jpg',
+        mark: done ? '✓' : (cur ? '…' : '·'),
+        style: 'display: block; padding: 6px 10px; border-radius: 8px; background: ' + (done ? '#F0FDF4' : '#FAF8F5') + '; color: ' + (done ? '#14532D' : '#5B5750') + '; font-weight: ' + (cur ? 700 : 500)
+      };
+    });
+    var dropBase = 'display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; border-radius: 20px; padding: 36px 24px; ';
+    return {
+      steps: steps,
+      count: count,
+      countLabel: count + ' de ' + MAX + ' parejas',
+      countHint: full ? 'Llegaste al máximo' : (near ? 'Quedan ' + (MAX - count) : 'Caben ' + (MAX - count) + ' más'),
+      countHintStyle: 'color: ' + (full ? '#B42318' : (near ? '#92400E' : '#5B5750')),
+      bar: 'height: 100%; width: ' + Math.min(100, Math.round(count / MAX * 100)) + '%; background: ' + (full ? '#B42318' : (near ? '#D97706' : '#1C1B1F')),
+      isIdle: step === 'idle',
+      isDragging: step === 'dragging',
+      isProcessing: step === 'processing',
+      showDrop: step === 'idle' || step === 'dragging' || step === 'processing',
+      dropStyle: dropBase + (step === 'processing' ? 'border: 2px dashed #DED8CE; background: #FFFFFF; opacity: 0.6; padding: 20px' : 'border: 2px dashed #A8A196; background: #FFFFFF'),
+      dropTitle: step === 'processing' ? 'Agregando imágenes…' : 'Arrastra aquí varias imágenes',
+      dropSub: step === 'processing' ? 'Se ajustan solas para que la actividad pese poco.' : 'Cada imagen se convierte en una pareja. Caben ' + (MAX - count) + ' más.',
+      showResult: step === 'done' || step === 'over',
+      resultStyle: 'display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 14px; font-size: 15px; ' + (step === 'over' ? 'background: #FEF3C7; color: #78350F' : 'background: #DCFCE7; color: #14532D'),
+      resultTitle: step === 'over' ? 'Se agregaron 10 de 13 imágenes: el memorama admite hasta 12 parejas.' : 'Se agregaron 9 parejas. Revisa los textos de la segunda carta.',
+      resultSub: step === 'over' ? 'No se agregaron: ganso.jpg y tortuga.heic (este último tampoco se pudo leer; prueba con JPG o PNG).' : 'Si prefieres dos cartas iguales, borra el texto de la carta 2.',
+      resultSubStyle: 'font-size: 14px',
+      pairs: pairs,
+      files: files,
+      full: full,
+      addLabel: full ? 'Llegaste al máximo de 12 parejas' : '+ Agregar pareja',
+      addStyle: 'display: flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 14px; border: 2px dashed #DED8CE; background: transparent; font: 600 15px Inter, sans-serif; color: ' + (full ? '#8A8378' : '#1C1B1F') + '; cursor: ' + (full ? 'not-allowed' : 'pointer')
+    };
+  }
+}
+</script>
+</body>
+</html>

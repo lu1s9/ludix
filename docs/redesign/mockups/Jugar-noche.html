@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Jugar · Falso o verdadero (Noche)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+:focus-visible{outline:3px solid #A5B4FC;outline-offset:3px}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #0F172A; color: #E2E8F0; font-family: ui-rounded, 'SF Pro Rounded', system-ui, sans-serif; padding: 24px 20px; display: flex; flex-direction: column; gap: 18px">
+
+  <div style="align-self: flex-end; display: flex; background: #1E293B; border-radius: 12px; padding: 4px" role="group" aria-label="Idioma de la actividad">
+    <button type="button" aria-pressed="true" style="border: 0; border-radius: 9px; padding: 8px 14px; min-height: 40px; background: #A5B4FC; color: #0F172A; font: 800 14px ui-rounded, system-ui, sans-serif">Español</button>
+    <button type="button" aria-pressed="false" style="border: 0; border-radius: 9px; padding: 8px 14px; min-height: 40px; background: transparent; color: #CBD5E1; font: 800 14px ui-rounded, system-ui, sans-serif">English</button>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 4px">
+    <h1 style="margin: 0; font-size: 24px; font-weight: 800">El sistema solar</h1>
+    <p style="margin: 0; font-size: 15px; color: #94A3B8">¿Verdadero o falso? Decide rápido.</p>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 14px; font-weight: 700; color: #94A3B8">3 de 6</span>
+    <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px" aria-hidden="true">
+      <span style="height: 10px; border-radius: 5px; background: #4ADE80"></span>
+      <span style="height: 10px; border-radius: 5px; background: #F87171"></span>
+      <span style="height: 10px; border-radius: 5px; background: #A5B4FC"></span>
+      <span style="height: 10px; border-radius: 5px; background: #1E293B"></span>
+      <span style="height: 10px; border-radius: 5px; background: #1E293B"></span>
+      <span style="height: 10px; border-radius: 5px; background: #1E293B"></span>
+    </div>
+  </div>
+
+  <div style="flex: 1; display: flex; align-items: center; justify-content: center; padding: 24px; border-radius: 24px; background: #1E293B; border: 2px solid #334155; border-bottom-width: 6px">
+    <p style="margin: 0; font-size: 30px; font-weight: 800; line-height: 1.2; text-align: center">El Sol es una estrella.</p>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+    <button type="button" aria-pressed="true" style="min-height: 120px; border-radius: 22px; border: 3px solid #4ADE80; border-bottom-width: 7px; background: #052E16; color: #BBF7D0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; font: 800 20px ui-rounded, system-ui, sans-serif">
+      <span style="width: 44px; height: 44px; border-radius: 999px; background: #4ADE80; color: #052E16; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
+      Verdadero
+    </button>
+    <button type="button" aria-pressed="false" style="min-height: 120px; border-radius: 22px; border: 3px solid #334155; border-bottom-width: 7px; background: #0F172A; color: #94A3B8; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; font: 800 20px ui-rounded, system-ui, sans-serif">
+      <span style="width: 44px; height: 44px; border-radius: 999px; background: #1E293B; color: #94A3B8; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+      Falso
+    </button>
+  </div>
+
+  <div role="status" style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 16px; background: #052E16; color: #BBF7D0; border: 1px solid #166534">
+    <span style="flex: none; width: 36px; height: 36px; border-radius: 999px; background: #4ADE80; color: #052E16; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
+    <span style="display: flex; flex-direction: column"><b style="font-size: 18px">¡Correcto!</b><span style="font-size: 14px">¡Bien pensado!</span></span>
+  </div>
+
+  <button type="button" style="min-height: 58px; border-radius: 16px; border: 0; border-bottom: 5px solid #6366F1; background: #A5B4FC; color: #0F172A; font: 800 19px ui-rounded, system-ui, sans-serif; cursor: pointer">Siguiente</button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

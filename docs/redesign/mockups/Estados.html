@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Estados de las peticiones · Tada</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=Inter:wght@400..700&amp;display=swap">
+<style>
+body{margin:0;background:#FAF8F5}
+a{color:#1C1B1F}a:hover{color:#E8553D}
+:focus-visible{outline:3px solid #1C1B1F;outline-offset:2px}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #1C1B1F; background: #FAF8F5; min-height: 2300px">
+  <div style="max-width: 1180px; margin: 0 auto; padding: 56px 32px 80px; display: flex; flex-direction: column; gap: 48px">
+
+    <header style="display: flex; flex-direction: column; gap: 10px">
+      <span style="font-size: 13px; font-weight: 600; color: #5B5750">APLICACIÓN · PATRONES</span>
+      <h1 style="margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 800; font-size: 48px; letter-spacing: -0.03em">Cargando, listo, falló</h1>
+      <p style="margin: 0; font-size: 17px; color: #5B5750; max-width: 720px; line-height: 1.5">Cómo se ve cada petición mientras espera, cuando sale bien y cuando falla. Todo mensaje responde tres cosas, en este orden:</p>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-top: 8px">
+        <div style="padding: 18px; background: #FFFFFF; border: 1px solid #ECE7DF; border-radius: 16px; display: flex; flex-direction: column; gap: 6px"><b style="font-family: 'Bricolage Grotesque', Inter, sans-serif; font-size: 20px">1 · Qué pasó</b><span style="font-size: 15px; color: #5B5750">En palabras de la persona, sin códigos: "No se pudo guardar."</span></div>
+        <div style="padding: 18px; background: #FFFFFF; border: 1px solid #ECE7DF; border-radius: 16px; display: flex; flex-direction: column; gap: 6px"><b style="font-family: 'Bricolage Grotesque', Inter, sans-serif; font-size: 20px">2 · Qué está a salvo</b><span style="font-size: 15px; color: #5B5750">Lo que más preocupa: "Tus cambios siguen en este dispositivo."</span></div>
+        <div style="padding: 18px; background: #FFFFFF; border: 1px solid #ECE7DF; border-radius: 16px; display: flex; flex-direction: column; gap: 6px"><b style="font-family: 'Bricolage Grotesque', Inter, sans-serif; font-size: 20px">3 · Qué puedes hacer</b><span style="font-size: 15px; color: #5B5750">Un botón concreto: "Reintentar", "Elegir otro archivo".</span></div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px">
+        <span style="flex: 1 1 320px; display: flex; gap: 10px; align-items: center; padding: 12px 14px; border-radius: 12px; background: #FDECE8; color: #7A1A0E; font-size: 15px"><b>✗ Evitar:</b> "Error 500. Request failed."</span>
+        <span style="flex: 1 1 320px; display: flex; gap: 10px; align-items: center; padding: 12px 14px; border-radius: 12px; background: #DCFCE7; color: #14532D; font-size: 15px"><b>✓ Mejor:</b> "No se pudo guardar. Tus cambios siguen aquí. Reintentando…"</span>
+      </div>
+    </header>
+
+    <!-- Cargando -->
+    <section style="display: flex; flex-direction: column; gap: 16px">
+      <h2 style="margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 700; font-size: 28px">Mientras carga</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 16px">
+        <div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+          <span style="font-size: 13px; font-weight: 600; color: #5B5750">Lista: esqueleto con la misma forma que el contenido</span>
+          <ul aria-busy="true" aria-label="Cargando actividades" style="list-style: none; margin: 0; padding: 0; background: #FFFFFF; border: 1px solid #ECE7DF; border-radius: 18px">
+            <li style="display: flex; align-items: center; gap: 14px; padding: 16px"><span style="width: 44px; height: 44px; border-radius: 12px; background: #EFEAE2"></span><span style="flex: 1; display: flex; flex-direction: column; gap: 8px"><span style="width: 45%; height: 14px; border-radius: 7px; background: #EFEAE2"></span><span style="width: 28%; height: 12px; border-radius: 6px; background: #F4F0EA"></span></span><span style="width: 84px; height: 40px; border-radius: 10px; background: #F4F0EA"></span></li>
+            <li style="display: flex; align-items: center; gap: 14px; padding: 16px; border-top: 1px solid #F0EBE4"><span style="width: 44px; height: 44px; border-radius: 12px; background: #EFEAE2"></span><span style="flex: 1; display: flex; flex-direction: column; gap: 8px"><span style="width: 60%; height: 14px; border-radius: 7px; background: #EFEAE2"></span><span style="width: 30%; height: 12px; border-radius: 6px; background: #F4F0EA"></span></span><span style="width: 84px; height: 40px; border-radius: 10px; background: #F4F0EA"></span></li>
+            <li style="display: flex; align-items: center; gap: 14px; padding: 16px; border-top: 1px solid #F0EBE4"><span style="width: 44px; height: 44px; border-radius: 12px; background: #EFEAE2"></span><span style="flex: 1; display: flex; flex-direction: column; gap: 8px"><span style="width: 38%; height: 14px; border-radius: 7px; background: #EFEAE2"></span><span style="width: 25%; height: 12px; border-radius: 6px; background: #F4F0EA"></span></span><span style="width: 84px; height: 40px; border-radius: 10px; background: #F4F0EA"></span></li>
+          </ul>
+        </div>
+        <div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+          <span style="font-size: 13px; font-weight: 600; color: #5B5750">Botón que envía: texto que cambia + inactivo</span>
+          <div style="background: #FFFFFF; border: 1px solid #ECE7DF; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+            <button type="button" style="min-height: 48px; border-radius: 12px; border: 0; background: #1C1B1F; color: #FFFFFF; font: 600 15px Inter, sans-serif">Enviarme un enlace de acceso</button>
+            <button type="button" disabled aria-busy="true" style="min-height: 48px; border-radius: 12px; border: 0; background: #5B5750; color: #FFFFFF; font: 600 15px Inter, sans-serif; display: flex; align-items: center; justify-content: center; gap: 10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9" /></svg>Enviando…</button>
+          </div>
+          <ul style="margin: 0; padding-left: 18px; font-size: 14px; color: #5B5750; line-height: 1.6">
+            <li>El esqueleto aparece solo si la espera pasa de 300 ms (evita parpadeos).</li>
+            <li>Mismo tamaño que el contenido final: nada "salta" al terminar.</li>
+            <li>Sin animación: la especificación no permite movimiento; el ícono es fijo.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Guardado automático -->
+    <section style="display: flex; flex-direction: column; gap: 16px">
+      <h2 style="margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 700; font-size: 28px">Guardado automático: estados y reintentos</h2>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+        <span style="display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 999px; background: #FFFFFF; border: 1px solid #ECE7DF; font-size: 14px; font-weight: 600; color: #5B5750"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9"/></svg>Guardando…</span>
+        <span aria-hidden="true" style="color: #8A8378">→</span>
+        <span style="display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 999px; background: #FFFFFF; border: 1px solid #ECE7DF; font-size: 14px; font-weight: 600; color: #15803D"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Guardado</span>
+        <span aria-hidden="true" style="color: #8A8378">· si falla →</span>
+        <span style="display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 999px; background: #FEF3C7; font-size: 14px; font-weight: 600; color: #78350F"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg>No se pudo guardar · reintentando en 5 s</span>
+        <span aria-hidden="true" style="color: #8A8378">· 3 intentos →</span>
+        <span style="display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 14px; border-radius: 999px; background: #FDECE8; font-size: 14px; font-weight: 600; color: #7A1A0E">No se pudo guardar<button type="button" style="border: 0; border-radius: 999px; background: #B42318; color: #FFFFFF; font: 600 13px Inter, sans-serif; padding: 6px 12px; min-height: 32px">Reintentar</button></span>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px">
+        <div style="flex: 1 1 340px; padding: 16px; background: #FFFFFF; border: 1px solid #ECE7DF; border-radius: 16px; font-size: 14px; line-height: 1.55; color: #5B5750"><b style="color: #1C1B1F">Reintento automático</b> a los 2 s, 5 s y 15 s (espera creciente, para no saturar si el servidor está caído). Después, solo manual.</div>
+        <div style="flex: 1 1 340px; padding: 16px; background: #FFFFFF; border: 1px solid #ECE7DF; border-radius: 16px; font-size: 14px; line-height: 1.55; color: #5B5750"><b style="color: #1C1B1F">Nunca se pierde lo escrito:</b> con cuenta, cada cambio se guarda primero en el navegador y luego se sube. Al cerrar la pestaña con cambios sin subir, el navegador pregunta antes de salir.</div>
+        <div style="flex: 1 1 340px; padding: 16px; background: #FFFFFF; border: 1px solid #ECE7DF; border-radius: 16px; font-size: 14px; line-height: 1.55; color: #5B5750"><b style="color: #1C1B1F">Sin conexión:</b> "Sin conexión. Se guarda en este dispositivo y se sube cuando vuelva el internet." Al volver, se reintenta solo.</div>
+      </div>
+    </section>
+
+    <!-- Error al cargar con reintento (interactivo) -->
+    <section style="display: flex; flex-direction: column; gap: 16px">
+      <h2 style="margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 700; font-size: 28px">Error al cargar, con reintento <span style="font-size: 15px; font-weight: 600; color: #5B5750">· pruébalo</span></h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+        <div style="flex: 1 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #ECE7DF; border-radius: 18px; padding: 32px; min-height: 240px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center">
+          <sc-if value="{{ isLoading }}" hint-placeholder-val="{{ false }}">
+            <div aria-busy="true" style="display: flex; flex-direction: column; align-items: center; gap: 12px; color: #5B5750"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9"/></svg><span style="font-size: 16px">Cargando…</span></div>
+          </sc-if>
+          <sc-if value="{{ isError }}" hint-placeholder-val="{{ true }}">
+            <div role="alert" style="display: flex; flex-direction: column; align-items: center; gap: 12px">
+              <span style="width: 56px; height: 56px; border-radius: 16px; background: #FDECE8; color: #B42318; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0M12 19h.01M3 3l18 18"/></svg></span>
+              <b style="font-family: 'Bricolage Grotesque', Inter, sans-serif; font-size: 22px">No se pudieron cargar tus actividades.</b>
+              <span style="font-size: 15px; color: #5B5750; max-width: 420px">{{ errorHelp }}</span>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center">
+                <button type="button" onClick="{{ retry }}" style="padding: 10px 18px; min-height: 44px; border-radius: 10px; border: 0; background: #1C1B1F; color: #FFFFFF; font: 600 15px Inter, sans-serif; cursor: pointer">Reintentar</button>
+                <button type="button" style="padding: 10px 16px; min-height: 44px; border-radius: 10px; border: 1px solid #DED8CE; background: #FFFFFF; color: #1C1B1F; font: 600 15px Inter, sans-serif; cursor: pointer">Ver las de este dispositivo</button>
+              </div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ isOk }}" hint-placeholder-val="{{ false }}">
+            <div role="status" style="display: flex; flex-direction: column; align-items: center; gap: 10px">
+              <span style="width: 56px; height: 56px; border-radius: 16px; background: #DCFCE7; color: #15803D; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
+              <b style="font-size: 18px">Listo: se cargaron 6 actividades.</b>
+              <button type="button" onClick="{{ restart }}" style="border: 0; background: transparent; text-decoration: underline; font: 600 14px Inter, sans-serif; color: #5B5750; padding: 8px; cursor: pointer">Volver a simular</button>
+            </div>
+          </sc-if>
+        </div>
+        <ul style="flex: 1 1 320px; margin: 0; padding-left: 18px; font-size: 14px; color: #5B5750; line-height: 1.65">
+          <li>Primer fallo: mensaje + "Reintentar".</li>
+          <li>Segundo fallo: el texto cambia ("Si sigue fallando, intenta en unos minutos") para que no parezca que el botón no hace nada.</li>
+          <li>Siempre una salida alternativa: ver lo guardado en el dispositivo.</li>
+          <li>El éxito tras un error se anuncia; el éxito normal, no (la lista aparece y basta).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Avisos breves -->
+    <section style="display: flex; flex-direction: column; gap: 16px">
+      <h2 style="margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 700; font-size: 28px">Avisos breves</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start">
+        <div role="status" style="flex: 0 1 380px; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; background: #1C1B1F; color: #FFFFFF; font-size: 15px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#86EFAC" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span style="flex: 1">Enlace copiado.</span></div>
+        <div role="status" style="flex: 0 1 460px; display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border-radius: 14px; background: #1C1B1F; color: #FFFFFF; font-size: 15px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#86EFAC" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-top: 2px"><path d="M5 12l5 5 9-10"/></svg><span style="flex: 1">Se agregaron 12 elementos.<br><span style="color: #C9C2B6">Se omitieron 2 filas incompletas (filas 4 y 9).</span></span></div>
+        <div role="alert" style="flex: 0 1 460px; display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 14px; border-radius: 14px; background: #FDECE8; color: #7A1A0E; font-size: 15px; border: 1px solid #F5C2B8"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span style="flex: 1">No se pudo generar el archivo.</span><button type="button" style="border: 0; border-radius: 10px; background: #B42318; color: #FFFFFF; font: 600 14px Inter, sans-serif; padding: 8px 12px; min-height: 40px">Reintentar</button><button type="button" aria-label="Cerrar" style="width: 40px; height: 40px; border: 0; border-radius: 10px; background: transparent; color: #7A1A0E">✕</button></div>
+      </div>
+      <p style="margin: 0; font-size: 14px; color: #5B5750">Éxito: se va solo a los 4 s (<code>role="status"</code>). Error: se queda hasta cerrarlo o reintentar (<code>role="alert"</code>). Abajo al centro en celular, abajo a la izquierda en escritorio; nunca tapan el botón que lo causó.</p>
+    </section>
+
+    <!-- Tabla -->
+    <section style="display: flex; flex-direction: column; gap: 16px">
+      <h2 style="margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 700; font-size: 28px">Caso por caso</h2>
+      <div style="overflow-x: auto; background: #FFFFFF; border: 1px solid #ECE7DF; border-radius: 18px">
+        <table style="width: 100%; min-width: 900px; border-collapse: collapse; font-size: 14px; line-height: 1.45">
+          <thead>
+            <tr style="text-align: left; color: #5B5750; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em">
+              <th style="padding: 14px 16px; border-bottom: 1px solid #ECE7DF">Petición</th>
+              <th style="padding: 14px 16px; border-bottom: 1px solid #ECE7DF">Mensaje si falla</th>
+              <th style="padding: 14px 16px; border-bottom: 1px solid #ECE7DF">Reintento</th>
+              <th style="padding: 14px 16px; border-bottom: 1px solid #ECE7DF">Qué se conserva</th>
+            </tr>
+          </thead>
+          <tbody>
+            <sc-for list="{{ cases }}" as="c" hint-placeholder-count="10">
+              <tr>
+                <td style="padding: 12px 16px; border-bottom: 1px solid #F4F0EA; font-weight: 600; vertical-align: top">{{ c.req }}</td>
+                <td style="padding: 12px 16px; border-bottom: 1px solid #F4F0EA; vertical-align: top">{{ c.msg }}</td>
+                <td style="padding: 12px 16px; border-bottom: 1px solid #F4F0EA; vertical-align: top"><span style="{{ c.badge }}">{{ c.retry }}</span></td>
+                <td style="padding: 12px 16px; border-bottom: 1px solid #F4F0EA; vertical-align: top; color: #5B5750">{{ c.keep }}</td>
+              </tr>
+            </sc-for>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin: 0; font-size: 14px; color: #5B5750">Regla para decidir: se reintenta solo lo que puede salir bien sin que la persona cambie nada (red, servidor). Un archivo inválido o un enlace que no existe no se reintenta: se explica y se ofrece otra salida.</p>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2300}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { phase: 'error', fails: 1 };
+  }
+  renderVals() {
+    var self = this;
+    var s = this.state;
+    var auto = 'display: inline-block; padding: 3px 10px; border-radius: 999px; font-weight: 600; font-size: 13px; background: #DBEAFE; color: #1E3A8A';
+    var manual = 'display: inline-block; padding: 3px 10px; border-radius: 999px; font-weight: 600; font-size: 13px; background: #EFEAE2; color: #1C1B1F';
+    var none = 'display: inline-block; padding: 3px 10px; border-radius: 999px; font-weight: 600; font-size: 13px; background: #F4F0EA; color: #5B5750';
+    var cases = [
+      ['Guardar cambios', 'No se pudo guardar. Tus cambios siguen en este dispositivo.', 'Automático ×3, luego manual', auto, 'Todo lo escrito (copia local)'],
+      ['Cargar Mis actividades', 'No se pudieron cargar tus actividades.', 'Manual', manual, 'Las del dispositivo siguen visibles'],
+      ['Abrir una actividad', 'No encontramos esta actividad en este dispositivo.', 'No aplica', none, 'Enlace a Mis actividades'],
+      ['Compartir (activar enlace)', 'No se pudo cambiar. Inténtalo de nuevo.', 'Manual', manual, 'El interruptor vuelve a su estado anterior'],
+      ['Descargar para jugar sin internet', 'No se pudo generar el archivo.', 'Manual', manual, 'La actividad no cambia'],
+      ['Abrir copia editable', 'Este archivo no es una copia de Tada. Elige el archivo que descargaste con "Copia editable".', 'No aplica', none, 'Nada se agrega'],
+      ['Pasar a mi cuenta', 'Se pasaron 5 de 7. Las 2 que faltan siguen en este dispositivo.', 'Manual, solo las que faltan', manual, 'Las que no se pasaron'],
+      ['Enviar enlace de acceso', 'No se pudo enviar. Puedes volver a pedirlo en 60 s.', 'Manual con espera visible', manual, 'El correo escrito'],
+      ['Agregar imagen', 'No se pudo leer «tortuga.heic». Prueba con un JPG o PNG.', 'No aplica, por archivo', none, 'Las demás imágenes sí se agregan'],
+      ['Jugar actividad compartida', 'Esta actividad ya no está disponible. Pide a quien te la compartió un enlace nuevo.', 'Manual (si es red)', manual, 'No aplica']
+    ].map(function (r) { return { req: r[0], msg: r[1], retry: r[2], badge: r[3], keep: r[4] }; });
+    return {
+      cases: cases,
+      isLoading: s.phase === 'loading',
+      isError: s.phase === 'error',
+      isOk: s.phase === 'ok',
+      errorHelp: s.fails >= 2 ? 'Sigue sin responder. Si sigue fallando, intenta en unos minutos. Tus actividades no se perdieron.' : 'Revisa tu conexión a internet. Tus actividades no se perdieron.',
+      retry: function () {
+        var next = self.state.fails;
+        self.setState({ phase: 'loading' });
+        setTimeout(function () {
+          if (next >= 2) self.setState({ phase: 'ok' });
+          else self.setState({ phase: 'error', fails: next + 1 });
+        }, 900);
+      },
+      restart: function () { self.setState({ phase: 'error', fails: 1 }); }
+    };
+  }
+}
+</script>
+</body>
+</html>
