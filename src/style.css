@@ -1,7 +1,40 @@
 @import 'tailwindcss';
 
-body {
-  @apply bg-slate-50 text-slate-900 antialiased;
+/* Design tokens of the app ("Estudio" style). The player has its own, in
+   PlayerShell.vue, because it travels inside the exported files. */
+@theme {
+  --font-display: 'Bricolage Grotesque', Inter, sans-serif;
+  --font-sans: Inter, system-ui, sans-serif;
+
+  --color-paper: #faf8f5; /* page background */
+  --color-ink: #1c1b1f; /* text and main action */
+  --color-ink-muted: #5b5750; /* secondary text */
+  --color-ink-faint: #8a8378; /* numbers, hints */
+  --color-line: #ece7df; /* card borders */
+  --color-line-strong: #ded8ce; /* field borders */
+  --color-sand: #efeae2; /* fills, active state */
+  --color-brand: #e8553d; /* brand only: logo and details, never a button */
+  --color-danger: #b42318;
+  --color-danger-soft: #fdece8;
+  --color-warn: #92400e; /* warning text */
+  --color-warn-soft: #fef3c7;
+  --color-warn-line: #d97706;
+
+  --radius-cell: 8px;
+  --radius-btn: 10px;
+  --radius-row: 14px;
+  --radius-card: 18px;
+}
+
+@layer base {
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+  }
 }
 
 @media print {
