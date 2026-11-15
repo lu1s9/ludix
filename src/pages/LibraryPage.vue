@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { iconOf } from '@/activities/catalog'
+import TypeIcon from '@/components/TypeIcon.vue'
 import { useRouter } from 'vue-router'
 import { resolveText } from '@/core/activity'
 import { importActivityJson } from '@/core/importJson'
@@ -149,7 +149,7 @@ const actionClass =
       class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4"
     >
       <div class="flex min-w-0 items-center gap-3">
-        <span class="text-2xl" aria-hidden="true">{{ iconOf(activity.type) }}</span>
+        <TypeIcon :type="activity.type" />
         <div class="min-w-0">
           <p class="truncate font-semibold">{{ titleOf(activity) }}</p>
           <p class="text-sm text-slate-500">

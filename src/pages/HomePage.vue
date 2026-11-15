@@ -2,6 +2,7 @@
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import { activityCatalog } from '@/activities/catalog'
+import TypeIcon from '@/components/TypeIcon.vue'
 import { registry } from '@/activities/registry'
 import { createActivity } from '@/core/activity'
 import type { ActivityType, Locale } from '@/core/types'
@@ -37,7 +38,7 @@ async function create(type: ActivityType) {
         class="flex flex-col rounded-xl border border-slate-200 bg-white p-5"
       >
         <div class="flex items-start justify-between gap-3">
-          <span class="text-3xl" aria-hidden="true">{{ item.icon }}</span>
+          <TypeIcon :type="item.type" />
           <span
             v-if="!registry[item.type]"
             class="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-medium text-amber-800"
