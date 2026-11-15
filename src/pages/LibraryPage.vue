@@ -1,8 +1,14 @@
 <script setup lang="ts">
-import { onMounted, ref, watch } from 'vue'
+import { nextTick, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import TypeIcon from '@/components/TypeIcon.vue'
 import { useRouter } from 'vue-router'
+import { activityCatalog } from '@/activities/catalog'
+import { useCreateActivity } from '@/activities/createActivity'
+import { registry } from '@/activities/registry'
+import { cloudEnabled } from '@/cloud/client'
+import ActionMenu, { type ActionMenuItem } from '@/components/ActionMenu.vue'
+import ConfirmDialog from '@/components/ConfirmDialog.vue'
+import TypeIcon from '@/components/TypeIcon.vue'
 import { resolveText } from '@/core/activity'
 import { importActivityJson } from '@/core/importJson'
 import type { Activity, Locale } from '@/core/types'
@@ -10,6 +16,7 @@ import { activeStorage, cloudStorage, deviceStorage, user } from '@/session'
 
 const { t, locale } = useI18n()
 const router = useRouter()
+const create = useCreateActivity()
 
 const activities = ref<Activity[]>()
 const failed = ref(false)
@@ -32,11 +39,56 @@ async function load() {
   }
 }
 
-async function remove(activity: Activity) {
-  const title = titleOf(activity)
-  if (!window.confirm(t('library.confirmDelete', { title }))) return
-  await (await activeStorage()).remove(activity.id)
+const heading = ref<HTMLElement>()
+/** The activity whose deletion is being confirmed. */
+const deleting = ref<Activity>()
+const deleteState = ref<'idle' | 'working' | 'error'>('idle')
+
+function askDelete(activity: Activity) {
+  deleteState.value = 'idle'
+  deleting.value = activity
+}
+
+async function confirmDelete() {
+  const activity = deleting.value
+  if (!activity) return
+  deleteState.value = 'working'
+  try {
+    await (await activeStorage()).remove(activity.id)
+  } catch {
+    deleteState.value = 'error'
+    return
+  }
+  deleteState.value = 'idle'
+  deleting.value = undefined
   await load()
+  // The row and its menu are gone: focus goes to the top of the list.
+  await nextTick()
+  heading.value?.focus()
+}
+
+function menuItems(activity: Activity): ActionMenuItem[] {
+  return [
+    {
+      key: 'edit',
+      label: t('common.edit'),
+      icon: 'M4 20h4L19 9l-4-4L4 16z',
+      to: { name: 'edit', params: { id: activity.id } },
+    },
+    {
+      key: 'print',
+      label: t('print.print'),
+      icon: 'M7 9V3h10v6M7 18H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M7 14h10v7H7z',
+      to: { name: 'print', params: { id: activity.id } },
+    },
+    {
+      key: 'delete',
+      label: t('common.delete'),
+      icon: 'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',
+      danger: true,
+      separated: true,
+    },
+  ]
 }
 
 /** Copies the device's activities to the account, removing each once it is safely there. */
@@ -58,6 +110,7 @@ async function moveToAccount() {
   await load()
 }
 
+const fileInput = ref<HTMLInputElement>()
 const importFailed = ref(false)
 
 /** Adds a copy of an activity from a JSON file exported by the app. */
@@ -90,97 +143,208 @@ function formatDate(iso: string): string {
 onMounted(load)
 watch(() => user.value?.id, load)
 
-const actionClass =
-  'rounded px-2 py-1 text-sm font-medium hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600'
+const secondaryButton =
+  'inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-btn border border-line-strong bg-white px-4 text-[15px] font-semibold text-ink hover:border-ink'
 </script>
 
 <template>
-  <div class="flex flex-wrap items-center justify-between gap-3">
-    <h1 class="text-2xl font-bold tracking-tight">{{ t('library.title') }}</h1>
-    <label
-      class="cursor-pointer rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-indigo-600 hover:bg-slate-100"
-    >
-      {{ t('library.import') }}
-      <input type="file" accept=".json,application/json" class="sr-only" @change="importFile" />
-    </label>
+  <!-- One file chooser behind every "open an editable copy" control. -->
+  <input ref="fileInput" type="file" accept=".json,application/json" hidden @change="importFile" />
+
+  <div class="flex flex-wrap items-end justify-between gap-4 pt-4">
+    <div class="flex min-w-0 flex-col gap-1.5">
+      <h1
+        ref="heading"
+        tabindex="-1"
+        class="font-display text-[32px] leading-tight font-extrabold tracking-[-0.02em] sm:text-[40px]"
+      >
+        {{ t('library.title') }}
+      </h1>
+      <p class="text-[15px] text-ink-muted">
+        <template v-if="user">{{ t('library.inAccount', { email: user.email }) }}</template>
+        <template v-else>
+          {{ t('library.inBrowser') }}
+          <RouterLink
+            v-if="cloudEnabled"
+            :to="{ name: 'login' }"
+            class="font-semibold text-ink underline underline-offset-4"
+          >
+            {{ t('library.signInHint') }}
+          </RouterLink>
+        </template>
+      </p>
+    </div>
+    <!-- The empty state offers these same two actions in its own words. -->
+    <div v-if="activities?.length !== 0" class="flex flex-wrap gap-2">
+      <button type="button" :class="secondaryButton" @click="fileInput?.click()">
+        <svg
+          class="size-4.5 flex-none"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M12 3v12M7 10l5 5 5-5M5 19h14" />
+        </svg>
+        {{ t('library.import') }}
+      </button>
+      <!-- Creating needs a type: the home page lists them. -->
+      <RouterLink
+        :to="{ name: 'home' }"
+        class="inline-flex min-h-11 items-center gap-2 rounded-btn bg-ink px-4.5 text-[15px] font-semibold text-white"
+      >
+        <svg
+          class="size-4.5 flex-none"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.4"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M12 5v14M5 12h14" />
+        </svg>
+        {{ t('library.create') }}
+      </RouterLink>
+    </div>
   </div>
-  <p v-if="importFailed" class="mt-2 text-sm text-red-700" role="alert">
+  <p v-if="importFailed" class="mt-3 text-[15px] text-danger" role="alert">
     {{ t('library.importError') }}
-  </p>
-  <p v-if="user" class="mt-1 text-sm text-slate-500">
-    {{ t('library.inAccount', { email: user.email }) }}
   </p>
 
   <div
     v-if="onDevice.length > 0"
-    class="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-indigo-200 bg-indigo-50 p-4"
+    class="mt-5 flex flex-wrap items-center gap-x-3.5 gap-y-3 rounded-row bg-warn-soft px-4 py-3.5 text-warn"
   >
-    <p class="text-sm">{{ t('library.onDevice', onDevice.length) }}</p>
+    <svg
+      class="size-5.5 flex-none"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <rect x="7" y="2" width="10" height="20" rx="2" />
+      <path d="M11 18h2" />
+    </svg>
+    <p class="flex-[1_1_260px] text-[15px]">{{ t('library.onDevice', onDevice.length) }}</p>
     <button
       type="button"
-      class="rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 disabled:cursor-wait disabled:opacity-60"
+      class="min-h-11 cursor-pointer rounded-btn bg-warn px-3.5 text-sm font-semibold text-white disabled:cursor-wait disabled:opacity-60"
       :disabled="moveState === 'working'"
       @click="moveToAccount"
     >
       {{ t('library.moveToAccount') }}
     </button>
-    <p v-if="moveState === 'error'" class="w-full text-sm text-red-700" role="alert">
+    <p v-if="moveState === 'error'" class="w-full text-sm font-medium" role="alert">
       {{ t('library.moveError') }}
     </p>
   </div>
 
-  <p v-if="failed" class="mt-6 text-red-700" role="alert">{{ t('library.loadError') }}</p>
-  <p v-else-if="!activities" class="mt-6 text-slate-600">{{ t('common.loading') }}</p>
+  <p v-if="failed" class="mt-6 text-danger" role="alert">{{ t('library.loadError') }}</p>
+  <p v-else-if="!activities" class="mt-6 text-ink-muted">{{ t('common.loading') }}</p>
 
-  <div v-else-if="activities.length === 0" class="mt-6">
-    <p class="text-slate-600">{{ t('library.empty') }}</p>
-    <RouterLink
-      :to="{ name: 'home' }"
-      class="mt-3 inline-block font-medium text-indigo-700 hover:underline"
+  <section
+    v-else-if="activities.length === 0"
+    class="mt-5 flex flex-col items-center gap-4.5 rounded-[22px] border-2 border-dashed border-line-strong px-6 py-14 text-center"
+  >
+    <!-- A small stack of cards. Decorative. -->
+    <div class="relative h-30 w-45" aria-hidden="true">
+      <span class="absolute top-6.5 left-2.5 h-21 w-17.5 -rotate-10 rounded-row bg-[#dbeafe]" />
+      <span class="absolute top-6.5 left-25 h-21 w-17.5 rotate-10 rounded-row bg-[#ffedd5]" />
+      <span
+        class="absolute top-2.5 left-13.75 flex h-22.5 w-17.5 items-center justify-center rounded-row border border-line bg-white shadow-[0_12px_24px_-14px_rgba(28,27,31,0.4)]"
+      >
+        <svg class="size-10 text-brand" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9z" />
+        </svg>
+      </span>
+    </div>
+    <h2 class="font-display text-[26px] leading-tight font-bold">{{ t('library.empty') }}</h2>
+    <p class="max-w-[460px] leading-normal text-ink-muted">{{ t('library.emptyHint') }}</p>
+    <ul class="flex max-w-[720px] flex-wrap justify-center gap-2">
+      <template v-for="item in activityCatalog" :key="item.type">
+        <li v-if="registry[item.type]">
+          <button
+            type="button"
+            class="flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-line-strong bg-white py-2 pr-3.5 pl-2 text-sm font-semibold text-ink hover:border-ink"
+            @click="create(item.type)"
+          >
+            <TypeIcon :type="item.type" :size="28" />
+            {{ t(`activityTypes.${item.type}.label`) }}
+          </button>
+        </li>
+      </template>
+    </ul>
+    <button
+      type="button"
+      class="mt-2 min-h-11 cursor-pointer rounded-btn px-2.5 text-[15px] font-semibold text-ink underline underline-offset-4"
+      @click="fileInput?.click()"
     >
-      {{ t('library.createFirst') }}
-    </RouterLink>
-  </div>
+      {{ t('library.importHere') }}
+    </button>
+  </section>
 
-  <ul v-else class="mt-6 space-y-3">
+  <ul v-else class="mt-5 rounded-card border border-line bg-white">
     <li
-      v-for="activity in activities"
+      v-for="(activity, index) in activities"
       :key="activity.id"
-      class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4"
+      class="flex flex-wrap items-center gap-x-3.5 gap-y-1 px-4 py-3"
+      :class="{ 'border-t border-line': index > 0 }"
     >
-      <div class="flex min-w-0 items-center gap-3">
-        <TypeIcon :type="activity.type" />
-        <div class="min-w-0">
-          <p class="truncate font-semibold">{{ titleOf(activity) }}</p>
-          <p class="text-sm text-slate-500">
-            {{ t(`activityTypes.${activity.type}.label`) }} ·
-            {{ t('library.updated', { date: formatDate(activity.updatedAt) }) }}
-          </p>
-        </div>
-      </div>
-      <div class="flex items-center gap-1">
+      <TypeIcon :type="activity.type" />
+      <RouterLink
+        :to="{ name: 'edit', params: { id: activity.id } }"
+        class="flex min-h-11 min-w-0 flex-[1_1_220px] flex-col justify-center gap-0.5 rounded-btn text-ink"
+      >
+        <span class="truncate font-semibold">{{ titleOf(activity) }}</span>
+        <span class="text-sm text-ink-muted">
+          {{ t(`activityTypes.${activity.type}.label`) }} ·
+          {{ t('library.updated', { date: formatDate(activity.updatedAt) }) }}
+        </span>
+      </RouterLink>
+      <div class="ml-auto flex items-center gap-1.5">
         <RouterLink
           :to="{ name: 'play', params: { id: activity.id } }"
-          :class="[actionClass, 'text-indigo-700']"
+          :class="secondaryButton"
+          :aria-label="t('library.playNamed', { title: titleOf(activity) })"
         >
+          <svg
+            class="size-3.5 flex-none"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z" />
+          </svg>
           {{ t('common.play') }}
         </RouterLink>
-        <RouterLink
-          :to="{ name: 'edit', params: { id: activity.id } }"
-          :class="[actionClass, 'text-indigo-700']"
-        >
-          {{ t('common.edit') }}
-        </RouterLink>
-        <RouterLink
-          :to="{ name: 'print', params: { id: activity.id } }"
-          :class="[actionClass, 'text-indigo-700']"
-        >
-          {{ t('print.print') }}
-        </RouterLink>
-        <button type="button" :class="[actionClass, 'text-red-700']" @click="remove(activity)">
-          {{ t('common.delete') }}
-        </button>
+        <ActionMenu
+          :label="t('library.moreActions', { title: titleOf(activity) })"
+          :items="menuItems(activity)"
+          @select="askDelete(activity)"
+        />
       </div>
     </li>
   </ul>
+
+  <ConfirmDialog
+    :open="deleting !== undefined"
+    :title="deleting ? t('library.confirmDelete', { title: titleOf(deleting) }) : ''"
+    :confirm-label="t('library.deleteConfirm')"
+    :cancel-label="t('library.deleteCancel')"
+    :busy="deleteState === 'working'"
+    @confirm="confirmDelete"
+    @cancel="deleting = undefined"
+  >
+    <p>{{ t('library.deleteWarning') }} {{ t('library.deleteNote') }}</p>
+    <p v-if="deleteState === 'error'" class="mt-2 font-medium text-danger" role="alert">
+      {{ t('library.deleteError') }}
+    </p>
+  </ConfirmDialog>
 </template>

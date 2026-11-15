@@ -1,29 +1,17 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useRouter } from 'vue-router'
 import { activityCatalog } from '@/activities/catalog'
+import { useCreateActivity } from '@/activities/createActivity'
 import TypeIcon from '@/components/TypeIcon.vue'
 import { registry } from '@/activities/registry'
-import { createActivity } from '@/core/activity'
 import { typeIcons } from '@/core/typeIcons'
-import type { ActivityType, Locale } from '@/core/types'
-import { activeStorage } from '@/session'
 
-const { t, locale } = useI18n()
-const router = useRouter()
+const { t } = useI18n()
+const create = useCreateActivity()
 
 /** The longer explanation of each reason stays folded until asked for. */
 const whyOpen = ref(false)
-
-async function create(type: ActivityType) {
-  const definition = registry[type]
-  if (!definition) return
-  // A new activity is written in the language the app is being used in.
-  const activity = createActivity(type, definition.createDefaultContent(), locale.value as Locale)
-  await (await activeStorage()).save(activity)
-  await router.push({ name: 'edit', params: { id: activity.id } })
-}
 
 const cardClass =
   'flex min-h-49 flex-col gap-3.5 rounded-card border border-line bg-white p-[22px] text-left text-ink'
