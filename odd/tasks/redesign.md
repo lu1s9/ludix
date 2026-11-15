@@ -1,0 +1,39 @@
+# Visual redesign
+
+Objective: apply the redesign in `docs/redesign/HANDOFF.md` without changing behaviour except where it says **[NUEVO]**.
+Branch: `redesign` (merged to `main` only when complete). Delivery: single branch, one commit group per phase.
+Runner: `pnpm lint`, `pnpm test`, `pnpm build` (the build prints each player's size; limit 150 KB).
+
+## Specs
+
+The specification is `docs/redesign/HANDOFF.md` (source of truth); behaviour questions are settled by `docs/FUNCIONALIDADES.md`. Mockups in `docs/redesign/mockups/` are visual reference only.
+
+- S1 — HANDOFF §0 Principios and §1 Tokens.
+- S2 — HANDOFF §3 Reproductor, estilo Bloques.
+- S3 — HANDOFF §2 Inicio.
+- S4 — HANDOFF §2 Editor.
+- S5 — HANDOFF §2 Mis actividades.
+- S6 — HANDOFF §4 Estados de las peticiones.
+- S7 — HANDOFF §5 Campos and §7 Límites.
+- S8 — HANDOFF §6 Carga masiva de imágenes.
+- S9 — HANDOFF §2 Imprimir and Iniciar sesión.
+- S10 — HANDOFF §8 Textos que cambian (added with the phase that uses them).
+
+## Tasks
+
+- [x] T1 (S1) Base: tokens, fonts, TypeIcon, logo, header — inline — ffe53a2..392b822
+- [ ] T2 (S2, S10) Player: Bloques style in the 7 types, themes, final screen — delegated (context backstop)
+- [ ] T3 (S3, S10) Home
+- [ ] T4 (S4, S10) Editor: top bar, Share panel, compact general data, theme swatches, compact rows
+- [ ] T5 (S5, S10) My activities: ⋯ menu, delete confirmation, empty state
+- [ ] T6 (S6, S10) States: useRequest, useAutosave with retries, toasts, skeletons
+- [ ] T7 (S7, S10) Fields and limits
+- [ ] T8 (S8, S10) Bulk image upload (Memory and Matching)
+- [ ] T9 (S9, S10) Print and Sign in
+
+## Log
+
+- L1 (2026-11-15, user): "Lee @docs/redesign/HANDOFF.md. Implementa solo la fase 1 (base: tokens, fuentes, TypeIcon, logo y encabezado). Antes de escribir código, revisa cómo está organizado el proyecto y dime en 5 líneas qué archivos vas a tocar. No cambies comportamiento. Al terminar, dame los commits en Conventional Commits."
+- L2 (2026-11-15, user): "continuemos con las siguientes fases. hay que mover el rediseño a una rama hasta que este completo."
+- L3 (2026-11-15): T1 done. Deviations: Night theme tokens deferred to T2 (new tint equals fill, which would hide the selected state in the old players); type colours live only in `src/core/typeIcons.ts`; Editor width 1360 px deferred to T4. Native review declined by the user for T1.
+- L4 (2026-11-15): commits moved to branch `redesign`; local `main` reset to `origin/main` (e89930c). The handoff commit 2217364 was never pushed and now lives on the branch.
