@@ -2,6 +2,7 @@
 // Player rules: props only. No vue-i18n, router, stores or global styles.
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { resolveText } from '@/core/activity'
+import { isMatchingPairPlayable } from '@/core/incomplete'
 import { shuffled } from '@/core/shuffle'
 import type { Activity, Locale } from '@/core/types'
 import type { PlayerStrings } from '@/player/strings'
@@ -17,13 +18,13 @@ const props = defineProps<{
 /** Pairs that have something to show on both sides. */
 const pairs = computed(() =>
   props.activity.content.pairs
+    .filter((pair) => isMatchingPairPlayable(pair, props.locale))
     .map((pair) => ({
       id: pair.id,
       prompt: resolveText(pair.prompt, props.locale),
       image: pair.image,
       match: resolveText(pair.match, props.locale),
-    }))
-    .filter((pair) => (pair.prompt || pair.image) && pair.match),
+    })),
 )
 
 const rightOrder = ref<string[]>([])

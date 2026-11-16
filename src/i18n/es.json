@@ -113,7 +113,13 @@
     "loadSafe": "Sigue guardada: nada se perdió.",
     "theme": "Tema",
     "languages": "Idiomas",
-    "writingIn": "Idioma que estás escribiendo"
+    "writingIn": "Idioma que estás escribiendo",
+    "incomplete": {
+      "label": "Incompleta · no aparece al jugar",
+      "summary": "1 elemento incompleto no aparecerá al jugar. | {n} elementos incompletos no aparecerán al jugar.",
+      "short": "1 incompleto | {n} incompletos",
+      "goToFirst": "Ir a la primera"
+    }
   },
   "save": {
     "retrying": "No se pudo guardar · reintentando en {s} s",
@@ -201,9 +207,41 @@
     "copied": "Copiado"
   },
   "image": {
-    "add": "+ Agregar imagen",
-    "remove": "Quitar imagen",
+    "add": "Agregar imagen",
+    "dropHint": "o arrástrala aquí",
+    "adjusting": "Ajustando imagen…",
+    "change": "Cambiar",
+    "remove": "Quitar",
+    "options": "Imagen: cambiar o quitar",
+    "chooseOther": "Elegir otro archivo",
     "error": "No se pudo leer «{name}». Prueba con un JPG o PNG."
+  },
+  "fields": {
+    "counter": "{count} de {max} caracteres"
+  },
+  "limits": {
+    "count": "{count} de {max} {items}",
+    "room": "Cabe 1 más | Caben {n} más",
+    "left": "Queda 1 | Quedan {n}",
+    "max": "Máximo",
+    "maxInSize": "Máximo en {size}×{size}",
+    "full": "Llegaste al máximo de {max} {items}",
+    "over": "Ya hay más de {max} {items}. Se conservan todos; solo no se pueden agregar más.",
+    "sizeFix": "Para agregar más, {action} (hasta {max} palabras).",
+    "sizeFixAction": "cambia a {size}×{size}",
+    "leftOut": "No cupo 1 palabra: {names}. | No cupieron {n} palabras: {names}.",
+    "images": "Imágenes: {used} MB de {max} MB",
+    "imageCount": "1 imagen | {n} imágenes",
+    "imagesFull": "Las imágenes ya pesan lo máximo recomendado, así que la actividad tardará en abrir en un celular. Nada se pierde; puedes quitar o cambiar alguna.",
+    "units": {
+      "questions": "preguntas",
+      "options": "opciones",
+      "statements": "afirmaciones",
+      "pairs": "parejas",
+      "groups": "grupos",
+      "items": "elementos",
+      "words": "palabras"
+    }
   },
   "csv": {
     "title": "Importar desde una hoja de cálculo",
@@ -216,6 +254,7 @@
     "import": "Importar filas",
     "added": "No se agregó nada. | Se agregó 1 elemento. | Se agregaron {n} elementos.",
     "skipped": " Se omitió 1 fila incompleta. |  Se omitieron {n} filas incompletas.",
+    "leftOut": " No cupo 1 fila porque la actividad llegó a su máximo: {names}. |  No cupieron {n} filas porque la actividad llegó a su máximo: {names}.",
     "columns": {
       "multiple-choice": "pregunta, respuesta correcta, y después las respuestas incorrectas.",
       "true-false": "afirmación, y V o F.",
@@ -257,6 +296,7 @@
     "items": "Afirmaciones",
     "statement": "Afirmación {n}",
     "placeholder": "Escribe una afirmación",
+    "textMissing": "Falta la afirmación: al jugar aparecerá vacía.",
     "remove": "Quitar la afirmación {n}",
     "add": "+ Agregar afirmación",
     "answerLegend": "La afirmación es:",
@@ -271,6 +311,8 @@
     "promptPlaceholder": "Por ejemplo: Perro",
     "match": "Su pareja",
     "matchPlaceholder": "Por ejemplo: Dog",
+    "promptMissing": "Escribe el elemento, o agrégale una imagen, para que la pareja aparezca al jugar.",
+    "matchMissing": "Escribe su pareja para que aparezca al jugar.",
     "remove": "Quitar la pareja {n}",
     "add": "+ Agregar pareja"
   },
@@ -281,6 +323,7 @@
     "first": "Carta 1",
     "second": "Carta 2",
     "textPlaceholder": "Texto de la carta",
+    "firstMissing": "Escribe la carta 1, o agrégale una imagen, para que la pareja aparezca al jugar.",
     "remove": "Quitar la pareja {n}",
     "add": "+ Agregar pareja"
   },
@@ -288,6 +331,8 @@
     "items": "Grupos",
     "group": "Grupo {n}",
     "namePlaceholder": "Nombre del grupo",
+    "nameMissing": "Falta el nombre del grupo: al jugar aparecerá sin nombre.",
+    "itemMissing": "Escribe el elemento, o agrégale una imagen, para que aparezca al jugar.",
     "itemPlaceholder": "Elemento {n}",
     "addItem": "+ Agregar elemento",
     "removeItem": "Quitar el elemento {n}",
@@ -296,10 +341,14 @@
   },
   "wordSearch": {
     "words": "Palabras a encontrar",
-    "wordPlaceholder": "Palabra {n}",
-    "removeWord": "Quitar la palabra {n}",
-    "addWord": "+ Agregar palabra",
-    "skipped": "No cupieron en la cuadrícula: {words}. Usa un tamaño mayor.",
+    "tagPlaceholder": "Escribe y presiona Enter",
+    "tagHint": "Puedes pegar varias a la vez, separadas por coma o salto de línea.",
+    "removeTag": "Quitar {word}",
+    "tooShort": "«{word}» necesita al menos {min} letras para aparecer al jugar.",
+    "tooLong": "«{word}» tiene {n} letras y no cabe en {size}×{size}, así que la cuadrícula crece. Usa {fit}×{fit} o una palabra más corta.",
+    "tooLongNoFit": "«{word}» tiene {n} letras y no cabe en {size}×{size}, así que la cuadrícula crece. Usa una palabra más corta.",
+    "notPlaced": "«{word}» no cupo en la cuadrícula y no aparece al jugar. Usa {fit}×{fit} o quita alguna palabra.",
+    "notPlacedNoFit": "«{word}» no cupo en la cuadrícula y no aparece al jugar. Quita alguna palabra o genera otra cuadrícula.",
     "size": "Tamaño",
     "diagonals": "Incluir palabras en diagonal",
     "backwards": "Incluir palabras escritas al revés",
@@ -312,6 +361,8 @@
     "answerPlaceholder": "Por ejemplo: Luna",
     "clue": "Pista",
     "cluePlaceholder": "Por ejemplo: Satélite natural de la Tierra",
+    "answerMissing": "Escribe la respuesta para que la palabra aparezca al jugar.",
+    "clueMissing": "Falta la pista: al jugar aparecerá vacía.",
     "remove": "Quitar la palabra {n}",
     "add": "+ Agregar palabra",
     "skipped": "Esta palabra no se pudo cruzar con las demás, así que no aparece en el crucigrama."
@@ -320,13 +371,15 @@
     "items": "Preguntas",
     "question": "Pregunta {n}",
     "promptPlaceholder": "Escribe la pregunta",
+    "promptMissing": "Falta la pregunta: al jugar aparecerá vacía.",
     "removeQuestion": "Quitar la pregunta {n}",
     "addQuestion": "+ Agregar pregunta",
-    "optionsLegend": "Opciones (marca las correctas)",
+    "optionsLegend": "Opciones · toca ✓ para marcar las correctas",
     "optionPlaceholder": "Opción {n}",
     "markCorrect": "La opción {n} es correcta",
     "removeOption": "Quitar la opción {n}",
     "addOption": "+ Agregar opción",
+    "optionCount": "({count} de {max})",
     "noCorrectOption": "Marca al menos una opción como correcta.",
     "shuffle": "Mezclar el orden de preguntas y opciones al jugar"
   },

@@ -194,3 +194,70 @@ describe('importRows: every type', () => {
     expect(JSON.stringify(content)).not.toContain('"es":')
   })
 })
+
+describe('importRows: limits', () => {
+  const rows = (count: number, from = 1) =>
+    Array.from({ length: count }, (_, index) => [`P${from + index}`, `M${from + index}`])
+
+  it('adds up to the limit and names the rows left out', () => {
+    const content = memoryDefaults()
+    importRows('memory', content, rows(10), 'es')
+    const result = importRows('memory', content, rows(4, 11), 'es')
+    expect(result).toEqual({ added: 2, skipped: 0, leftOut: ['P13', 'P14'] })
+    expect(content.pairs).toHaveLength(12)
+    expect(content.pairs.at(-1)?.first.text.es).toBe('P12')
+  })
+
+  it('adds nothing to a list already over the limit, and removes nothing from it', () => {
+    const content = matchingDefaults()
+    content.pairs = rows(10).map(([prompt, match], index) => ({
+      id: String(index),
+      prompt: { es: prompt },
+      match: { es: match },
+    }))
+    const before = structuredClone(content)
+    expect(importRows('matching', content, rows(2, 11), 'es')).toEqual({
+      added: 0,
+      skipped: 0,
+      leftOut: ['P11', 'P12'],
+    })
+    expect(content).toEqual(before)
+  })
+
+  it('word search: the limit is the one of the grid size', () => {
+    const content = wordSearchDefaults()
+    content.size = 8
+    const result = importRows(
+      'word-search',
+      content,
+      Array.from({ length: 10 }, (_, index) => [`palabra${index + 1}`]),
+      'es',
+    )
+    expect(result).toEqual({ added: 8, skipped: 0, leftOut: ['palabra9', 'palabra10'] })
+    expect(content.words).toHaveLength(8)
+  })
+
+  it('grouping: stops at the maximum of groups and of items', () => {
+    const content = groupingDefaults()
+    const result = importRows(
+      'grouping',
+      content,
+      [
+        ['A', 'a1'],
+        ['B', 'b1'],
+        ['C', 'c1'],
+        ['D', 'd1'],
+        ['E', 'e1'],
+        ['A', 'a2'],
+      ],
+      'es',
+    )
+    expect(result).toEqual({ added: 5, skipped: 0, leftOut: ['e1'] })
+    expect(content.groups.map((group) => group.name.es)).toEqual(['A', 'B', 'C', 'D'])
+
+    const many = Array.from({ length: 25 }, (_, index) => ['A', `x${index + 1}`])
+    const full = importRows('grouping', content, many, 'es')
+    expect(full.added).toBe(19)
+    expect(full.leftOut).toEqual(['x20', 'x21', 'x22', 'x23', 'x24', 'x25'])
+  })
+})

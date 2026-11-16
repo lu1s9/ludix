@@ -1,9 +1,10 @@
+import { LIMITS } from '@/core/limits'
 import type { MultipleChoiceContent } from '@/core/types'
 
 export type Question = MultipleChoiceContent['questions'][number]
 export type Option = Question['options'][number]
 
-export const MIN_OPTIONS = 2
+export const MIN_OPTIONS = LIMITS['multiple-choice'].options.min
 
 export function createOption(): Option {
   return { id: crypto.randomUUID(), text: {}, correct: false }

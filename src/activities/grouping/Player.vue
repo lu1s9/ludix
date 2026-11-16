@@ -6,6 +6,7 @@
 // keyboard too).
 import { computed, ref, watch } from 'vue'
 import { resolveText } from '@/core/activity'
+import { isGroupingItemPlayable } from '@/core/incomplete'
 import { shuffled } from '@/core/shuffle'
 import type { Activity, Locale } from '@/core/types'
 import type { PlayerStrings } from '@/player/strings'
@@ -32,13 +33,13 @@ const groups = computed(() =>
 const items = computed(() =>
   props.activity.content.groups.flatMap((group) =>
     group.items
+      .filter((item) => isGroupingItemPlayable(item, props.locale))
       .map((item) => ({
         id: item.id,
         groupId: group.id,
         text: resolveText(item.text, props.locale),
         image: item.image,
-      }))
-      .filter((item) => item.text || item.image),
+      })),
   ),
 )
 

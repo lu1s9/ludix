@@ -5,12 +5,14 @@ import {
   checkboxClass,
   checkLabelClass,
   fieldLabelClass,
+  iconAttrs,
   linkButtonClass,
   warningClass,
 } from '@/components/editorStyles'
 import ImagePicker from '@/components/ImagePicker.vue'
 import LocalizedInput from '@/components/LocalizedInput.vue'
 import RemoveButton from '@/components/RemoveButton.vue'
+import { LIMITS } from '@/core/limits'
 import type { Locale, MultipleChoiceContent } from '@/core/types'
 import { createOption, createQuestion, MIN_OPTIONS } from './defaults'
 
@@ -21,6 +23,7 @@ defineProps<{
 }>()
 
 const { t } = useI18n()
+const limits = LIMITS['multiple-choice']
 </script>
 
 <template>
@@ -31,6 +34,7 @@ const { t } = useI18n()
       :item-label="(n) => t('multipleChoice.question', { n })"
       :remove-label="(n) => t('multipleChoice.removeQuestion', { n })"
       :add-label="t('multipleChoice.addQuestion')"
+      :limit="{ max: limits.items.max, unit: t('limits.units.questions') }"
       @add="content.questions.push(createQuestion())"
       @remove="content.questions.splice($event, 1)"
     >
@@ -38,28 +42,44 @@ const { t } = useI18n()
         <LocalizedInput
           v-model="question.prompt"
           :locale="locale"
+          :max="limits.text.question"
+          :missing="question.image ? undefined : t('multipleChoice.promptMissing')"
           :placeholder="t('multipleChoice.promptPlaceholder')"
           :aria-label="t('multipleChoice.question', { n: index + 1 })"
         />
-        <ImagePicker v-model="question.image" class="mt-1" />
+        <ImagePicker v-model="question.image" class="mt-2" />
 
-        <fieldset class="mt-1">
+        <fieldset class="mt-2">
           <legend :class="fieldLabelClass">{{ t('multipleChoice.optionsLegend') }}</legend>
           <ul class="mt-1 space-y-1.5">
             <li
               v-for="(option, optionIndex) in question.options"
               :key="option.id"
-              class="flex items-center gap-2.5"
+              class="flex items-start gap-2"
             >
-              <input
-                v-model="option.correct"
-                type="checkbox"
-                :class="checkboxClass"
+              <!-- Filled with a check when correct; the field next to it turns green too. -->
+              <button
+                type="button"
+                class="flex size-11 flex-none cursor-pointer items-center justify-center rounded-btn border-2"
+                :class="
+                  option.correct
+                    ? 'border-green-700 bg-green-700 text-white'
+                    : 'border-line-strong bg-white text-line-strong hover:border-ink hover:text-ink-muted'
+                "
+                :aria-pressed="option.correct"
                 :aria-label="t('multipleChoice.markCorrect', { n: optionIndex + 1 })"
-              />
+                :title="t('multipleChoice.markCorrect', { n: optionIndex + 1 })"
+                @click="option.correct = !option.correct"
+              >
+                <svg v-bind="iconAttrs" stroke-width="3" class="size-5">
+                  <path d="M5 12.5l4.5 4.5L19 7.5" />
+                </svg>
+              </button>
               <LocalizedInput
                 v-model="option.text"
                 :locale="locale"
+                :max="limits.text.option"
+                :field-class="option.correct ? 'border-green-300! bg-green-50!' : undefined"
                 :placeholder="t('multipleChoice.optionPlaceholder', { n: optionIndex + 1 })"
                 :aria-label="t('multipleChoice.optionPlaceholder', { n: optionIndex + 1 })"
               />
@@ -75,12 +95,27 @@ const { t } = useI18n()
         <p v-if="!question.options.some((option) => option.correct)" :class="warningClass">
           {{ t('multipleChoice.noCorrectOption') }}
         </p>
+        <!-- More options than fit stay as they are; only adding stops. -->
         <button
           type="button"
-          :class="[linkButtonClass, 'mt-1']"
+          :class="[linkButtonClass, 'mt-1 gap-1.5']"
+          :disabled="question.options.length >= limits.options.max"
           @click="question.options.push(createOption())"
         >
-          {{ t('multipleChoice.addOption') }}
+          <template v-if="question.options.length >= limits.options.max">
+            {{ t('limits.full', { max: limits.options.max, items: t('limits.units.options') }) }}
+          </template>
+          <template v-else>
+            {{ t('multipleChoice.addOption') }}
+            <span class="font-medium text-ink-faint">
+              {{
+                t('multipleChoice.optionCount', {
+                  count: question.options.length,
+                  max: limits.options.max,
+                })
+              }}
+            </span>
+          </template>
         </button>
       </template>
     </BlockList>

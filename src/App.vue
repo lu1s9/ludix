@@ -38,7 +38,8 @@ watchEffect(() => {
     </main>
     <footer class="border-t border-line print:hidden">
       <div
-        class="mx-auto flex max-w-280 flex-wrap justify-between gap-3 px-4 py-5 text-sm text-ink-muted sm:px-6"
+        class="mx-auto flex flex-wrap justify-between gap-3 px-4 py-5 text-sm text-ink-muted sm:px-6"
+        :class="$route.meta.wide ? 'max-w-340' : 'max-w-280'"
       >
         <span>{{ $t('footer.license') }}</span>
         <a href="https://github.com/lu1s9/tada" class="underline underline-offset-4 hover:text-ink">

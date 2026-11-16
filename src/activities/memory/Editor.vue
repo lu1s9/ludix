@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 import BlockList from '@/components/BlockList.vue'
-import { fieldLabelClass } from '@/components/editorStyles'
+import { fieldLabelClass, fieldNoteClass } from '@/components/editorStyles'
 import ImagePicker from '@/components/ImagePicker.vue'
 import LocalizedInput from '@/components/LocalizedInput.vue'
+import { LIMITS } from '@/core/limits'
 import type { Locale, MemoryContent } from '@/core/types'
 import { createPair } from './defaults'
 
@@ -11,6 +12,7 @@ const content = defineModel<MemoryContent>({ required: true })
 defineProps<{ locale: Locale }>()
 
 const { t } = useI18n()
+const limits = LIMITS.memory
 </script>
 
 <template>
@@ -20,29 +22,39 @@ const { t } = useI18n()
     :item-label="(n) => t('memory.pair', { n })"
     :remove-label="(n) => t('memory.remove', { n })"
     :add-label="t('memory.add')"
+    :limit="{ max: limits.items.max, unit: t('limits.units.pairs') }"
     labelled
+    thumbnails
     @add="content.pairs.push(createPair())"
     @remove="content.pairs.splice($event, 1)"
   >
     <template #hint>
       <p class="mt-2 text-sm text-ink-muted">{{ t('memory.hint') }}</p>
     </template>
-    <template #default="{ item: pair }">
+    <template #default="{ item: pair, incomplete }">
       <div class="flex flex-wrap gap-3">
         <div v-for="side in ['first', 'second'] as const" :key="side" class="flex-[1_1_13rem]">
           <label :for="`${side}-${pair.id}`" :class="fieldLabelClass">
             {{ t(`memory.${side}`) }}
           </label>
-          <LocalizedInput
-            :id="`${side}-${pair.id}`"
-            v-model="pair[side].text"
-            :locale="locale"
-            class="mt-1"
-            :placeholder="t('memory.textPlaceholder')"
-          />
-          <ImagePicker v-model="pair[side].image" class="mt-1" />
+          <ImagePicker v-model="pair[side].image" compact class="mt-1">
+            <!-- Only the first card is needed: an empty second one is a copy of it. -->
+            <LocalizedInput
+              :id="`${side}-${pair.id}`"
+              v-model="pair[side].text"
+              :locale="locale"
+              :max="limits.text.card"
+              :missing="
+                side === 'first' && !pair.first.image && !incomplete
+                  ? t('memory.firstMissing')
+                  : undefined
+              "
+              :placeholder="t('memory.textPlaceholder')"
+            />
+          </ImagePicker>
         </div>
       </div>
+      <p v-if="incomplete" :class="[fieldNoteClass, 'mt-2']">{{ t('memory.firstMissing') }}</p>
     </template>
   </BlockList>
 </template>

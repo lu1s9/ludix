@@ -89,6 +89,10 @@ function run() {
     >
       {{ t('csv.added', result.added) }}
       <template v-if="result.skipped">{{ t('csv.skipped', result.skipped) }}</template>
+      <!-- Exactly which rows did not fit, so they can go in another activity. -->
+      <template v-if="result.leftOut">
+        {{ t('csv.leftOut', { names: result.leftOut.join(', ') }, result.leftOut.length) }}
+      </template>
     </p>
   </div>
 </template>

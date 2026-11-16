@@ -8,6 +8,7 @@ import type { Activity } from '@/core/types'
 import {
   ghostButtonClass,
   iconAttrs,
+  noticeIconPath,
   primaryButtonClass,
   secondaryButtonClass,
 } from './editorStyles'
@@ -23,8 +24,10 @@ const props = defineProps<{
   retryIn: number
   /** Unsaved changes are kept in the browser (account activities); otherwise only in this tab. */
   keptInBrowser: boolean
+  /** How many started items will not show when playing. */
+  incomplete: number
 }>()
-const emit = defineEmits<{ retry: [] }>()
+const emit = defineEmits<{ retry: []; goToIncomplete: [] }>()
 const { t } = useI18n()
 
 /** The short status next to the activity type. */
@@ -96,6 +99,18 @@ const statusText = computed(() => {
           {{ t('print.print') }}
         </RouterLink>
         <SharePopover :activity="activity" />
+        <!-- Next to "Play", so nobody finds out in front of the class. -->
+        <button
+          v-if="incomplete > 0"
+          type="button"
+          class="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-btn bg-warn-soft px-3 text-sm font-semibold text-warn underline underline-offset-4"
+          :aria-label="`${t('editor.incomplete.summary', incomplete)} ${t('editor.incomplete.goToFirst')}`"
+          :title="t('editor.incomplete.summary', incomplete)"
+          @click="emit('goToIncomplete')"
+        >
+          <svg v-bind="iconAttrs" class="size-4.5 flex-none"><path :d="noticeIconPath" /></svg>
+          {{ t('editor.incomplete.short', incomplete) }}
+        </button>
         <RouterLink :to="{ name: 'play', params: { id: activity.id } }" :class="primaryButtonClass">
           <svg v-bind="iconAttrs" fill="currentColor" class="size-4">
             <path d="M7 5l12 7-12 7z" />

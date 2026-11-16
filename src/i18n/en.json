@@ -113,7 +113,13 @@
     "loadSafe": "It is still saved: nothing was lost.",
     "theme": "Theme",
     "languages": "Languages",
-    "writingIn": "Language you are writing"
+    "writingIn": "Language you are writing",
+    "incomplete": {
+      "label": "Incomplete · won't appear when playing",
+      "summary": "1 incomplete item won't appear when playing. | {n} incomplete items won't appear when playing.",
+      "short": "1 incomplete | {n} incomplete",
+      "goToFirst": "Go to the first one"
+    }
   },
   "save": {
     "retrying": "Couldn't save · retrying in {s} s",
@@ -201,9 +207,41 @@
     "copied": "Copied"
   },
   "image": {
-    "add": "+ Add image",
-    "remove": "Remove image",
+    "add": "Add image",
+    "dropHint": "or drag it here",
+    "adjusting": "Adjusting image…",
+    "change": "Change",
+    "remove": "Remove",
+    "options": "Image: change or remove",
+    "chooseOther": "Choose another file",
     "error": "Couldn't read “{name}”. Try a JPG or PNG."
+  },
+  "fields": {
+    "counter": "{count} of {max} characters"
+  },
+  "limits": {
+    "count": "{count} of {max} {items}",
+    "room": "Room for 1 more | Room for {n} more",
+    "left": "1 left | {n} left",
+    "max": "Maximum",
+    "maxInSize": "Maximum for {size}×{size}",
+    "full": "You reached the maximum of {max} {items}",
+    "over": "There are already more than {max} {items}. They are all kept; you just can't add more.",
+    "sizeFix": "To add more, {action} (up to {max} words).",
+    "sizeFixAction": "switch to {size}×{size}",
+    "leftOut": "1 word did not fit: {names}. | {n} words did not fit: {names}.",
+    "images": "Images: {used} MB of {max} MB",
+    "imageCount": "1 image | {n} images",
+    "imagesFull": "The images already weigh the recommended maximum, so the activity will be slow to open on a phone. Nothing is lost; you can remove or change some.",
+    "units": {
+      "questions": "questions",
+      "options": "options",
+      "statements": "statements",
+      "pairs": "pairs",
+      "groups": "groups",
+      "items": "items",
+      "words": "words"
+    }
   },
   "csv": {
     "title": "Import from a spreadsheet",
@@ -216,6 +254,7 @@
     "import": "Import rows",
     "added": "Nothing was added. | 1 item was added. | {n} items were added.",
     "skipped": " 1 incomplete row was skipped. |  {n} incomplete rows were skipped.",
+    "leftOut": " 1 row did not fit because the activity reached its maximum: {names}. |  {n} rows did not fit because the activity reached its maximum: {names}.",
     "columns": {
       "multiple-choice": "question, correct answer, then the wrong answers.",
       "true-false": "statement, then T or F.",
@@ -257,6 +296,7 @@
     "items": "Statements",
     "statement": "Statement {n}",
     "placeholder": "Write a statement",
+    "textMissing": "The statement is missing: it will show empty when playing.",
     "remove": "Remove statement {n}",
     "add": "+ Add statement",
     "answerLegend": "The statement is:",
@@ -271,6 +311,8 @@
     "promptPlaceholder": "For example: Dog",
     "match": "Its match",
     "matchPlaceholder": "For example: Perro",
+    "promptMissing": "Write the item, or add an image to it, so the pair appears when playing.",
+    "matchMissing": "Write its match so it appears when playing.",
     "remove": "Remove pair {n}",
     "add": "+ Add pair"
   },
@@ -281,6 +323,7 @@
     "first": "Card 1",
     "second": "Card 2",
     "textPlaceholder": "Card text",
+    "firstMissing": "Write card 1, or add an image to it, so the pair appears when playing.",
     "remove": "Remove pair {n}",
     "add": "+ Add pair"
   },
@@ -288,6 +331,8 @@
     "items": "Groups",
     "group": "Group {n}",
     "namePlaceholder": "Group name",
+    "nameMissing": "The group name is missing: it will show without a name when playing.",
+    "itemMissing": "Write the item, or add an image to it, so it appears when playing.",
     "itemPlaceholder": "Item {n}",
     "addItem": "+ Add item",
     "removeItem": "Remove item {n}",
@@ -296,10 +341,14 @@
   },
   "wordSearch": {
     "words": "Words to find",
-    "wordPlaceholder": "Word {n}",
-    "removeWord": "Remove word {n}",
-    "addWord": "+ Add word",
-    "skipped": "These did not fit in the grid: {words}. Use a larger size.",
+    "tagPlaceholder": "Type and press Enter",
+    "tagHint": "You can paste several at once, separated by commas or line breaks.",
+    "removeTag": "Remove {word}",
+    "tooShort": "“{word}” needs at least {min} letters to appear when playing.",
+    "tooLong": "“{word}” has {n} letters and does not fit in {size}×{size}, so the grid grows. Use {fit}×{fit} or a shorter word.",
+    "tooLongNoFit": "“{word}” has {n} letters and does not fit in {size}×{size}, so the grid grows. Use a shorter word.",
+    "notPlaced": "“{word}” did not fit in the grid and won't appear when playing. Use {fit}×{fit} or remove a word.",
+    "notPlacedNoFit": "“{word}” did not fit in the grid and won't appear when playing. Remove a word or generate another grid.",
     "size": "Size",
     "diagonals": "Include diagonal words",
     "backwards": "Include words written backwards",
@@ -312,6 +361,8 @@
     "answerPlaceholder": "For example: Moon",
     "clue": "Clue",
     "cluePlaceholder": "For example: Earth's natural satellite",
+    "answerMissing": "Write the answer so the word appears when playing.",
+    "clueMissing": "The clue is missing: it will show empty when playing.",
     "remove": "Remove word {n}",
     "add": "+ Add word",
     "skipped": "This word could not be crossed with the others, so it is not in the crossword."
@@ -320,13 +371,15 @@
     "items": "Questions",
     "question": "Question {n}",
     "promptPlaceholder": "Write the question",
+    "promptMissing": "The question is missing: it will show empty when playing.",
     "removeQuestion": "Remove question {n}",
     "addQuestion": "+ Add question",
-    "optionsLegend": "Options (tick the correct ones)",
+    "optionsLegend": "Options · tap ✓ to mark the correct ones",
     "optionPlaceholder": "Option {n}",
     "markCorrect": "Option {n} is correct",
     "removeOption": "Remove option {n}",
     "addOption": "+ Add option",
+    "optionCount": "({count} of {max})",
     "noCorrectOption": "Tick at least one option as correct.",
     "shuffle": "Shuffle the order of questions and options when playing"
   },

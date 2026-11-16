@@ -2,8 +2,9 @@
 // Player rules: props only. No vue-i18n, router, stores or global styles.
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { resolveText } from '@/core/activity'
+import { isCardFaceEmpty, isMemoryPairPlayable } from '@/core/incomplete'
 import { shuffled } from '@/core/shuffle'
-import type { Activity, CardFace, Locale } from '@/core/types'
+import type { Activity, Locale } from '@/core/types'
 import type { PlayerStrings } from '@/player/strings'
 
 const FLIP_BACK_MS = 900
@@ -14,19 +15,19 @@ const props = defineProps<{
   strings: PlayerStrings
 }>()
 
-const isEmpty = (face: CardFace) => !resolveText(face.text, props.locale) && !face.image
-
 /** Two cards per pair. An empty second face means two copies of the first. */
 const cards = computed(() =>
   props.activity.content.pairs
-    .filter((pair) => !isEmpty(pair.first))
+    .filter((pair) => isMemoryPairPlayable(pair, props.locale))
     .flatMap((pair) =>
-      [pair.first, isEmpty(pair.second) ? pair.first : pair.second].map((face, side) => ({
-        key: `${pair.id}:${side}`,
-        pairId: pair.id,
-        text: resolveText(face.text, props.locale),
-        image: face.image,
-      })),
+      [pair.first, isCardFaceEmpty(pair.second, props.locale) ? pair.first : pair.second].map(
+        (face, side) => ({
+          key: `${pair.id}:${side}`,
+          pairId: pair.id,
+          text: resolveText(face.text, props.locale),
+          image: face.image,
+        }),
+      ),
     ),
 )
 

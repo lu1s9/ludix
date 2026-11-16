@@ -2,7 +2,7 @@
 import { computed, nextTick, onMounted, provide, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { registry } from '@/activities/registry'
-import { importTargetKey } from '@/components/BlockList.vue'
+import { goToBlock, importTargetKey, incompleteKey } from '@/components/BlockList.vue'
 import {
   cardClass,
   fieldLabelClass,
@@ -12,6 +12,7 @@ import {
   segmentTrayClass,
 } from '@/components/editorStyles'
 import EditorTopBar from '@/components/EditorTopBar.vue'
+import LimitIndicator from '@/components/LimitIndicator.vue'
 import LoadError from '@/components/LoadError.vue'
 import LocalizedInput from '@/components/LocalizedInput.vue'
 import SkeletonBlock from '@/components/SkeletonBlock.vue'
@@ -19,6 +20,8 @@ import ThemeSwatches from '@/components/ThemeSwatches.vue'
 import { useAutosave } from '@/composables/useAutosave'
 import { useRequest } from '@/composables/useRequest'
 import { resolveText } from '@/core/activity'
+import { incompleteIds } from '@/core/incomplete'
+import { imageWeight, MAX_IMAGES_BYTES } from '@/core/limits'
 import { keepPending, loadWithPending, uploadKept } from '@/core/pendingSync'
 import type { ActivityStorage } from '@/core/storage'
 import { LANGUAGES, LOCALES, type Activity, type Locale } from '@/core/types'
@@ -56,6 +59,24 @@ function toggleLanguage(language: Locale) {
 }
 
 provide(importTargetKey, { activity, locale })
+
+/** Items that were started but will not show when playing, by the players' own rules. */
+const incomplete = computed(() =>
+  activity.value ? incompleteIds(activity.value, locale.value) : [],
+)
+provide(incompleteKey, incomplete)
+
+async function goToIncomplete() {
+  // On a small screen the list may be behind the preview.
+  panel.value = 'edit'
+  await nextTick()
+  goToBlock(incomplete.value[0])
+}
+
+/** The images that travel inside the activity, and what they weigh. */
+const images = computed(() => imageWeight(activity.value?.content))
+/** "1.4", "4": one decimal, and none when it would be zero. */
+const megabytes = (bytes: number) => String(Number((bytes / (1024 * 1024)).toFixed(1)))
 
 // Where this activity was loaded from. Edits go back there even if the
 // person signs out meanwhile, so account data never lands on the device.
@@ -182,7 +203,9 @@ onMounted(() => open(loader.run()))
       :save-status="saveStatus"
       :retry-in="retryIn"
       :kept-in-browser="keptInBrowser"
+      :incomplete="incomplete.length"
       @retry="autosave.retry()"
+      @go-to-incomplete="goToIncomplete"
     />
 
     <div :class="[segmentTrayClass, 'mt-4 lg:hidden']">
@@ -277,6 +300,21 @@ onMounted(() => open(loader.run()))
           :locale="locale"
           class="mt-6"
         />
+        <!-- Only when there are images: the weight is what makes an activity slow to open. -->
+        <LimitIndicator
+          v-if="images.count > 0"
+          :class="[cardClass, 'mt-6']"
+          :count="images.bytes"
+          :max="MAX_IMAGES_BYTES"
+          :label="
+            t('limits.images', { used: megabytes(images.bytes), max: megabytes(MAX_IMAGES_BYTES) })
+          "
+          :status="t('limits.imageCount', images.count)"
+        >
+          <p v-if="images.bytes >= MAX_IMAGES_BYTES" class="mt-1.5 text-[13px] text-ink-muted">
+            {{ t('limits.imagesFull') }}
+          </p>
+        </LimitIndicator>
       </div>
 
       <aside :class="{ 'hidden lg:block': panel !== 'preview' }" :aria-label="t('editor.preview')">
