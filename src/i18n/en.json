@@ -111,6 +111,12 @@
     "saved": "Saved",
     "loadError": "This activity could not be opened.",
     "loadSafe": "It is still saved: nothing was lost.",
+    "deleted": {
+      "title": "This activity was deleted from another device",
+      "body": "It is no longer in your account. What you had on screen is still here: you can recover it as it was. If it had a link for sharing, that link stopped working.",
+      "recover": "Recover the activity",
+      "failed": "It could not be recovered. Check your connection and try again."
+    },
     "theme": "Theme",
     "languages": "Languages",
     "writingIn": "Language you are writing",

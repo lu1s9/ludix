@@ -1038,6 +1038,19 @@ cuenta. Así un fallo al subir no pierde nada.
   que pasa.
 - Al borrar una actividad desde Mis actividades se borra también su copia
   pendiente en ese navegador.
+- **Actividad borrada desde otro dispositivo.** El borrado gana: los cambios
+  que quedaron sin subir no la hacen reaparecer en la cuenta.
+  - Si la copia pendiente es de una pestaña ya cerrada, se descarta sin avisar
+    la próxima vez que se carga Mis actividades o se intenta abrir esa
+    actividad (que ya no se encuentra).
+  - Si el Editor la tiene abierta, al siguiente guardado deja de guardar y en
+    lugar del Editor muestra "Esta actividad se eliminó desde otro
+    dispositivo", con el botón "Recuperar la actividad" y el enlace a Mis
+    actividades. Recuperarla la vuelve a guardar en la cuenta tal como estaba
+    en pantalla y el Editor sigue; el enlace para compartir que tuviera deja
+    de funcionar. Si no se puede, dice "No se pudo recuperar. Revisa tu
+    conexión e inténtalo de nuevo."
+  - Mientras no se pueda consultar la cuenta, la copia pendiente se conserva.
 
 **Reintentos al guardar.** Si un guardado falla, se reintenta solo tres
 veces, esperando 2, 5 y 15 segundos, con el estado "No se pudo guardar ·
@@ -1214,8 +1227,6 @@ De comportamiento:
 - Opción múltiple y Falso o verdadero muestran al jugar las preguntas y
   afirmaciones vacías. El Editor avisa en el campo que aparecerán vacías, pero
   no las cuenta como incompletas ni las deja fuera.
-- Una copia pendiente de una actividad que se borró desde otro dispositivo se
-  vuelve a subir, y la actividad reaparece en la cuenta.
 - El peso de las imágenes solo se avisa: se puede pasar de los 4 MB
   recomendados.
 - Los textos que llegan desde una hoja de cálculo pueden superar el máximo de

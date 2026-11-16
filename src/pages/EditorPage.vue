@@ -8,6 +8,7 @@ import {
   fieldLabelClass,
   iconAttrs,
   linkButtonClass,
+  primaryButtonClass,
   segmentClass,
   segmentTrayClass,
 } from '@/components/editorStyles'
@@ -84,6 +85,11 @@ let store: ActivityStorage | undefined
 // With an account: the browser copy of the changes that are not uploaded yet.
 let pending: ActivityStorage | undefined
 let tracking = false
+/**
+ * The account no longer has this activity: it was deleted from another device
+ * while it was open here. Saving stops, and what is on screen can be recovered.
+ */
+const deletedElsewhere = ref(false)
 
 const autosave = useAutosave<Activity>({
   snapshot() {
@@ -98,8 +104,10 @@ const autosave = useAutosave<Activity>({
   },
   async save(snapshot) {
     if (!store) throw new Error('Nothing loaded')
-    if (pending) await uploadKept(pending, store, snapshot)
-    else await store.save(snapshot)
+    if (!pending) await store.save(snapshot)
+    // Nothing more goes up until the person decides to recover it.
+    else if (deletedElsewhere.value) return
+    else if (!(await uploadKept(pending, store, snapshot))) deletedElsewhere.value = true
   },
   // Only the account needs the network; the device's storage is always there.
   isOnline: () => !pending || navigator.onLine,
@@ -145,6 +153,18 @@ async function open(request: Promise<boolean>) {
   // A browser copy the account would not take: it is the latest there is, so
   // saving starts again right away and its status tells what happens.
   if (loaded.unsynced) autosave.changed()
+}
+
+/** Puts the activity back in the account as it is on screen, and goes on editing. */
+const recovery = useRequest(async () => {
+  if (!activity.value || !store) throw new Error('Nothing loaded')
+  const snapshot: Activity = JSON.parse(JSON.stringify(activity.value))
+  snapshot.updatedAt = new Date().toISOString()
+  await store.save(snapshot)
+})
+
+async function recover() {
+  if (await recovery.run()) deletedElsewhere.value = false
 }
 
 onMounted(() => open(loader.run()))
@@ -197,6 +217,29 @@ onMounted(() => open(loader.run()))
     <RouterLink :to="{ name: 'library' }" :class="[linkButtonClass, 'mt-2']">
       {{ t('common.backToActivities') }}
     </RouterLink>
+  </div>
+
+  <!-- Deleted from another device while open here. The deletion stands unless
+       the person asks for the activity back. -->
+  <div v-else-if="deletedElsewhere" class="max-w-xl pt-10" role="alert">
+    <h1 class="font-display text-2xl font-bold">{{ t('editor.deleted.title') }}</h1>
+    <p class="mt-2 text-ink-muted">{{ t('editor.deleted.body') }}</p>
+    <p v-if="recovery.state.value === 'error'" class="mt-3 font-semibold text-danger">
+      {{ t('editor.deleted.failed') }}
+    </p>
+    <div class="mt-5 flex flex-wrap items-center gap-3">
+      <button
+        type="button"
+        :class="primaryButtonClass"
+        :disabled="recovery.state.value === 'loading'"
+        @click="recover"
+      >
+        {{ t('editor.deleted.recover') }}
+      </button>
+      <RouterLink :to="{ name: 'library' }" :class="linkButtonClass">
+        {{ t('common.backToActivities') }}
+      </RouterLink>
+    </div>
   </div>
 
   <div v-else>

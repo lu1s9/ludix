@@ -15,6 +15,12 @@ export interface ActivityStorage {
    * goes over the network stops the request when `signal` aborts.
    */
   save(activity: Activity, options?: { signal?: AbortSignal }): Promise<void>
+  /**
+   * Replaces the activity with the same id. When there is none it writes
+   * nothing and resolves false: unlike `save`, it cannot bring back an
+   * activity that was deleted meanwhile.
+   */
+  update(activity: Activity, options?: { signal?: AbortSignal }): Promise<boolean>
   remove(id: string): Promise<void>
 }
 
@@ -45,6 +51,11 @@ export function createIndexedDbStorage(databaseName = 'creador-recursos'): Activ
     },
     async save(activity) {
       await set(activity.id, activity, useStore())
+    },
+    async update(activity) {
+      if ((await get<unknown>(activity.id, useStore())) === undefined) return false
+      await set(activity.id, activity, useStore())
+      return true
     },
     async remove(id) {
       await del(id, useStore())

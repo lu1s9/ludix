@@ -50,6 +50,14 @@ function fakeCloud(name: string) {
       fake.saves.push(item)
       await inner.save(item)
     },
+    async update(item: Activity) {
+      check()
+      if (fake.refusing) throw new Error('refused')
+      if (!(await inner.get(item.id))) return false
+      fake.saves.push(item)
+      await inner.save(item)
+      return true
+    },
     async remove(id: string) {
       check()
       await inner.remove(id)
@@ -86,9 +94,11 @@ describe('pending changes of an account activity', () => {
   })
 
   it('are cleared once uploaded', async () => {
-    const edited = activity()
-    await keepThenUpload(pending, cloud, edited)
-    expect(cloud.saves).toEqual([edited])
+    const created = activity({ updatedAt: '2026-01-01T00:00:00.000Z' })
+    await cloud.save(created)
+    const edited = { ...created, updatedAt: '2026-01-02T00:00:00.000Z' }
+    expect(await keepThenUpload(pending, cloud, edited)).toBe(true)
+    expect(cloud.saves).toEqual([created, edited])
     expect(await pending.list()).toEqual([])
   })
 
@@ -96,11 +106,12 @@ describe('pending changes of an account activity', () => {
     const older = activity({ updatedAt: '2026-01-01T00:00:00.000Z' })
     const newer = { ...older, updatedAt: '2026-01-02T00:00:00.000Z' }
     // The newer change is kept while the older upload is still on its way.
+    await cloud.save(older)
     const slowCloud: ActivityStorage = {
       ...cloud,
-      async save(item) {
+      async update(item) {
         await pending.save(newer)
-        await cloud.save(item)
+        return cloud.update(item)
       },
     }
     await keepThenUpload(pending, slowCloud, older)
@@ -229,9 +240,9 @@ describe('an upload that never answers', () => {
     const signals: (AbortSignal | undefined)[] = []
     const remote: ActivityStorage = {
       ...inner,
-      save: (_item, options) => {
+      update: (_item, options) => {
         signals.push(options?.signal)
-        return new Promise<void>(() => {})
+        return new Promise<boolean>(() => {})
       },
     }
     return { remote, signals }
@@ -239,6 +250,7 @@ describe('an upload that never answers', () => {
 
   it('gives up after the time limit, cancels the request and keeps the browser copy', async () => {
     const item = activity()
+    await cloud.save(item)
     await pending.save(item)
     const { remote, signals } = hanging(cloud)
 
@@ -249,6 +261,7 @@ describe('an upload that never answers', () => {
 
   it('does not hold up the next upload of the same activity', async () => {
     const item = activity()
+    await cloud.save(item)
     await pending.save(item)
     const { remote } = hanging(cloud)
     await expect(uploadKept(pending, remote, item, { timeoutMs: 20 })).rejects.toThrow()
@@ -286,6 +299,7 @@ describe('writes to the browser copy', () => {
   it('are not removed by an upload that ends while a newer one is being written', async () => {
     const older = activity({ updatedAt: '2026-01-01T00:00:00.000Z' })
     const newer = { ...older, updatedAt: '2026-01-02T00:00:00.000Z' }
+    await cloud.save(older)
     await keepPending(pending, older)
     await Promise.all([uploadKept(pending, cloud, older), keepPending(pending, newer)])
     expect(await pending.get(older.id)).toEqual(newer)
@@ -308,9 +322,58 @@ describe('uploadAllPending', () => {
     expect(await pending.list()).toEqual([])
 
     const offline = activity()
+    await cloud.save(offline)
     await pending.save(offline)
     cloud.failing = true
     await uploadAllPending(pending, cloud)
     expect(await pending.get(offline.id)).toEqual(offline)
+  })
+})
+
+describe('an activity deleted from another device', () => {
+  /** In the account once, edited here without uploading, then deleted elsewhere. */
+  async function deletedElsewhere() {
+    const created = activity({ updatedAt: '2026-01-01T00:00:00.000Z' })
+    await cloud.save(created)
+    const edited = { ...created, updatedAt: '2026-01-02T00:00:00.000Z', title: { es: 'Edited' } }
+    await pending.save(edited)
+    await cloud.remove(created.id)
+    cloud.saves.length = 0
+    return edited
+  }
+
+  it('is not brought back when it is opened: the left-over copy is dropped', async () => {
+    const edited = await deletedElsewhere()
+    expect(await loadWithPending(pending, cloud, edited.id)).toEqual({
+      activity: undefined,
+      unsynced: false,
+    })
+    expect(cloud.saves).toEqual([])
+    expect(await cloud.list()).toEqual([])
+    expect(await pending.list()).toEqual([])
+  })
+
+  it('is not brought back when My activities loads: the left-over copy is dropped', async () => {
+    await deletedElsewhere()
+    await uploadAllPending(pending, cloud)
+    expect(cloud.saves).toEqual([])
+    expect(await cloud.list()).toEqual([])
+    expect(await pending.list()).toEqual([])
+  })
+
+  it('is reported by an upload from the open Editor, which writes nothing and keeps its copy', async () => {
+    const edited = await deletedElsewhere()
+    expect(await uploadKept(pending, cloud, edited)).toBe(false)
+    expect(await cloud.list()).toEqual([])
+    // Still in the browser: the Editor offers to recover it.
+    expect(await pending.get(edited.id)).toEqual(edited)
+  })
+
+  it('keeps the left-over copy while the account cannot say whether it is gone', async () => {
+    const edited = await deletedElsewhere()
+    cloud.failing = true
+    await uploadAllPending(pending, cloud)
+    await expect(loadWithPending(pending, cloud, edited.id)).rejects.toThrow('network')
+    expect(await pending.get(edited.id)).toEqual(edited)
   })
 })

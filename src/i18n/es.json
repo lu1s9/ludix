@@ -111,6 +111,12 @@
     "saved": "Guardado",
     "loadError": "No se pudo abrir esta actividad.",
     "loadSafe": "Sigue guardada: nada se perdió.",
+    "deleted": {
+      "title": "Esta actividad se eliminó desde otro dispositivo",
+      "body": "Ya no está en tu cuenta. Lo que tenías en pantalla sigue aquí: puedes recuperarla tal como estaba. Si tenía un enlace para compartir, dejó de funcionar.",
+      "recover": "Recuperar la actividad",
+      "failed": "No se pudo recuperar. Revisa tu conexión e inténtalo de nuevo."
+    },
     "theme": "Tema",
     "languages": "Idiomas",
     "writingIn": "Idioma que estás escribiendo",

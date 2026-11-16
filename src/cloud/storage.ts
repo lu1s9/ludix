@@ -89,6 +89,27 @@ export function createCloudStorage(client: SupabaseClient, userId: string): Clou
       const { error } = await request
       if (error) throw error
     },
+    async update(activity, options) {
+      const data = await mapImages(activity, upload)
+      options?.signal?.throwIfAborted()
+      // An update, never an upsert: with no row left, the database writes nothing.
+      let request = client
+        .from(TABLE)
+        .update({ data })
+        .eq('id', activity.id)
+        .eq('owner_id', userId)
+        .select('id')
+      if (options?.signal) request = request.abortSignal(options.signal)
+      const { data: rows, error } = await request
+      if (error) throw error
+      if (rows.length > 0) return true
+      // No row matched. That is also what the database answers when the
+      // session now belongs to another account, so "deleted" is said only
+      // while this account is still the one signed in.
+      const { data: current } = await client.auth.getSession()
+      if (current.session?.user.id !== userId) throw new Error('Not signed in to this account')
+      return false
+    },
     async remove(id) {
       const { error } = await client.from(TABLE).delete().eq('id', id).eq('owner_id', userId)
       if (error) throw error

@@ -5,6 +5,11 @@
 // once uploaded, and uploaded later (when the activity is opened again or My
 // activities loads) if the tab was closed first.
 //
+// The account has every activity before its Editor opens (it is created
+// there), so these changes go up as updates. An update that finds nothing
+// means the activity was deleted from another device: the deletion stands,
+// and the copy is never uploaded as if it were new.
+//
 // These copies live in a browser database of their own, one per account, so
 // they are never listed as activities "on this device" nor offered by "move
 // to my account", and one account never sees another's.
@@ -74,16 +79,17 @@ export async function saveUnlessOlder(remote: ActivityStorage, activity: Activit
 export const UPLOAD_TIMEOUT_MS = 30_000
 
 /**
- * Saves to the account, giving up after `timeoutMs`. A server that accepts
- * the connection and then goes quiet would otherwise leave the save waiting
- * for ever, with no failure to retry and the sync lock never released. Giving
- * up also cancels the request, so it cannot write the row later over a newer one.
+ * Updates the activity in the account, giving up after `timeoutMs`. Resolves
+ * false when the account no longer has it. A server that accepts the
+ * connection and then goes quiet would otherwise leave the save waiting for
+ * ever, with no failure to retry and the sync lock never released. Giving up
+ * also cancels the request, so it cannot write the row later over a newer one.
  */
-async function saveWithin(
+async function updateWithin(
   remote: ActivityStorage,
   activity: Activity,
   timeoutMs: number,
-): Promise<void> {
+): Promise<boolean> {
   const controller = new AbortController()
   let timer: ReturnType<typeof setTimeout> | undefined
   const limit = new Promise<never>((_, reject) => {
@@ -92,44 +98,52 @@ async function saveWithin(
       reject(new Error('The upload timed out'))
     }, timeoutMs)
   })
-  const saving = remote.save(activity, { signal: controller.signal })
+  const saving = remote.update(activity, { signal: controller.signal })
   // The cancelled request settles on its own time; nobody is waiting for it.
   saving.catch(() => undefined)
   try {
-    await Promise.race([saving, limit])
+    return await Promise.race([saving, limit])
   } finally {
     clearTimeout(timer)
   }
 }
 
-/** Uploads a change that is already kept as pending, then clears it. */
+/**
+ * Uploads a change that is already kept as pending, then clears it. Resolves
+ * false when the activity was deleted from the account meanwhile: nothing is
+ * written, and the copy stays so the Editor that holds it can offer it back.
+ */
 export async function uploadKept(
   pending: ActivityStorage,
   remote: ActivityStorage,
   activity: Activity,
   { timeoutMs = UPLOAD_TIMEOUT_MS } = {},
-): Promise<void> {
-  await withSyncLock(activity.id, async () => {
-    await saveWithin(remote, activity, timeoutMs)
-    await clearIfSame(pending, activity)
+): Promise<boolean> {
+  return withSyncLock(activity.id, async () => {
+    const found = await updateWithin(remote, activity, timeoutMs)
+    if (found) await clearIfSame(pending, activity)
+    return found
   })
 }
 
-/** Keeps a change in the browser, then uploads it. If the upload fails, the copy stays. */
+/**
+ * Keeps a change in the browser, then uploads it. If the upload fails, the
+ * copy stays. Resolves false when the account no longer has the activity.
+ */
 export async function keepThenUpload(
   pending: ActivityStorage,
   remote: ActivityStorage,
   activity: Activity,
-): Promise<void> {
+): Promise<boolean> {
   await keepPending(pending, activity)
-  await uploadKept(pending, remote, activity)
+  return uploadKept(pending, remote, activity)
 }
 
 /**
  * Brings a copy left in the browser into the account, with the date it was
- * written, unless the account already has something at least as recent; then
- * the copy is discarded. Rejects, keeping the copy, when the account cannot be
- * reached. The caller holds the sync lock.
+ * written, unless the account already has something at least as recent or no
+ * longer has the activity; then the copy is discarded. Rejects, keeping the
+ * copy, when the account cannot be reached. The caller holds the sync lock.
  */
 async function syncLeftOver(
   pending: ActivityStorage,
@@ -138,7 +152,10 @@ async function syncLeftOver(
 ): Promise<void> {
   const kept = await pending.get(id).catch(() => undefined)
   if (!kept) return
-  await saveUnlessOlder(remote, kept)
+  const existing = await remote.get(id)
+  // The update itself tells whether the activity is still there: one the
+  // account cannot read back is not taken for a deleted one.
+  if (!existing || existing.updatedAt < kept.updatedAt) await remote.update(kept)
   await clearIfSame(pending, kept)
 }
 
@@ -151,7 +168,8 @@ export interface LoadedActivity {
 /**
  * The activity to open in the Editor. A copy a closed tab left in the browser
  * is settled first: uploaded if it is newer, discarded if the account has
- * moved on.
+ * moved on or the activity was deleted from another device (then nothing
+ * opens, as for any activity that does not exist).
  *
  * While the account cannot be read this rejects and opens nothing, even with
  * a copy in the browser: editing that copy without knowing what the account
@@ -176,13 +194,14 @@ export async function loadWithPending(
       await clearIfSame(pending, kept)
       return { activity: existing, unsynced: false }
     }
+    let found: boolean
     try {
-      await saveWithin(remote, kept, timeoutMs)
+      found = await updateWithin(remote, kept, timeoutMs)
     } catch {
       return { activity: kept, unsynced: true }
     }
     await clearIfSame(pending, kept)
-    return { activity: await remote.get(id), unsynced: false }
+    return { activity: found ? await remote.get(id) : undefined, unsynced: false }
   })
 }
 

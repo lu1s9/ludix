@@ -46,6 +46,18 @@ describe('IndexedDB storage', () => {
     expect((await storage.list()).map((item) => item.title.es)).toEqual(['New', 'Middle', 'Old'])
   })
 
+  it('updates an activity it has, and writes nothing for one it does not', async () => {
+    const saved = activity()
+    await storage.save(saved)
+    const renamed = { ...saved, title: { es: 'Renamed' } }
+    expect(await storage.update(renamed)).toBe(true)
+    expect(await storage.get(saved.id)).toEqual(renamed)
+
+    const unknown = activity()
+    expect(await storage.update(unknown)).toBe(false)
+    expect(await storage.get(unknown.id)).toBeUndefined()
+  })
+
   it('removes an activity', async () => {
     const saved = activity()
     await storage.save(saved)
