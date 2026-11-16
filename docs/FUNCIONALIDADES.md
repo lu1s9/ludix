@@ -134,6 +134,9 @@ al final y se despliega solo si se pide.
    - Toda la tarjeta es el botón: al tocarla se crea una actividad nueva de
      ese tipo, en el idioma en que esté la interfaz, y se abre directamente en
      el Editor.
+   - Si no se puede crear (por ejemplo, con cuenta y sin conexión), aparece
+     el aviso "No se pudo crear la actividad." con "Reintentar". Lo mismo
+     pasa al crear desde Mis actividades.
    - Existe una etiqueta "Próximamente" para tipos aún no disponibles; hoy
      ningún tipo la usa.
    - Una octava tarjeta, oscura, titulada "¿Primera vez?", con tres pasos
@@ -571,7 +574,9 @@ arriba al desplazarse, salvo en pantallas angostas)
   aunque el navegador no imprima fondos.
 
 **Estados:** "Cargando…" mientras se abre; si no se encuentra, "No encontramos
-esta actividad en este dispositivo."
+esta actividad en este dispositivo." Si no se pudo cargar (sin conexión,
+servidor caído), "No se pudo cargar la actividad." con "Reintentar" y el
+enlace a Mis actividades.
 
 ### 3.7 Iniciar sesión
 
@@ -1233,11 +1238,6 @@ De comportamiento:
   caracteres de su campo.
 - La pantalla Imprimir indica 1 o 2 páginas según haya hoja de respuestas; no
   calcula cuántas hojas ocupará realmente una actividad larga.
-- La pantalla Imprimir no distingue un fallo de conexión de una actividad
-  inexistente: en ambos casos dice que no la encontró, sin ofrecer reintentar.
-- La descripción de las imágenes no se usa en la hoja impresa.
-- Si falla la creación de una actividad nueva (al tocar un tipo), no se
-  muestra ningún mensaje.
 
 Sin verificar:
 

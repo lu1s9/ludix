@@ -60,6 +60,7 @@
   "common": {
     "loading": "Cargando…",
     "notFound": "No encontramos esta actividad en este dispositivo.",
+    "createFailed": "No se pudo crear la actividad.",
     "backToActivities": "Mis actividades",
     "untitled": "Sin título",
     "play": "Jugar",

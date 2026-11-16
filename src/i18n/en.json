@@ -60,6 +60,7 @@
   "common": {
     "loading": "Loading…",
     "notFound": "We could not find this activity on this device.",
+    "createFailed": "The activity could not be created.",
     "backToActivities": "My activities",
     "untitled": "Untitled",
     "play": "Play",

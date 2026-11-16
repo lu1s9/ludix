@@ -5,12 +5,15 @@ import {
   ghostButtonClass,
   iconAttrs,
   inputClass,
+  linkButtonClass,
   primaryButtonClass,
 } from '@/components/editorStyles'
+import LoadError from '@/components/LoadError.vue'
 import PrintSheet from '@/components/PrintSheet.vue'
+import { useRequest } from '@/composables/useRequest'
 import { preferredLocale } from '@/core/activity'
 import { LANGUAGES, type Activity, type Locale } from '@/core/types'
-import { findPlayable } from '@/session'
+import { loadPlayable } from '@/session'
 
 const props = defineProps<{ id: string }>()
 const { t, locale: appLocale } = useI18n()
@@ -20,11 +23,17 @@ const loadState = ref<'loading' | 'ready' | 'missing'>('loading')
 const locale = ref<Locale>('es')
 const withAnswers = ref(false)
 
-onMounted(async () => {
-  activity.value = await findPlayable(props.id)
+const loader = useRequest(() => loadPlayable(props.id))
+
+async function open(request: Promise<boolean>) {
+  // A failed load is not "missing": trying again may work.
+  if (!(await request)) return
+  activity.value = loader.data.value
   if (activity.value) locale.value = preferredLocale(activity.value, appLocale.value)
   loadState.value = activity.value ? 'ready' : 'missing'
-})
+}
+
+onMounted(() => open(loader.run()))
 
 /** Memory has no answer sheet: its cards already show everything. */
 const answersShown = computed(() => withAnswers.value && activity.value?.type !== 'memory')
@@ -37,7 +46,19 @@ const sheetClass =
 </script>
 
 <template>
-  <p v-if="loadState === 'loading'" class="text-ink-muted">{{ t('common.loading') }}</p>
+  <LoadError
+    v-if="loader.state.value === 'error' || (loadState === 'loading' && loader.attempts.value > 1)"
+    class="max-w-xl"
+    :title="t('play.loadError')"
+    :attempts="loader.attempts.value"
+    :busy="loader.state.value === 'loading'"
+    @retry="open(loader.retry())"
+  >
+    <RouterLink :to="{ name: 'library' }" :class="linkButtonClass">
+      {{ t('common.backToActivities') }}
+    </RouterLink>
+  </LoadError>
+  <p v-else-if="loadState === 'loading'" class="text-ink-muted">{{ t('common.loading') }}</p>
   <p v-else-if="!activity" class="text-ink-muted">{{ t('common.notFound') }}</p>
 
   <div v-else>
