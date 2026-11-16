@@ -132,7 +132,12 @@ const contents: ContentByType = {
   },
 }
 
-function render(type: ActivityType, locale: Locale = 'es', theme: ThemeId = 'default') {
+function render<T extends ActivityType>(
+  type: T,
+  locale: Locale = 'es',
+  theme: ThemeId = 'default',
+  content: ContentByType[T] = contents[type],
+) {
   const activity: Activity = {
     id: 'a1',
     schemaVersion: SCHEMA_VERSION,
@@ -140,7 +145,7 @@ function render(type: ActivityType, locale: Locale = 'es', theme: ThemeId = 'def
     title: { es: 'Título', en: 'Title' },
     locales: ['es', 'en'],
     theme,
-    content: contents[type],
+    content,
     createdAt: '2026-01-01T00:00:00.000Z',
     updatedAt: '2026-01-01T00:00:00.000Z',
   }
@@ -205,5 +210,75 @@ describe('players', () => {
   it('word search and crossword keep their live regions', async () => {
     expect(await render('word-search')).toMatch(/role="status"[^>]*>\s*Encontradas: 0 de 1/)
     expect(count(await render('crossword'), 'role="status"')).toBe(1)
+  })
+
+  describe('image descriptions', () => {
+    const IMAGE = 'data:image/png;base64,AAAA'
+    const imageAlt = { es: 'Un perro café', en: 'A brown dog' }
+    /** The contents of the first screen, with an image on the first item of each type. */
+    const withImage = (described: boolean) => {
+      const extra = described ? { image: IMAGE, imageAlt } : { image: IMAGE }
+      const copy = structuredClone(contents)
+      Object.assign(copy['multiple-choice'].questions[0], extra)
+      Object.assign(copy['true-false'].statements[0], extra)
+      Object.assign(copy.matching.pairs[0], extra)
+      Object.assign(copy.grouping.groups[0].items[0], extra)
+      for (const pair of copy.memory.pairs) Object.assign(pair.first, extra)
+      return copy
+    }
+    const visible = ['multiple-choice', 'true-false', 'matching', 'grouping'] as const
+
+    it.each(visible)('%s reads the description, in the language played', async (type) => {
+      const content = withImage(true)[type]
+      const es = await render(type, 'es', 'default', content)
+      expect(es).toContain('alt="Un perro café"')
+      expect(es).not.toContain('A brown dog')
+      const en = await render(type, 'en', 'default', content)
+      expect(en).toContain('alt="A brown dog"')
+      expect(en).not.toContain('Un perro café')
+    })
+
+    it.each(visible)('%s falls back to the description in another language', async (type) => {
+      const content = withImage(true)[type]
+      const html = await render(
+        type,
+        'en',
+        'default',
+        JSON.parse(JSON.stringify(content).replaceAll(',"en":"A brown dog"', '')) as typeof content,
+      )
+      expect(html).toContain('alt="Un perro café"')
+    })
+
+    it.each(visible)('%s keeps an empty alt when there is no description', async (type) => {
+      const html = await render(type, 'es', 'default', withImage(false)[type])
+      expect(count(html, '<img')).toBe(1)
+      expect(html).toMatch(/<img[^>]* alt=""/)
+    })
+
+    it.each(visible)('%s treats an empty description as none', async (type) => {
+      const content = JSON.parse(
+        JSON.stringify(withImage(true)[type])
+          .replaceAll('Un perro café', '')
+          .replaceAll('A brown dog', ''),
+      ) as ContentByType[typeof type]
+      expect(await render(type, 'es', 'default', content)).toMatch(/<img[^>]* alt=""/)
+    })
+
+    it.each(visible)('%s never shows a description that has no image', async (type) => {
+      const content = JSON.parse(
+        JSON.stringify(withImage(true)[type]).replaceAll(`"image":"${IMAGE}",`, ''),
+      ) as ContentByType[typeof type]
+      const html = await render(type, 'es', 'default', content)
+      expect(html).not.toContain('<img')
+      expect(html).not.toContain('Un perro café')
+    })
+
+    it('memory says nothing about a card that is face down', async () => {
+      const html = await render('memory', 'es', 'default', withImage(true).memory)
+      expect(count(html, 'Carta ')).toBe(4)
+      expect(html).not.toContain('<img')
+      expect(html).not.toContain('Un perro café')
+      expect(html).not.toContain('Sol')
+    })
   })
 })

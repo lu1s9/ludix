@@ -1,21 +1,32 @@
 <script setup lang="ts">
 // The image of a question, a card or an item. Four states: empty (pick a file
 // or drop one here), adjusting (the file is being made smaller), with image
-// (change or remove) and error (the file could not be read).
-import { ref } from 'vue'
+// (change or remove) and error (the file could not be read). With an image,
+// an optional field takes its description (the alternative text when playing).
+import { computed, ref, useId } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { compressImage } from '@/core/images'
+import type { Locale, LocalizedText } from '@/core/types'
 import {
   dangerButtonClass,
+  fieldLabelClass,
   iconAttrs,
   linkButtonClass,
   noticeIconPath,
   secondaryButtonClass,
 } from './editorStyles'
+import LocalizedInput from './LocalizedInput.vue'
+
+/** Most characters of a description: what a screen reader says in one breath. */
+const ALT_MAX = 120
 
 /** The image as a data URI, or undefined when there is none. */
 const image = defineModel<string | undefined>({ required: true })
+/** What the image shows, per language. Undefined when nothing has been written. */
+const alt = defineModel<LocalizedText | undefined>('alt')
 defineProps<{
+  /** Language the description is being written in. */
+  locale: Locale
   /**
    * A 64 px thumbnail at the start of a row, with the fields of the row (the
    * default slot) next to it. Without it, a wide area on its own line.
@@ -31,8 +42,18 @@ const failedName = ref<string>()
 const adjusting = ref(false)
 /** A file is being dragged over the field. */
 const dragging = ref(false)
-/** Compact only: the Change / Remove actions are open under the thumbnail. */
+/** Compact only: the Change / Remove actions and the description are open under the row. */
 const actionsOpen = ref(false)
+const altId = useId()
+
+/** An activity with no description keeps no trace of the field: empty or blank texts are not stored. */
+const description = computed<LocalizedText>({
+  get: () => alt.value ?? {},
+  set: (next) => {
+    const written = Object.entries(next).filter(([, text]) => text.trim())
+    alt.value = written.length ? Object.fromEntries(written) : undefined
+  },
+})
 
 async function read(file: File | undefined) {
   if (!file || adjusting.value) return
@@ -40,6 +61,8 @@ async function read(file: File | undefined) {
   adjusting.value = true
   try {
     image.value = await compressImage(file)
+    // The description was of the image this one replaces.
+    alt.value = undefined
     actionsOpen.value = false
   } catch {
     // The same file would fail again: no retry, the message asks for another one.
@@ -71,6 +94,8 @@ function dragLeave(event: DragEvent) {
 
 function remove() {
   image.value = undefined
+  // A description is never kept without its image.
+  alt.value = undefined
   actionsOpen.value = false
 }
 
@@ -200,5 +225,18 @@ const ADJUSTING_ICON = 'M12 3a9 9 0 1 0 9 9'
         <span class="font-normal text-ink-muted">{{ t('image.dropHint') }}</span>
       </button>
     </template>
+
+    <!-- Optional, and never in the way: in a row it opens with Change / Remove. -->
+    <div v-if="image && !adjusting && (!compact || actionsOpen)" class="mt-2 max-w-md">
+      <label :for="altId" :class="fieldLabelClass">{{ t('image.alt') }}</label>
+      <p class="text-[13px] text-ink-muted">{{ t('image.altHint') }}</p>
+      <LocalizedInput
+        :id="altId"
+        v-model="description"
+        :locale="locale"
+        :max="ALT_MAX"
+        class="mt-1"
+      />
+    </div>
   </div>
 </template>

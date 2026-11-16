@@ -39,6 +39,8 @@ const items = computed(() =>
         groupId: group.id,
         text: resolveText(item.text, props.locale),
         image: item.image,
+        /** The description of the image, or nothing: the image is then decorative. */
+        imageAlt: resolveText(item.imageAlt ?? {}, props.locale),
       })),
   ),
 )
@@ -180,7 +182,13 @@ function dragStyle(itemId: string) {
             @pointerup="onPointerUp"
             @pointercancel="drag = undefined"
           >
-            <img v-if="item.image" class="gp-image" :src="item.image" alt="" draggable="false" />
+            <img
+              v-if="item.image"
+              class="gp-image"
+              :src="item.image"
+              :alt="item.imageAlt"
+              draggable="false"
+            />
             <span v-if="item.text">{{ item.text }}</span>
             <svg v-if="checked" class="ap-icon" viewBox="0 0 24 24" aria-hidden="true">
               <path

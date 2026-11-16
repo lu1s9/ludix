@@ -23,6 +23,8 @@ const pairs = computed(() =>
       id: pair.id,
       prompt: resolveText(pair.prompt, props.locale),
       image: pair.image,
+      /** The description of the image, or nothing: the image is then decorative. */
+      imageAlt: resolveText(pair.imageAlt ?? {}, props.locale),
       match: resolveText(pair.match, props.locale),
     })),
 )
@@ -110,7 +112,7 @@ function select(side: 'left' | 'right', id: string) {
             :aria-pressed="selectedLeft === pair.id"
             @click="select('left', pair.id)"
           >
-            <img v-if="pair.image" class="mt-image" :src="pair.image" alt="" />
+            <img v-if="pair.image" class="mt-image" :src="pair.image" :alt="pair.imageAlt" />
             <span
               v-if="
                 pair.prompt || matchedLeft.includes(pair.id) || (wrong && selectedLeft === pair.id)

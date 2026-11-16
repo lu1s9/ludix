@@ -212,7 +212,9 @@
     "adjusting": "Adjusting image…",
     "change": "Change",
     "remove": "Remove",
-    "options": "Image: change or remove",
+    "options": "Image: change, remove or describe",
+    "alt": "Image description",
+    "altHint": "Optional. Say what the image shows: people using a screen reader hear it.",
     "chooseOther": "Choose another file",
     "error": "Couldn't read “{name}”. Try a JPG or PNG."
   },

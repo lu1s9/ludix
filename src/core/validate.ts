@@ -26,6 +26,9 @@ const perLocale = <T extends v.GenericSchema>(schema: T) =>
   v.strictObject(Object.fromEntries(LOCALES.map((locale) => [locale, v.optional(schema)])))
 
 const LocalizedText = perLocale(v.string())
+// The description of an image. Declared next to every `image`, so it is kept:
+// keys a schema does not name are dropped.
+const ImageAlt = v.optional(LocalizedText)
 
 const MultipleChoiceContent = v.object({
   questions: v.array(
@@ -33,6 +36,7 @@ const MultipleChoiceContent = v.object({
       id: Id,
       prompt: LocalizedText,
       image: Image,
+      imageAlt: ImageAlt,
       options: v.pipe(
         v.array(v.object({ id: Id, text: LocalizedText, correct: v.boolean() })),
         v.minLength(2, 'A question needs at least two options'),
@@ -43,15 +47,31 @@ const MultipleChoiceContent = v.object({
 })
 
 const TrueFalseContent = v.object({
-  statements: v.array(v.object({ id: Id, text: LocalizedText, image: Image, answer: v.boolean() })),
+  statements: v.array(
+    v.object({
+      id: Id,
+      text: LocalizedText,
+      image: Image,
+      imageAlt: ImageAlt,
+      answer: v.boolean(),
+    }),
+  ),
   shuffle: v.boolean(),
 })
 
 const MatchingContent = v.object({
-  pairs: v.array(v.object({ id: Id, prompt: LocalizedText, image: Image, match: LocalizedText })),
+  pairs: v.array(
+    v.object({
+      id: Id,
+      prompt: LocalizedText,
+      image: Image,
+      imageAlt: ImageAlt,
+      match: LocalizedText,
+    }),
+  ),
 })
 
-const CardFace = v.object({ text: LocalizedText, image: Image })
+const CardFace = v.object({ text: LocalizedText, image: Image, imageAlt: ImageAlt })
 
 const MemoryContent = v.object({
   pairs: v.array(v.object({ id: Id, first: CardFace, second: CardFace })),
@@ -62,7 +82,7 @@ const GroupingContent = v.object({
     v.object({
       id: Id,
       name: LocalizedText,
-      items: v.array(v.object({ id: Id, text: LocalizedText, image: Image })),
+      items: v.array(v.object({ id: Id, text: LocalizedText, image: Image, imageAlt: ImageAlt })),
     }),
   ),
 })

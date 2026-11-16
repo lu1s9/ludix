@@ -26,6 +26,9 @@ const cards = computed(() =>
           pairId: pair.id,
           text: resolveText(face.text, props.locale),
           image: face.image,
+          /** The description of the image; without one, the text of the card as before. */
+          imageAlt:
+            resolveText(face.imageAlt ?? {}, props.locale) || resolveText(face.text, props.locale),
         }),
       ),
     ),
@@ -102,7 +105,7 @@ function flip(card: { key: string; pairId: string }) {
             >
               <path d="M5 12l5 5 9-10" />
             </svg>
-            <img v-if="card.image" class="mm-image" :src="card.image" :alt="card.text" />
+            <img v-if="card.image" class="mm-image" :src="card.image" :alt="card.imageAlt" />
             <span v-if="card.text" class="mm-text">{{ card.text }}</span>
           </template>
           <span v-else class="mm-back" aria-hidden="true">?</span>

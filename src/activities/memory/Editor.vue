@@ -56,7 +56,13 @@ const bulk = useBulkImages({
           <label :for="`${side}-${pair.id}`" :class="fieldLabelClass">
             {{ t(`memory.${side}`) }}
           </label>
-          <ImagePicker v-model="pair[side].image" compact class="mt-1">
+          <ImagePicker
+            v-model="pair[side].image"
+            v-model:alt="pair[side].imageAlt"
+            :locale="locale"
+            compact
+            class="mt-1"
+          >
             <!-- Only the first card is needed: an empty second one is a copy of it. -->
             <LocalizedInput
               :id="`${side}-${pair.id}`"

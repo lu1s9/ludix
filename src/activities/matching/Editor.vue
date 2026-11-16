@@ -64,7 +64,13 @@ function reasons(pair: Pair): string[] {
           <label :for="`prompt-${pair.id}`" :class="fieldLabelClass">
             {{ t('matching.prompt') }}
           </label>
-          <ImagePicker v-model="pair.image" compact class="mt-1">
+          <ImagePicker
+            v-model="pair.image"
+            v-model:alt="pair.imageAlt"
+            :locale="locale"
+            compact
+            class="mt-1"
+          >
             <!-- An incomplete block says what it lacks below; the field does not repeat it. -->
             <LocalizedInput
               :id="`prompt-${pair.id}`"

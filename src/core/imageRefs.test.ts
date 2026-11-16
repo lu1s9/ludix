@@ -44,6 +44,16 @@ describe('mapImages', () => {
     expect(result).toEqual({ items: [{ image: 'a!' }, { image: 'a!' }, { image: 'b!' }] })
   })
 
+  it('rewrites the image and leaves its description untouched', async () => {
+    const imageAlt = { es: 'data:image/png;base64,aaaa', en: 'a' }
+    const input = {
+      pairs: [{ first: { text: {}, image: 'a', imageAlt }, second: { text: {}, imageAlt } }],
+    }
+    expect(await mapImages(input, upper)).toEqual({
+      pairs: [{ first: { text: {}, image: 'A', imageAlt }, second: { text: {}, imageAlt } }],
+    })
+  })
+
   it('rejects when a conversion fails, instead of dropping the image', async () => {
     await expect(
       mapImages({ image: 'a' }, async () => {
@@ -77,5 +87,21 @@ describe('keepImages', () => {
       items: [{ image: 'data:image/jpeg;base64,AAAA' }, { image: '' }, { text: 'x' }],
     })
     expect(input.items[1].image).toBe('https://example.org/a.jpg')
+  })
+
+  it('keeps the description of every image, kept or emptied', () => {
+    const imageAlt = { es: 'https://example.org/a.jpg', en: 'A dog' }
+    const input = {
+      items: [
+        { image: 'data:image/jpeg;base64,AAAA', imageAlt },
+        { image: 'https://example.org/a.jpg', imageAlt },
+      ],
+    }
+    expect(keepImages(input, isDataImage)).toEqual({
+      items: [
+        { image: 'data:image/jpeg;base64,AAAA', imageAlt },
+        { image: '', imageAlt },
+      ],
+    })
   })
 })

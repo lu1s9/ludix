@@ -37,6 +37,27 @@ describe('buildActivityHtml', () => {
     expect(embeddedActivity(buildActivityHtml(input, player))).toEqual(input)
   })
 
+  it('embeds the description of an image along with the image', () => {
+    const input = activity({
+      type: 'true-false',
+      content: {
+        shuffle: false,
+        statements: [
+          {
+            id: 's1',
+            text: { en: 'A dog' },
+            image: 'data:image/png;base64,AAAA',
+            imageAlt: { en: 'A brown dog & its "ball" </script>' },
+            answer: true,
+          },
+        ],
+      },
+    })
+    const html = buildActivityHtml(input, player)
+    expect(html.match(/<\/script>/g)).toHaveLength(2)
+    expect(embeddedActivity(html)).toStrictEqual(input)
+  })
+
   it('sets the page language and title from the activity', () => {
     const html = buildActivityHtml(activity(), player)
     expect(html).toContain('<html lang="en">')

@@ -156,7 +156,12 @@ const letter = (position: number) => String.fromCharCode(65 + position)
       </div>
       <fieldset class="mc-question">
         <legend class="mc-prompt">{{ resolveText(question.prompt, locale) }}</legend>
-        <img v-if="question.image" class="ap-image" :src="question.image" alt="" />
+        <img
+          v-if="question.image"
+          class="ap-image"
+          :src="question.image"
+          :alt="resolveText(question.imageAlt ?? {}, locale)"
+        />
         <p class="ap-hint">{{ allowsMany ? strings.chooseMany : strings.chooseOne }}</p>
 
         <label

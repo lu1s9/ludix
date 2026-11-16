@@ -37,7 +37,12 @@ const limits = LIMITS['true-false']
           :placeholder="t('trueFalse.placeholder')"
           :aria-label="t('trueFalse.statement', { n: index + 1 })"
         />
-        <ImagePicker v-model="statement.image" class="mt-2" />
+        <ImagePicker
+          v-model="statement.image"
+          v-model:alt="statement.imageAlt"
+          :locale="locale"
+          class="mt-2"
+        />
 
         <div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
           <span :id="`answer-${statement.id}`" :class="fieldLabelClass">

@@ -123,7 +123,12 @@ function next() {
         />
       </div>
       <p class="tf-statement">{{ resolveText(statement.text, locale) }}</p>
-      <img v-if="statement.image" class="ap-image" :src="statement.image" alt="" />
+      <img
+        v-if="statement.image"
+        class="ap-image"
+        :src="statement.image"
+        :alt="resolveText(statement.imageAlt ?? {}, locale)"
+      />
 
       <div class="tf-choices">
         <button

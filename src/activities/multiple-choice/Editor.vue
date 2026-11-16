@@ -47,7 +47,12 @@ const limits = LIMITS['multiple-choice']
           :placeholder="t('multipleChoice.promptPlaceholder')"
           :aria-label="t('multipleChoice.question', { n: index + 1 })"
         />
-        <ImagePicker v-model="question.image" class="mt-2" />
+        <ImagePicker
+          v-model="question.image"
+          v-model:alt="question.imageAlt"
+          :locale="locale"
+          class="mt-2"
+        />
 
         <fieldset class="mt-2">
           <legend :class="fieldLabelClass">{{ t('multipleChoice.optionsLegend') }}</legend>

@@ -212,7 +212,9 @@
     "adjusting": "Ajustando imagen…",
     "change": "Cambiar",
     "remove": "Quitar",
-    "options": "Imagen: cambiar o quitar",
+    "options": "Imagen: cambiar, quitar o describir",
+    "alt": "Descripción de la imagen",
+    "altHint": "Opcional. Di qué se ve en la imagen: la escucha quien usa un lector de pantalla.",
     "chooseOther": "Elegir otro archivo",
     "error": "No se pudo leer «{name}». Prueba con un JPG o PNG."
   },

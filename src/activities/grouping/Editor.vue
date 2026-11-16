@@ -55,7 +55,7 @@ const itemsFull = computed(() => itemCount.value >= limits.items.max)
 
       <ul class="mt-2 space-y-1.5">
         <li v-for="(item, itemIndex) in group.items" :key="item.id">
-          <ImagePicker v-model="item.image" compact>
+          <ImagePicker v-model="item.image" v-model:alt="item.imageAlt" :locale="locale" compact>
             <div class="flex items-start gap-2">
               <LocalizedInput
                 v-model="item.text"

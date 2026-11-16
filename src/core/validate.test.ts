@@ -223,3 +223,97 @@ describe.each(Object.entries(samples))('validateActivity: %s', (type, { valid, i
     expect(validateActivity(multipleChoice({ type, content: 'nope' })).ok).toBe(false)
   })
 })
+
+describe('validateActivity: image descriptions', () => {
+  const IMAGE = 'data:image/png;base64,AAAA'
+  const text = { es: 'Texto', en: 'Text' }
+
+  /** One activity content per type that takes images, with `extra` next to every image. */
+  const described = (extra: Record<string, unknown>) => ({
+    'multiple-choice': {
+      shuffle: false,
+      questions: [
+        {
+          id: 'q1',
+          prompt: text,
+          image: IMAGE,
+          ...extra,
+          options: [
+            { id: 'o1', text, correct: true },
+            { id: 'o2', text, correct: false },
+          ],
+        },
+      ],
+    },
+    'true-false': {
+      shuffle: false,
+      statements: [{ id: 's1', text, image: IMAGE, ...extra, answer: true }],
+    },
+    matching: { pairs: [{ id: 'p1', prompt: text, image: IMAGE, ...extra, match: text }] },
+    memory: {
+      pairs: [
+        {
+          id: 'm1',
+          first: { text, image: IMAGE, ...extra },
+          second: { text, image: IMAGE, ...extra },
+        },
+      ],
+    },
+    grouping: {
+      groups: [{ id: 'g1', name: text, items: [{ id: 'i1', text, image: IMAGE, ...extra }] }],
+    },
+  })
+  const types = Object.keys(described({})) as (keyof ReturnType<typeof described>)[]
+
+  it.each(types)('%s keeps the description of an image', (type) => {
+    const input = multipleChoice({
+      type,
+      content: described({ imageAlt: { es: 'Un perro café', en: 'A brown dog' } })[type],
+    })
+    const result = validateActivity(input)
+    expect(result).toStrictEqual({ ok: true, activity: input })
+    expect(JSON.stringify(result)).toContain('"imageAlt":{"es":"Un perro café","en":"A brown dog"}')
+  })
+
+  it.each(types)('%s keeps a description written in one language only', (type) => {
+    const input = multipleChoice({ type, content: described({ imageAlt: { en: 'A dog' } })[type] })
+    expect(validateActivity(input)).toStrictEqual({ ok: true, activity: input })
+  })
+
+  it.each(types)('%s loads unchanged when it was saved before descriptions existed', (type) => {
+    const input = multipleChoice({ type, content: described({})[type] })
+    const result = validateActivity(input)
+    expect(result).toStrictEqual({ ok: true, activity: input })
+    expect(JSON.stringify(result)).not.toContain('imageAlt')
+  })
+
+  it.each(types)('%s keeps a description whose image is gone', (type) => {
+    const input = multipleChoice({
+      type,
+      content: described({ image: undefined, imageAlt: { es: 'Un perro' } })[type],
+    })
+    expect(issuesOf(input)).toEqual([])
+  })
+
+  it.each(types)('%s rejects a description that is not a text per language', (type) => {
+    for (const imageAlt of ['Un perro', 7, ['Un perro'], null, { es: 7 }, { fr: 'Un chien' }]) {
+      const input = multipleChoice({ type, content: described({ imageAlt })[type] })
+      expect(issuesOf(input)[0]).toMatch(/^content\..*imageAlt/)
+    }
+  })
+
+  it('rejects a description the same way as any other text', () => {
+    const wrong = (extra: Record<string, unknown>) =>
+      issuesOf(
+        multipleChoice({
+          type: 'true-false',
+          content: {
+            shuffle: false,
+            statements: [{ id: 's1', text, answer: true, ...extra }],
+          },
+        }),
+      ).map((issue) => issue.replace(/^[^:]*: /, ''))
+    expect(wrong({ imageAlt: 'x' })).toEqual(wrong({ text: 'x' }))
+    expect(wrong({ imageAlt: { fr: 'x' } })).toEqual(wrong({ text: { fr: 'x' } }))
+  })
+})

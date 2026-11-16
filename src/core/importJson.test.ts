@@ -61,6 +61,55 @@ describe('importActivityJson', () => {
     })
   })
 
+  it('keeps the description of an image, also when the image itself is removed', () => {
+    const original = sample()
+    Object.assign(original.content.statements[0], {
+      image: 'data:image/jpeg;base64,AAAA',
+      imageAlt: { es: 'El sol al amanecer', en: 'The sun at dawn' },
+    })
+    original.content.statements.push({
+      id: 's2',
+      text: { es: 'Otra' },
+      answer: false,
+      image: 'https://tracker.example/pixel.jpg',
+      imageAlt: { es: 'https://tracker.example/pixel.jpg' },
+    })
+    const result = importActivityJson(JSON.stringify(original), NOW)
+    expect(result.ok && result.activity.content).toStrictEqual({
+      shuffle: false,
+      statements: [
+        {
+          id: 's1',
+          text: { es: 'El sol es una estrella' },
+          answer: true,
+          image: 'data:image/jpeg;base64,AAAA',
+          imageAlt: { es: 'El sol al amanecer', en: 'The sun at dawn' },
+        },
+        {
+          id: 's2',
+          text: { es: 'Otra' },
+          answer: false,
+          image: '',
+          imageAlt: { es: 'https://tracker.example/pixel.jpg' },
+        },
+      ],
+    })
+  })
+
+  it('reads a file exported before descriptions existed without adding anything', () => {
+    const original = sample()
+    Object.assign(original.content.statements[0], { image: 'data:image/jpeg;base64,AAAA' })
+    const result = importActivityJson(JSON.stringify(original), NOW)
+    expect(result.ok && result.activity.content).toStrictEqual(original.content)
+    expect(JSON.stringify(result)).not.toContain('imageAlt')
+  })
+
+  it('rejects a file whose image description is not a text per language', () => {
+    const original = sample()
+    Object.assign(original.content.statements[0], { imageAlt: 'El sol' })
+    expect(importActivityJson(JSON.stringify(original), NOW)).toEqual({ ok: false })
+  })
+
   it.each(['', 'not json', '[]', '{}', 'null', '{"type":"true-false"}'])('rejects %j', (text) => {
     expect(importActivityJson(text, NOW)).toEqual({ ok: false })
   })

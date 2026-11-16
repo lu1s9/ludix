@@ -31,12 +31,19 @@ export const SCHEMA_VERSION = 2
 
 export type LocalizedText = Partial<Record<Locale, string>>
 
+/**
+ * What an image shows, for someone who cannot see it: the players use it as
+ * the alternative text. Optional everywhere, and only used next to an `image`.
+ */
+export type ImageAlt = LocalizedText
+
 export interface MultipleChoiceContent {
   questions: {
     id: string
     prompt: LocalizedText
     /** URL or data URI. */
     image?: string
+    imageAlt?: ImageAlt
     options: { id: string; text: LocalizedText; correct: boolean }[]
   }[]
   shuffle: boolean
@@ -48,6 +55,7 @@ export interface TrueFalseContent {
     text: LocalizedText
     /** URL or data URI. */
     image?: string
+    imageAlt?: ImageAlt
     answer: boolean
   }[]
   shuffle: boolean
@@ -59,6 +67,7 @@ export interface MatchingContent {
     id: string
     prompt: LocalizedText
     image?: string
+    imageAlt?: ImageAlt
     match: LocalizedText
   }[]
 }
@@ -66,6 +75,7 @@ export interface MatchingContent {
 export interface CardFace {
   text: LocalizedText
   image?: string
+  imageAlt?: ImageAlt
 }
 
 export interface MemoryContent {
@@ -77,7 +87,7 @@ export interface GroupingContent {
   groups: {
     id: string
     name: LocalizedText
-    items: { id: string; text: LocalizedText; image?: string }[]
+    items: { id: string; text: LocalizedText; image?: string; imageAlt?: ImageAlt }[]
   }[]
 }
 
