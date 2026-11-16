@@ -1,18 +1,35 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 import BlockList from '@/components/BlockList.vue'
+import BulkImageDrop from '@/components/BulkImageDrop.vue'
 import { fieldLabelClass, fieldNoteClass } from '@/components/editorStyles'
 import ImagePicker from '@/components/ImagePicker.vue'
 import LocalizedInput from '@/components/LocalizedInput.vue'
+import { useBulkImages } from '@/composables/useBulkImages'
+import { isMemoryPairBlank } from '@/core/incomplete'
 import { LIMITS } from '@/core/limits'
 import type { Locale, MemoryContent } from '@/core/types'
 import { createPair } from './defaults'
 
 const content = defineModel<MemoryContent>({ required: true })
-defineProps<{ locale: Locale }>()
+const props = defineProps<{ locale: Locale }>()
 
 const { t } = useI18n()
 const limits = LIMITS.memory
+
+// Many images at once: each one is the first card of a new pair, and the name
+// of its file the text of the second card, in the language being written.
+const bulk = useBulkImages({
+  list: () => content.value.pairs,
+  isBlank: isMemoryPairBlank,
+  max: limits.items.max,
+  create(image, text) {
+    const pair = createPair()
+    pair.first.image = image
+    if (text) pair.second.text = { [props.locale]: text }
+    return pair
+  },
+})
 </script>
 
 <template>
@@ -25,11 +42,13 @@ const limits = LIMITS.memory
     :limit="{ max: limits.items.max, unit: t('limits.units.pairs') }"
     labelled
     thumbnails
+    :fresh="{ ids: bulk.addedIds.value, label: t('bulk.new') }"
     @add="content.pairs.push(createPair())"
     @remove="content.pairs.splice($event, 1)"
   >
     <template #hint>
       <p class="mt-2 text-sm text-ink-muted">{{ t('memory.hint') }}</p>
+      <BulkImageDrop :bulk="bulk" type="memory" :unit="t('limits.units.pairs')" class="mt-3" />
     </template>
     <template #default="{ item: pair, incomplete }">
       <div class="flex flex-wrap gap-3">

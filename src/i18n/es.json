@@ -216,6 +216,49 @@
     "chooseOther": "Elegir otro archivo",
     "error": "No se pudo leer «{name}». Prueba con un JPG o PNG."
   },
+  "bulk": {
+    "title": "Agregar varias imágenes",
+    "drop": "Arrastra aquí varias imágenes",
+    "eachIsPair": "Cada imagen se convierte en una pareja.",
+    "choose": "Elegir varias imágenes",
+    "pasteHint": "También puedes pegarlas (Ctrl + V). En el celular, elige varias de tu galería.",
+    "useFilename": "Usar el nombre de cada archivo como texto de la segunda carta",
+    "useFilenameMatching": "Usar el nombre de cada archivo como texto de su pareja",
+    "useFilenameExample": "(«vaca.jpg» → «vaca»)",
+    "adding": "Agregando imágenes…",
+    "addingHint": "Se ajustan solas para que la actividad pese poco.",
+    "progress": "Ajustando imágenes… {done} de {total}",
+    "keepEditing": "Puedes seguir editando",
+    "status": {
+      "waiting": "En espera",
+      "adjusting": "Ajustando…",
+      "added": "Agregada",
+      "unreadable": "No se pudo leer",
+      "limit": "No cupo"
+    },
+    "added": "Se agregó 1 pareja. | Se agregaron {n} parejas.",
+    "review": {
+      "memory": "Revisa los textos de la segunda carta.",
+      "matching": "Revisa el texto de cada pareja."
+    },
+    "sameCards": "Si prefieres dos cartas iguales, borra el texto de la carta 2.",
+    "none": "No se agregó ninguna imagen.",
+    "partial": "Se agregó {added} de {total} imágenes. | Se agregaron {added} de {total} imágenes.",
+    "partialOver": {
+      "memory": "Se agregó {added} de {total} imágenes: el memorama admite hasta {max} parejas. | Se agregaron {added} de {total} imágenes: el memorama admite hasta {max} parejas.",
+      "matching": "Se agregó {added} de {total} imágenes: la actividad de relacionar admite hasta {max} parejas. | Se agregaron {added} de {total} imágenes: la actividad de relacionar admite hasta {max} parejas."
+    },
+    "leftOut": "No se agregó: | No se agregaron:",
+    "reason": {
+      "limit": "{name}: no cupo.",
+      "unreadable": "{name}: no se pudo leer. Prueba con un JPG o PNG."
+    },
+    "dismiss": "Entendido",
+    "new": "Nueva",
+    "dropHere": "Suelta para agregar 1 imagen | Suelta para agregar {n} imágenes",
+    "dropHereAny": "Suelta para agregar las imágenes",
+    "dropHereSub": "Cada imagen será una pareja nueva"
+  },
   "fields": {
     "counter": "{count} de {max} caracteres"
   },

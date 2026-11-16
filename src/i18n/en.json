@@ -216,6 +216,49 @@
     "chooseOther": "Choose another file",
     "error": "Couldn't read “{name}”. Try a JPG or PNG."
   },
+  "bulk": {
+    "title": "Add several images",
+    "drop": "Drag several images here",
+    "eachIsPair": "Each image becomes a pair.",
+    "choose": "Choose several images",
+    "pasteHint": "You can also paste them (Ctrl + V). On a phone, choose several from your gallery.",
+    "useFilename": "Use each file name as the second card's text",
+    "useFilenameMatching": "Use each file name as the text of its match",
+    "useFilenameExample": "(“cow.jpg” → “cow”)",
+    "adding": "Adding images…",
+    "addingHint": "They are made smaller by themselves, so the activity stays light.",
+    "progress": "Adjusting images… {done} of {total}",
+    "keepEditing": "You can keep editing",
+    "status": {
+      "waiting": "Waiting",
+      "adjusting": "Adjusting…",
+      "added": "Added",
+      "unreadable": "Couldn't be read",
+      "limit": "Didn't fit"
+    },
+    "added": "1 pair was added. | {n} pairs were added.",
+    "review": {
+      "memory": "Check the texts of the second card.",
+      "matching": "Check the text of each match."
+    },
+    "sameCards": "If you prefer two identical cards, delete the text of card 2.",
+    "none": "No image was added.",
+    "partial": "{added} of {total} images was added. | {added} of {total} images were added.",
+    "partialOver": {
+      "memory": "{added} of {total} images was added: a memory game holds up to {max} pairs. | {added} of {total} images were added: a memory game holds up to {max} pairs.",
+      "matching": "{added} of {total} images was added: a matching activity holds up to {max} pairs. | {added} of {total} images were added: a matching activity holds up to {max} pairs."
+    },
+    "leftOut": "Not added: | Not added:",
+    "reason": {
+      "limit": "{name}: didn't fit.",
+      "unreadable": "{name}: couldn't be read. Try a JPG or PNG."
+    },
+    "dismiss": "Got it",
+    "new": "New",
+    "dropHere": "Drop to add 1 image | Drop to add {n} images",
+    "dropHereAny": "Drop to add the images",
+    "dropHereSub": "Each image will be a new pair"
+  },
   "fields": {
     "counter": "{count} of {max} characters"
   },

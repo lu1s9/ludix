@@ -65,6 +65,8 @@ const props = defineProps<{
     /** Replaces "Maximum" when the list is full. */
     fullLabel?: string
   }
+  /** Blocks just added in bulk, marked with a green border and this label until it is dismissed. */
+  fresh?: { ids: string[]; label: string }
 }>()
 
 defineEmits<{ add: []; remove: [index: number] }>()
@@ -92,6 +94,7 @@ const importId = useId()
 const count = computed(() => props.limit?.count ?? props.items.length)
 const isFull = computed(() => props.limit !== undefined && count.value >= props.limit.max)
 const incompleteIds = computed(() => incomplete?.value ?? [])
+const freshIds = computed(() => props.fresh?.ids ?? [])
 </script>
 
 <template>
@@ -166,8 +169,24 @@ const incompleteIds = computed(() => incomplete?.value ?? [])
             role="group"
             :aria-label="itemLabel?.(index + 1)"
             class="rounded-row border bg-white py-3.5 pr-3.5 pl-4"
-            :class="incompleteIds.includes(item.id) ? 'border-warn-line' : 'border-line'"
+            :class="
+              incompleteIds.includes(item.id)
+                ? 'border-warn-line'
+                : freshIds.includes(item.id)
+                  ? 'border-[#15803d] shadow-[0_0_0_1px_#15803d]'
+                  : 'border-line'
+            "
           >
+            <!-- Never the colour alone: a new block also says so. -->
+            <p
+              v-if="freshIds.includes(item.id)"
+              class="mr-1.5 mb-2 inline-flex items-center gap-1.5 rounded-full bg-[#dcfce7] px-2.5 py-1 text-xs font-bold text-[#14532d]"
+            >
+              <svg v-bind="iconAttrs" stroke-width="3" class="size-3.5 flex-none">
+                <path d="M5 12.5l4.5 4.5L19 7.5" />
+              </svg>
+              {{ fresh?.label }}
+            </p>
             <p
               v-if="incompleteIds.includes(item.id)"
               class="mb-2 inline-flex items-center gap-1.5 rounded-full bg-warn-soft px-2.5 py-1 text-xs font-bold text-warn"
