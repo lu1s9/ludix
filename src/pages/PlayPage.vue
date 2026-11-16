@@ -93,17 +93,15 @@ onMounted(() => open(loader.run()))
 
   <div v-else>
     <div v-if="isOwn" class="flex items-center justify-between gap-3">
-      <RouterLink :to="{ name: 'library' }" class="text-sm text-indigo-700 hover:underline">
+      <RouterLink :to="{ name: 'library' }" :class="linkButtonClass">
         ← {{ t('common.backToActivities') }}
       </RouterLink>
-      <RouterLink
-        :to="{ name: 'edit', params: { id: activity.id } }"
-        class="text-sm font-medium text-indigo-700 hover:underline"
-      >
+      <RouterLink :to="{ name: 'edit', params: { id: activity.id } }" :class="linkButtonClass">
         {{ t('common.edit') }}
       </RouterLink>
     </div>
-    <div class="mx-auto mt-4 max-w-2xl overflow-hidden rounded-xl border border-slate-200">
+    <!-- As wide as the player, so its background reaches the card's edges. -->
+    <div class="mx-auto mt-4 max-w-[40rem] overflow-hidden rounded-card border border-line">
       <PlayerShell
         :activity="activity"
         :locale="preferredLocale(activity, locale)"

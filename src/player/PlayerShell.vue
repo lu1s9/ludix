@@ -67,7 +67,8 @@ const strings = computed(() => playerStrings[current.value])
   --player-accent: #4f46e5;
   --player-text: #0f172a;
   --player-muted: #475569;
-  --player-border: #cbd5e1;
+  /* Dark enough to tell a block from the page (3:1), also on the soft fill. */
+  --player-border: #7c8ba1;
   --player-surface: #ffffff;
   --player-correct: #15803d;
   --player-correct-bg: #dcfce7;
@@ -123,7 +124,7 @@ const strings = computed(() => playerStrings[current.value])
   --player-accent: #a5b4fc;
   --player-text: #e2e8f0;
   --player-muted: #94a3b8;
-  --player-border: #334155;
+  --player-border: #64748b;
   --player-surface: #0f172a;
   --player-correct: #4ade80;
   --player-correct-bg: #052e16;
