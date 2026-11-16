@@ -1200,7 +1200,7 @@ y se probó; no es una especificación.
 - Los tipos de actividad tienen cada uno un ícono dibujado sobre un recuadro
   de color propio. Ya no se usan emojis.
 - Sin animaciones ni transiciones en el reproductor.
-- Las capturas de `docs/screenshots/` son anteriores al rediseño y no muestran
+- Las capturas de `docs/screenshots/` (portada, editor e impresión) muestran
   el aspecto actual.
 
 **Límites conocidos**
