@@ -118,11 +118,11 @@ watch(
 const loader = useRequest(async () => {
   const target = await editingStorage()
   // With an account, what a closed tab left in the browser is settled against
-  // the account first; the Editor always opens what the account then holds.
+  // the account first.
   const found = target.pending
     ? await loadWithPending(target.pending, target.storage, props.id)
-    : await target.storage.get(props.id)
-  return { ...target, activity: found }
+    : { activity: await target.storage.get(props.id), unsynced: false }
+  return { ...target, ...found }
 })
 
 async function open(request: Promise<boolean>) {
@@ -142,6 +142,9 @@ async function open(request: Promise<boolean>) {
   // an activity does not count as an edit.
   await nextTick()
   tracking = true
+  // A browser copy the account would not take: it is the latest there is, so
+  // saving starts again right away and its status tells what happens.
+  if (loaded.unsynced) autosave.changed()
 }
 
 onMounted(() => open(loader.run()))

@@ -79,10 +79,14 @@ export function createCloudStorage(client: SupabaseClient, userId: string): Clou
       if (error) throw error
       return readable(client, data?.data)
     },
-    async save(activity) {
+    async save(activity, options) {
       const data = await mapImages(activity, upload)
+      // A save given up on must not write the row later, over a newer one.
+      options?.signal?.throwIfAborted()
       // Columns left out (is_public) keep their value when the row exists.
-      const { error } = await client.from(TABLE).upsert({ id: activity.id, owner_id: userId, data })
+      let request = client.from(TABLE).upsert({ id: activity.id, owner_id: userId, data })
+      if (options?.signal) request = request.abortSignal(options.signal)
+      const { error } = await request
       if (error) throw error
     },
     async remove(id) {

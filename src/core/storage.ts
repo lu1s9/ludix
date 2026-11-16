@@ -10,8 +10,11 @@ export interface ActivityStorage {
   /** All readable activities, most recently updated first. */
   list(): Promise<Activity[]>
   get(id: string): Promise<Activity | undefined>
-  /** Creates the activity, or replaces the one with the same id. */
-  save(activity: Activity): Promise<void>
+  /**
+   * Creates the activity, or replaces the one with the same id. A storage that
+   * goes over the network stops the request when `signal` aborts.
+   */
+  save(activity: Activity, options?: { signal?: AbortSignal }): Promise<void>
   remove(id: string): Promise<void>
 }
 

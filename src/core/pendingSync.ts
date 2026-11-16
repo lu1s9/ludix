@@ -70,14 +70,47 @@ export async function saveUnlessOlder(remote: ActivityStorage, activity: Activit
   if (!existing || existing.updatedAt < activity.updatedAt) await remote.save(activity)
 }
 
+/** How long an upload may take before it counts as failed. */
+export const UPLOAD_TIMEOUT_MS = 30_000
+
+/**
+ * Saves to the account, giving up after `timeoutMs`. A server that accepts
+ * the connection and then goes quiet would otherwise leave the save waiting
+ * for ever, with no failure to retry and the sync lock never released. Giving
+ * up also cancels the request, so it cannot write the row later over a newer one.
+ */
+async function saveWithin(
+  remote: ActivityStorage,
+  activity: Activity,
+  timeoutMs: number,
+): Promise<void> {
+  const controller = new AbortController()
+  let timer: ReturnType<typeof setTimeout> | undefined
+  const limit = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => {
+      controller.abort()
+      reject(new Error('The upload timed out'))
+    }, timeoutMs)
+  })
+  const saving = remote.save(activity, { signal: controller.signal })
+  // The cancelled request settles on its own time; nobody is waiting for it.
+  saving.catch(() => undefined)
+  try {
+    await Promise.race([saving, limit])
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
 /** Uploads a change that is already kept as pending, then clears it. */
 export async function uploadKept(
   pending: ActivityStorage,
   remote: ActivityStorage,
   activity: Activity,
+  { timeoutMs = UPLOAD_TIMEOUT_MS } = {},
 ): Promise<void> {
   await withSyncLock(activity.id, async () => {
-    await remote.save(activity)
+    await saveWithin(remote, activity, timeoutMs)
     await clearIfSame(pending, activity)
   })
 }
@@ -109,22 +142,47 @@ async function syncLeftOver(
   await clearIfSame(pending, kept)
 }
 
+export interface LoadedActivity {
+  activity: Activity | undefined
+  /** `activity` is a browser copy the account does not have yet. */
+  unsynced: boolean
+}
+
 /**
- * The activity to open in the Editor, always as the account has it. A copy a
- * closed tab left in the browser is settled first: uploaded if it is newer,
- * discarded if the account has moved on. While the account cannot be read
- * this rejects and opens nothing, even with a copy in the browser: editing
- * that copy without knowing what the account holds could later put it over
- * newer work done elsewhere. The copy stays and is settled on the next try.
+ * The activity to open in the Editor. A copy a closed tab left in the browser
+ * is settled first: uploaded if it is newer, discarded if the account has
+ * moved on.
+ *
+ * While the account cannot be read this rejects and opens nothing, even with
+ * a copy in the browser: editing that copy without knowing what the account
+ * holds could later put it over newer work done elsewhere. The copy stays and
+ * is settled on the next try.
+ *
+ * When the account can be read but will not take the newer copy, that copy is
+ * what opens, marked `unsynced`: it is known to be the latest, and refusing to
+ * open it would leave the person unable to reach or fix it.
  */
 export async function loadWithPending(
   pending: ActivityStorage,
   remote: ActivityStorage,
   id: string,
-): Promise<Activity | undefined> {
+  { timeoutMs = UPLOAD_TIMEOUT_MS } = {},
+): Promise<LoadedActivity> {
   return withSyncLock(id, async () => {
-    await syncLeftOver(pending, remote, id)
-    return remote.get(id)
+    const kept = await pending.get(id).catch(() => undefined)
+    const existing = await remote.get(id)
+    if (!kept) return { activity: existing, unsynced: false }
+    if (existing && existing.updatedAt >= kept.updatedAt) {
+      await clearIfSame(pending, kept)
+      return { activity: existing, unsynced: false }
+    }
+    try {
+      await saveWithin(remote, kept, timeoutMs)
+    } catch {
+      return { activity: kept, unsynced: true }
+    }
+    await clearIfSame(pending, kept)
+    return { activity: await remote.get(id), unsynced: false }
   })
 }
 

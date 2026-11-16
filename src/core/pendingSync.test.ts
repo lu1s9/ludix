@@ -16,7 +16,7 @@ import type { Activity } from './types'
 let counter = 0
 let device: ActivityStorage
 let pending: ActivityStorage
-let cloud: ActivityStorage & { failing: boolean; saves: Activity[] }
+let cloud: ActivityStorage & { failing: boolean; refusing: boolean; saves: Activity[] }
 
 function activity(overrides: Partial<Activity> = {}): Activity {
   return {
@@ -33,6 +33,8 @@ function fakeCloud(name: string) {
   }
   const fake = {
     failing: false,
+    /** The account answers, but turns down what is saved to it. */
+    refusing: false,
     saves: [] as Activity[],
     async list() {
       check()
@@ -44,6 +46,7 @@ function fakeCloud(name: string) {
     },
     async save(item: Activity) {
       check()
+      if (fake.refusing) throw new Error('refused')
       fake.saves.push(item)
       await inner.save(item)
     },
@@ -133,11 +136,17 @@ describe('loadWithPending', () => {
   it('returns the account copy when nothing is pending', async () => {
     const item = activity()
     await cloud.save(item)
-    expect(await loadWithPending(pending, cloud, item.id)).toEqual(item)
+    expect(await loadWithPending(pending, cloud, item.id)).toEqual({
+      activity: item,
+      unsynced: false,
+    })
   })
 
   it('returns nothing for an unknown activity', async () => {
-    expect(await loadWithPending(pending, cloud, 'missing')).toBeUndefined()
+    expect(await loadWithPending(pending, cloud, 'missing')).toEqual({
+      activity: undefined,
+      unsynced: false,
+    })
   })
 
   it('uploads a left-over copy that is newer, with the date it was written', async () => {
@@ -146,7 +155,10 @@ describe('loadWithPending', () => {
     const edited = { ...old, updatedAt: '2026-01-02T00:00:00.000Z', title: { es: 'Edited' } }
     await pending.save(edited)
 
-    expect(await loadWithPending(pending, cloud, old.id)).toEqual(edited)
+    expect(await loadWithPending(pending, cloud, old.id)).toEqual({
+      activity: edited,
+      unsynced: false,
+    })
     expect(cloud.saves).toEqual([old, edited])
     expect(await cloud.get(old.id)).toEqual(edited)
     expect(await pending.list()).toEqual([])
@@ -158,7 +170,10 @@ describe('loadWithPending', () => {
     const recent = { ...stale, updatedAt: '2026-01-02T00:00:00.000Z', title: { es: 'Recent' } }
     await cloud.save(recent)
 
-    expect(await loadWithPending(pending, cloud, stale.id)).toEqual(recent)
+    expect(await loadWithPending(pending, cloud, stale.id)).toEqual({
+      activity: recent,
+      unsynced: false,
+    })
     expect(cloud.saves).toEqual([recent])
     expect(await cloud.get(stale.id)).toEqual(recent)
     expect(await pending.list()).toEqual([])
@@ -177,15 +192,70 @@ describe('loadWithPending', () => {
 
     // Once the account answers, its newer copy wins and is never written over.
     cloud.failing = false
-    expect(await loadWithPending(pending, cloud, stale.id)).toEqual(recent)
+    expect(await loadWithPending(pending, cloud, stale.id)).toEqual({
+      activity: recent,
+      unsynced: false,
+    })
     expect(cloud.saves).toEqual([recent])
     expect(await cloud.get(stale.id)).toEqual(recent)
     expect(await pending.list()).toEqual([])
   })
 
+  it('opens a newer left-over copy as unsynced when the account will not take it', async () => {
+    const old = activity({ updatedAt: '2026-01-01T00:00:00.000Z' })
+    await cloud.save(old)
+    const edited = { ...old, updatedAt: '2026-01-02T00:00:00.000Z', title: { es: 'Edited' } }
+    await pending.save(edited)
+
+    cloud.refusing = true
+    expect(await loadWithPending(pending, cloud, old.id)).toEqual({
+      activity: edited,
+      unsynced: true,
+    })
+    // Neither copy is lost: the account keeps its own and the browser keeps the newer one.
+    expect(await cloud.get(old.id)).toEqual(old)
+    expect(await pending.get(old.id)).toEqual(edited)
+  })
+
   it('fails when the account cannot be reached and nothing is pending', async () => {
     cloud.failing = true
     await expect(loadWithPending(pending, cloud, 'any')).rejects.toThrow('network')
+  })
+})
+
+describe('an upload that never answers', () => {
+  /** An account whose saves hang, like a server that accepts the connection and goes quiet. */
+  function hanging(inner: ActivityStorage) {
+    const signals: (AbortSignal | undefined)[] = []
+    const remote: ActivityStorage = {
+      ...inner,
+      save: (_item, options) => {
+        signals.push(options?.signal)
+        return new Promise<void>(() => {})
+      },
+    }
+    return { remote, signals }
+  }
+
+  it('gives up after the time limit, cancels the request and keeps the browser copy', async () => {
+    const item = activity()
+    await pending.save(item)
+    const { remote, signals } = hanging(cloud)
+
+    await expect(uploadKept(pending, remote, item, { timeoutMs: 20 })).rejects.toThrow('timed out')
+    expect(signals[0]?.aborted).toBe(true)
+    expect(await pending.get(item.id)).toEqual(item)
+  })
+
+  it('does not hold up the next upload of the same activity', async () => {
+    const item = activity()
+    await pending.save(item)
+    const { remote } = hanging(cloud)
+    await expect(uploadKept(pending, remote, item, { timeoutMs: 20 })).rejects.toThrow()
+
+    await uploadKept(pending, cloud, item, { timeoutMs: 20 })
+    expect(await cloud.get(item.id)).toEqual(item)
+    expect(await pending.list()).toEqual([])
   })
 })
 
