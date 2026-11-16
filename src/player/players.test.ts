@@ -189,6 +189,18 @@ describe('players', () => {
     expect(trueFalse).toContain('El Sol es una estrella.')
   })
 
+  it('multiple choice leaves out the options nobody wrote', async () => {
+    const content = structuredClone(contents['multiple-choice'])
+    content.questions[0].options.splice(1, 0, { id: 'blank', text: {}, correct: false })
+    const html = await render('multiple-choice', 'es', 'default', content)
+    expect(count(html, 'type="radio"')).toBe(2)
+    expect(html).toContain('Marte')
+    expect(html).toContain('Júpiter')
+    // The letters follow what is shown: A and B, with no gap for the hidden one.
+    expect(html).toMatch(/ap-badge[^>]*>\s*(<!--.*?-->)*\s*B/)
+    expect(html).not.toMatch(/ap-badge[^>]*>\s*(<!--.*?-->)*\s*C/)
+  })
+
   it('true or false keeps the progress text next to one segment per statement', async () => {
     const html = await render('true-false')
     expect(html).toContain('1 de 3')

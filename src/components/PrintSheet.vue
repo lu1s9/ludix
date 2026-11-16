@@ -42,7 +42,12 @@ const multipleChoice = computed(() => {
   const content = contentOf('multiple-choice')
   return (
     content && {
-      questions: content.questions.filter((question) => isQuestionPlayable(question, props.locale)),
+      questions: content.questions
+        .filter((question) => isQuestionPlayable(question, props.locale))
+        .map((question) => ({
+          ...question,
+          options: question.options.filter((option) => text(option.text)),
+        })),
     }
   )
 })

@@ -69,9 +69,11 @@ const question = computed(() => {
   )
   if (!found) return undefined
   const order = optionOrder.value[found.id] ?? []
+  // An option nobody wrote is left out, like a question with nothing to ask.
   const options = order
     .map((id) => found.options.find((option) => option.id === id))
     .filter((option) => option !== undefined)
+    .filter((option) => resolveText(option.text, props.locale))
   return { ...found, options }
 })
 

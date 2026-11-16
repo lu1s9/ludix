@@ -658,6 +658,8 @@ no tiene contenido que mostrar: "Esta actividad todavía no tiene contenido."
     menos de dos opciones escritas, se marca como incompleta y dice qué le
     falta ("Escribe al menos dos opciones para que la pregunta aparezca al
     jugar."). No aparece al jugar ni en la hoja impresa.
+  - Una opción sin texto no aparece al jugar ni en la hoja impresa; las letras
+    (A, B, C…) siguen el orden de las que sí se muestran.
   - Mínimo dos opciones (con dos, el botón de quitar se desactiva) y máximo
     seis.
   - Aviso si ninguna está marcada: "Marca al menos una opción como correcta."
@@ -1242,8 +1244,6 @@ De comportamiento:
 
 - Los mínimos por tipo solo se avisan en el Editor: se puede guardar y jugar
   una actividad con menos.
-- En Opción múltiple, una opción sin texto de una pregunta jugable se muestra
-  vacía al jugar.
 - El peso de las imágenes solo se avisa: se puede pasar de los 4 MB
   recomendados.
 - Los textos que llegan desde una hoja de cálculo pueden superar el máximo de
