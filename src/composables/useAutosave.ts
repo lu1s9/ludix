@@ -6,7 +6,8 @@ import { onBeforeUnmount, onMounted, ref, type Ref } from 'vue'
 /**
  * - `saving`: a change is waiting to be saved, or on its way.
  * - `retrying`: the last attempt failed; another one starts in `retryIn` seconds.
- * - `failed`: the automatic retries ran out; only `retry()` or a new change tries again.
+ * - `failed`: the announced retries ran out. It keeps trying in the background,
+ *   and `retry()` or a new change tries again at once.
  * - `offline`: no connection; nothing is attempted until `resume()`.
  */
 export type SaveStatus = 'saved' | 'saving' | 'retrying' | 'failed' | 'offline'
@@ -22,8 +23,10 @@ export interface AutosaveOptions<T> {
   isOnline?: () => boolean
   /** Quiet time after the last change before saving. */
   delay?: number
-  /** Waits before each automatic retry. After the last one, retries are manual. */
+  /** Waits before each announced retry. */
   retryDelays?: readonly number[]
+  /** Wait between the quiet retries that go on after the announced ones. */
+  backgroundRetry?: number
 }
 
 export interface Autosave {
@@ -46,6 +49,7 @@ export interface Autosave {
 
 export const AUTOSAVE_DELAY_MS = 600
 export const RETRY_DELAYS_MS = [2000, 5000, 15000] as const
+export const BACKGROUND_RETRY_MS = 30_000
 
 export function createAutosave<T>(options: AutosaveOptions<T>): Autosave {
   const {
@@ -55,6 +59,7 @@ export function createAutosave<T>(options: AutosaveOptions<T>): Autosave {
     isOnline = () => true,
     delay = AUTOSAVE_DELAY_MS,
     retryDelays = RETRY_DELAYS_MS,
+    backgroundRetry = BACKGROUND_RETRY_MS,
   } = options
 
   const status = ref<SaveStatus>('saved')
@@ -71,12 +76,15 @@ export function createAutosave<T>(options: AutosaveOptions<T>): Autosave {
   let disposed = false
   let quietTimer: ReturnType<typeof setTimeout> | undefined
   let retryTimer: ReturnType<typeof setTimeout> | undefined
+  /** Counts down the seconds shown while `retrying`. */
+  let countdown: ReturnType<typeof setInterval> | undefined
   /** The browser copies being written, one after another so the newest lands last. */
   let keeping: Promise<void> = Promise.resolve()
 
   function clearTimers() {
     clearTimeout(quietTimer)
     clearTimeout(retryTimer)
+    clearInterval(countdown)
     quietTimer = undefined
     retryTimer = undefined
   }
@@ -92,7 +100,11 @@ export function createAutosave<T>(options: AutosaveOptions<T>): Autosave {
     quietTimer = setTimeout(attempt, delay)
   }
 
-  async function attempt() {
+  /**
+   * `quiet`: a background retry. The "could not save" notice stays as it is
+   * instead of flashing "saving" (and being read aloud again) on every try.
+   */
+  async function attempt(quiet = false) {
     clearTimers()
     // Always the state as it is now, never the one of the attempt that failed.
     const value = snapshot()
@@ -110,7 +122,7 @@ export function createAutosave<T>(options: AutosaveOptions<T>): Autosave {
     running = true
     queued = false
     const saving = version
-    if (status.value !== 'offline' || isOnline()) status.value = 'saving'
+    if (!quiet && (status.value !== 'offline' || isOnline())) status.value = 'saving'
 
     let outcome: 'saved' | 'failed' | 'offline'
     try {
@@ -140,7 +152,7 @@ export function createAutosave<T>(options: AutosaveOptions<T>): Autosave {
     // From here on something is still unsaved: this attempt failed, or it
     // saved a state that has changed since.
     if (queued || (outcome === 'saved' && !quietTimer)) {
-      void attempt()
+      void attempt(quiet && outcome !== 'saved')
       return
     }
     // A newer change is waiting for its quiet time and will save by itself.
@@ -150,12 +162,23 @@ export function createAutosave<T>(options: AutosaveOptions<T>): Autosave {
       return
     }
     const wait = retryDelays[failures - 1]
-    if (wait === undefined || disposed) {
+    if (disposed) {
       status.value = 'failed'
+      return
+    }
+    if (wait === undefined) {
+      // The browser does not always say when the connection is back (another
+      // network may be up, or it never noticed the drop), so waiting for that
+      // alone could leave the changes unsaved for good.
+      status.value = 'failed'
+      retryTimer = setTimeout(() => attempt(true), backgroundRetry)
       return
     }
     status.value = 'retrying'
     retryIn.value = Math.round(wait / 1000)
+    countdown = setInterval(() => {
+      if (retryIn.value > 1) retryIn.value--
+    }, 1000)
     retryTimer = setTimeout(attempt, wait)
   }
 

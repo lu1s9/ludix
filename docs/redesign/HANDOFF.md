@@ -143,7 +143,7 @@ Sugerencia: un componente `TypeIcon` con un mapa `type → { bg, fg, paths }`, c
 - **Botones que envían:** el texto cambia ("Enviando…") y quedan inactivos.
 - **Guardado automático:**
   - Secuencia de estados: `Guardando…` → `✓ Guardado` → (si falla) `No se pudo guardar · reintentando en 5 s` → tras 3 intentos, `No se pudo guardar [Reintentar]`.
-  - Reintenta solo a los **2 s, 5 s y 15 s**; después, solo manual.
+  - Reintenta solo a los **2 s, 5 s y 15 s**; después queda el botón manual y, sin cambiar el aviso, un reintento cada 30 s (cambio del 2026-11-16: el navegador no siempre avisa que volvió la conexión).
   - Con cuenta, cada cambio se guarda primero en el navegador y después se sube.
   - Si hay cambios sin subir, aviso del navegador al cerrar la pestaña (`beforeunload`).
   - Sin conexión: "Sin conexión. Se guarda en este dispositivo y se sube cuando vuelva el internet." Al volver (`online`), se reintenta solo.

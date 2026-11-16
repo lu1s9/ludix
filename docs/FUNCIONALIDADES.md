@@ -1059,9 +1059,11 @@ cuenta. Así un fallo al subir no pierde nada.
 
 **Reintentos al guardar.** Si un guardado falla, se reintenta solo tres
 veces, esperando 2, 5 y 15 segundos, con el estado "No se pudo guardar ·
-reintentando en N s". Después queda en "No se pudo guardar" con el botón
-"Reintentar"; un cambio nuevo también vuelve a intentarlo. Siempre se guarda
-el estado actual, no el del intento que falló.
+reintentando en N s", donde N baja segundo a segundo. Después queda en "No se
+pudo guardar" con el botón "Reintentar"; un cambio nuevo también vuelve a
+intentarlo. Mientras tanto se sigue intentando cada 30 segundos sin cambiar
+el aviso, porque el navegador no siempre avisa que volvió la conexión.
+Siempre se guarda el estado actual, no el del intento que falló.
 
 **Sin conexión** (con cuenta). No se intenta subir nada: los cambios se
 guardan en el navegador, el estado dice "Sin conexión" y, al volver el

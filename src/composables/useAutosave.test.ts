@@ -38,7 +38,7 @@ describe('autosave', () => {
     expect(autosave.unsynced.value).toBe(false)
   })
 
-  it('retries alone after 2 s, 5 s and 15 s, then only by hand', async () => {
+  it('retries alone after 2 s, 5 s and 15 s, then quietly every 30 s', async () => {
     const save = vi.fn(async (): Promise<void> => {
       throw new Error('network')
     })
@@ -50,7 +50,10 @@ describe('autosave', () => {
     expect(autosave.status.value).toBe('retrying')
     expect(autosave.retryIn.value).toBe(2)
 
-    await vi.advanceTimersByTimeAsync(1999)
+    // The seconds shown count down.
+    await vi.advanceTimersByTimeAsync(1000)
+    expect(autosave.retryIn.value).toBe(1)
+    await vi.advanceTimersByTimeAsync(999)
     expect(save).toHaveBeenCalledTimes(1)
     await vi.advanceTimersByTimeAsync(1)
     expect(save).toHaveBeenCalledTimes(2)
@@ -65,19 +68,51 @@ describe('autosave', () => {
     expect(autosave.status.value).toBe('failed')
     expect(autosave.unsynced.value).toBe(true)
 
-    // Nothing else happens alone, however long the wait.
-    await vi.advanceTimersByTimeAsync(600_000)
+    // It keeps trying in the background, without the notice changing: the
+    // browser does not always tell when the connection is back.
+    const seen: string[] = []
+    save.mockImplementation(async () => {
+      seen.push(autosave.status.value)
+      throw new Error('network')
+    })
+    await vi.advanceTimersByTimeAsync(29_999)
     expect(save).toHaveBeenCalledTimes(4)
+    await vi.advanceTimersByTimeAsync(1)
+    expect(save).toHaveBeenCalledTimes(5)
+    await vi.advanceTimersByTimeAsync(30_000)
+    expect(save).toHaveBeenCalledTimes(6)
+    expect(seen).toEqual(['failed', 'failed'])
+    expect(autosave.status.value).toBe('failed')
 
     save.mockImplementation(async () => {})
-    autosave.retry()
-    await settle()
-    expect(save).toHaveBeenCalledTimes(5)
+    await vi.advanceTimersByTimeAsync(30_000)
+    expect(save).toHaveBeenCalledTimes(7)
     expect(autosave.status.value).toBe('saved')
     expect(autosave.unsynced.value).toBe(false)
+    await vi.advanceTimersByTimeAsync(600_000)
+    expect(save).toHaveBeenCalledTimes(7)
   })
 
-  it('stays manual when the retry by hand fails too', async () => {
+  it('saves at once when retried by hand, showing that it is saving', async () => {
+    const save = vi.fn(async (): Promise<void> => {
+      throw new Error('network')
+    })
+    const autosave = createAutosave({ snapshot: () => 'a', save, delay: 0, retryDelays: [] })
+    autosave.changed()
+    await settle()
+    expect(autosave.status.value).toBe('failed')
+
+    const seen: string[] = []
+    save.mockImplementation(async () => {
+      seen.push(autosave.status.value)
+    })
+    autosave.retry()
+    await settle()
+    expect(seen).toEqual(['saving'])
+    expect(autosave.status.value).toBe('saved')
+  })
+
+  it('stays failed when the retry by hand fails too', async () => {
     const save = vi.fn(async (): Promise<void> => {
       throw new Error('network')
     })
@@ -89,7 +124,6 @@ describe('autosave', () => {
     autosave.retry()
     await settle()
     expect(autosave.status.value).toBe('failed')
-    await vi.advanceTimersByTimeAsync(600_000)
     expect(save).toHaveBeenCalledTimes(3)
   })
 
