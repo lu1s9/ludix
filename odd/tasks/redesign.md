@@ -27,8 +27,8 @@ The specification is `docs/redesign/HANDOFF.md` (source of truth); behaviour que
 - [x] T4 (S4, S10) Editor: top bar, Share panel, compact general data, theme swatches, compact rows — delegated (parallel with T2, T5) — 4f628ee
 - [x] T5 (S5, S10) My activities: ⋯ menu, delete confirmation, empty state — delegated (parallel) — d00adf1
 - [x] T6 (S6, S10) States: useRequest, useAutosave with retries, toasts, skeletons — delegated (parallel with T9) + independent verifier (risk items 1, 4) — f2fef53
-- [ ] T7 (S7, S10) Fields and limits — delegated (context backstop), in progress
-- [ ] T8 (S8, S10) Bulk image upload (Memory and Matching)
+- [x] T7 (S7, S10) Fields and limits — delegated (context backstop) — babfcce
+- [x] T8 (S8, S10) Bulk image upload (Memory and Matching) — delegated (context backstop) — see git log
 - [x] T9 (S9, S10) Print and Sign in — delegated (parallel with T6) — 3072647
 
 ## Log
@@ -39,3 +39,4 @@ The specification is `docs/redesign/HANDOFF.md` (source of truth); behaviour que
 - L4 (2026-11-15): commits moved to branch `redesign`; local `main` reset to `origin/main` (e89930c). The handoff commit 2217364 was never pushed and now lives on the branch.
 - L5 (2026-11-15): T2–T5 and T9 checked in the browser by the parent (home, editor, share panel, library list/menu/delete dialog, login, crossword print sheet). Not checked: real printing, answer sheet toggle, touch devices, screen readers.
 - L6 (2026-11-15): T6 verifier found two blockers (edits during an in-flight upload not kept in the browser; a stale left-over pending copy could overwrite newer account work). One correction batch fixed both with tests; recheck passed. Account path not exercised against Supabase. Open advisory: `loadWithPending` rejects when the left-over upload fails even if the account can be read, so an activity whose pending copy the server keeps refusing cannot be opened (no data lost). Other advisories: pending copy of an activity deleted on another device is re-uploaded; no request timeout on uploads. `docs/FUNCIONALIDADES.md` not yet updated for the new texts.
+- L7 (2026-11-15): T7 and T8 done and spot-checked in the browser by the parent (word-search editor; bulk upload of 3 generated PNGs into Memory). T7 notes: multiple-choice and true-false players skip nothing, so those editors never say "no aparece al jugar"; minimums in `limits.ts` are not enforced; alt text for images left out (would change the stored format). T8: window-level drag/paste handlers have no automated test (no DOM test environment). Final run: lint clean, 318 tests, build OK, players 74.6–77.4 KB. Native review declined by the user at each stop. Still unverified: account path against Supabase, real printing, touch devices, Safari/Firefox, screen readers. `docs/FUNCIONALIDADES.md` not updated for the redesign.
