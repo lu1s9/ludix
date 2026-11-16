@@ -22,14 +22,14 @@ The specification is `docs/redesign/HANDOFF.md` (source of truth); behaviour que
 ## Tasks
 
 - [x] T1 (S1) Base: tokens, fonts, TypeIcon, logo, header — inline — ffe53a2..392b822
-- [ ] T2 (S2, S10) Player: Bloques style in the 7 types, themes, final screen — delegated (context backstop)
-- [ ] T3 (S3, S10) Home
-- [ ] T4 (S4, S10) Editor: top bar, Share panel, compact general data, theme swatches, compact rows
-- [ ] T5 (S5, S10) My activities: ⋯ menu, delete confirmation, empty state
-- [ ] T6 (S6, S10) States: useRequest, useAutosave with retries, toasts, skeletons
-- [ ] T7 (S7, S10) Fields and limits
+- [x] T2 (S2, S10) Player: Bloques style in the 7 types, themes, final screen — delegated (context backstop) — 2c3cf0b
+- [x] T3 (S3, S10) Home — inline — fb1e5dd
+- [x] T4 (S4, S10) Editor: top bar, Share panel, compact general data, theme swatches, compact rows — delegated (parallel with T2, T5) — 4f628ee
+- [x] T5 (S5, S10) My activities: ⋯ menu, delete confirmation, empty state — delegated (parallel) — d00adf1
+- [x] T6 (S6, S10) States: useRequest, useAutosave with retries, toasts, skeletons — delegated (parallel with T9) + independent verifier (risk items 1, 4) — f2fef53
+- [ ] T7 (S7, S10) Fields and limits — delegated (context backstop), in progress
 - [ ] T8 (S8, S10) Bulk image upload (Memory and Matching)
-- [ ] T9 (S9, S10) Print and Sign in
+- [x] T9 (S9, S10) Print and Sign in — delegated (parallel with T6) — 3072647
 
 ## Log
 
@@ -37,3 +37,5 @@ The specification is `docs/redesign/HANDOFF.md` (source of truth); behaviour que
 - L2 (2026-11-15, user): "continuemos con las siguientes fases. hay que mover el rediseño a una rama hasta que este completo."
 - L3 (2026-11-15): T1 done. Deviations: Night theme tokens deferred to T2 (new tint equals fill, which would hide the selected state in the old players); type colours live only in `src/core/typeIcons.ts`; Editor width 1360 px deferred to T4. Native review declined by the user for T1.
 - L4 (2026-11-15): commits moved to branch `redesign`; local `main` reset to `origin/main` (e89930c). The handoff commit 2217364 was never pushed and now lives on the branch.
+- L5 (2026-11-15): T2–T5 and T9 checked in the browser by the parent (home, editor, share panel, library list/menu/delete dialog, login, crossword print sheet). Not checked: real printing, answer sheet toggle, touch devices, screen readers.
+- L6 (2026-11-15): T6 verifier found two blockers (edits during an in-flight upload not kept in the browser; a stale left-over pending copy could overwrite newer account work). One correction batch fixed both with tests; recheck passed. Account path not exercised against Supabase. Open advisory: `loadWithPending` rejects when the left-over upload fails even if the account can be read, so an activity whose pending copy the server keeps refusing cannot be opened (no data lost). Other advisories: pending copy of an activity deleted on another device is re-uploaded; no request timeout on uploads. `docs/FUNCIONALIDADES.md` not yet updated for the new texts.
