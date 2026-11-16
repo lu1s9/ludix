@@ -40,7 +40,9 @@ describe('withTimeout', () => {
     await vi.advanceTimersByTimeAsync(1)
 
     expect(signals[0]?.aborted).toBe(true)
-    expect(await outcome).toBeInstanceOf(Error)
+    // An abort, by name: the Supabase client repeats a read after any other
+    // failure, which would multiply the wait instead of ending it.
+    expect(await outcome).toMatchObject({ name: 'AbortError' })
   })
 
   it('still stops when the caller aborts first', async () => {

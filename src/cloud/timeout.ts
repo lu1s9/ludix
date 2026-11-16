@@ -16,7 +16,12 @@ export function withTimeout(fetcher: Fetch, timeoutMs = REQUEST_TIMEOUT_MS): Fet
     const stop = () => controller.abort(outer?.reason)
     if (outer?.aborted) stop()
     else outer?.addEventListener('abort', stop, { once: true })
-    const timer = setTimeout(() => controller.abort(new Error('The request timed out')), timeoutMs)
+    // Ends as an abort on purpose: the Supabase client repeats a read after any
+    // other failure, and three more waits would hide the problem for minutes.
+    const timer = setTimeout(
+      () => controller.abort(new DOMException('The request timed out', 'AbortError')),
+      timeoutMs,
+    )
     try {
       return await fetcher(input, { ...init, signal: controller.signal })
     } finally {
