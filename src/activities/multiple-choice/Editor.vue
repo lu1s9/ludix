@@ -5,6 +5,7 @@ import {
   checkboxClass,
   checkLabelClass,
   fieldLabelClass,
+  fieldNoteClass,
   iconAttrs,
   linkButtonClass,
   warningClass,
@@ -12,18 +13,29 @@ import {
 import ImagePicker from '@/components/ImagePicker.vue'
 import LocalizedInput from '@/components/LocalizedInput.vue'
 import RemoveButton from '@/components/RemoveButton.vue'
+import { resolveText } from '@/core/activity'
 import { LIMITS } from '@/core/limits'
 import type { Locale, MultipleChoiceContent } from '@/core/types'
 import { createOption, createQuestion, MIN_OPTIONS } from './defaults'
 
 const content = defineModel<MultipleChoiceContent>({ required: true })
-defineProps<{
+const props = defineProps<{
   /** Language the texts are being written in. */
   locale: Locale
 }>()
 
 const { t } = useI18n()
 const limits = LIMITS['multiple-choice']
+
+/** What an incomplete question lacks, said in the block itself. */
+function reasons(question: MultipleChoiceContent['questions'][number]): string[] {
+  const list: string[] = []
+  if (!resolveText(question.prompt, props.locale) && !question.image)
+    list.push(t('multipleChoice.promptMissing'))
+  if (question.options.filter((option) => resolveText(option.text, props.locale)).length < 2)
+    list.push(t('multipleChoice.optionsMissing'))
+  return list
+}
 </script>
 
 <template>
@@ -38,12 +50,13 @@ const limits = LIMITS['multiple-choice']
       @add="content.questions.push(createQuestion())"
       @remove="content.questions.splice($event, 1)"
     >
-      <template #default="{ item: question, index }">
+      <template #default="{ item: question, index, incomplete }">
+        <!-- An incomplete block says what it lacks below; the field does not repeat it. -->
         <LocalizedInput
           v-model="question.prompt"
           :locale="locale"
           :max="limits.text.question"
-          :missing="question.image ? undefined : t('multipleChoice.promptMissing')"
+          :missing="question.image || incomplete ? undefined : t('multipleChoice.promptMissing')"
           :placeholder="t('multipleChoice.promptPlaceholder')"
           :aria-label="t('multipleChoice.question', { n: index + 1 })"
         />
@@ -122,6 +135,11 @@ const limits = LIMITS['multiple-choice']
             </span>
           </template>
         </button>
+        <ul v-if="incomplete" class="mt-2 space-y-1">
+          <li v-for="reason in reasons(question)" :key="reason" :class="fieldNoteClass">
+            {{ reason }}
+          </li>
+        </ul>
       </template>
     </BlockList>
 

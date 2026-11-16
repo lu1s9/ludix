@@ -6,7 +6,10 @@ import {
   isGroupingItemPlayable,
   isMatchingPairPlayable,
   isMemoryPairPlayable,
+  isQuestionPlayable,
+  isStatementPlayable,
   isWordPlayable,
+  playableShortfall,
 } from './incomplete'
 import type { Activity, CrosswordLayout, WordSearchGrid } from './types'
 
@@ -169,32 +172,132 @@ describe('incompleteIds', () => {
     ).toEqual(['alone', 'clue-only'])
   })
 
-  it('is empty for the types whose player skips nothing', () => {
+  it('multiple choice: started questions with no prompt or fewer than two written options', () => {
+    const option = (id: string, es?: string) => ({ id, text: es ? { es } : {}, correct: false })
     expect(
       incompleteIds(
         activity('multiple-choice', {
-          questions: [{ id: 'q', prompt: {}, options: [] }],
+          questions: [
+            { id: 'done', prompt: { es: '2 + 2' }, options: [option('a', '4'), option('b', '5')] },
+            { id: 'no-prompt', prompt: {}, options: [option('c', '4'), option('d', '5')] },
+            { id: 'one-option', prompt: { es: '3 + 3' }, options: [option('e', '6'), option('f')] },
+            { id: 'blank', prompt: {}, options: [option('g'), option('h')] },
+          ],
           shuffle: false,
         }),
         'es',
       ),
-    ).toEqual([])
+    ).toEqual(['no-prompt', 'one-option'])
+  })
+
+  it('true or false: none, because a started statement always has something to show', () => {
     expect(
       incompleteIds(
         activity('true-false', {
-          statements: [{ id: 's', text: {}, answer: true }],
+          statements: [
+            { id: 'blank', text: {}, answer: true },
+            { id: 'text', text: { en: 'Only in English' }, answer: true },
+            { id: 'image', text: {}, image: 'data:image/x', answer: false },
+          ],
           shuffle: false,
         }),
         'es',
       ),
     ).toEqual([])
+  })
+})
+
+describe('multiple choice and true or false', () => {
+  const options = [
+    { id: 'a', text: { es: 'Sí' }, correct: true },
+    { id: 'b', text: { es: 'No' }, correct: false },
+  ]
+
+  it('plays a question with a prompt or an image and two written options', () => {
+    expect(isQuestionPlayable({ prompt: { es: '¿Llueve?' }, options }, 'es')).toBe(true)
+    expect(isQuestionPlayable({ prompt: {}, image: 'data:image/x', options }, 'es')).toBe(true)
+    expect(isQuestionPlayable({ prompt: { en: 'Rain?' }, options }, 'es')).toBe(true)
+  })
+
+  it('skips a question with nothing to ask or fewer than two written options', () => {
+    expect(isQuestionPlayable({ prompt: {}, options }, 'es')).toBe(false)
+    expect(isQuestionPlayable({ prompt: { es: '¿Llueve?' }, options: [options[0]] }, 'es')).toBe(
+      false,
+    )
     expect(
-      incompleteIds(
-        activity('grouping', {
-          groups: [{ id: 'g', name: { es: 'Frutas' }, items: [{ id: 'i', text: {} }] }],
+      isQuestionPlayable(
+        {
+          prompt: { es: '¿Llueve?' },
+          options: [options[0], { id: 'c', text: {}, correct: false }],
+        },
+        'es',
+      ),
+    ).toBe(false)
+  })
+
+  it('plays a statement with text or an image and skips an empty one', () => {
+    expect(isStatementPlayable({ text: { es: 'Llueve.' } }, 'es')).toBe(true)
+    expect(isStatementPlayable({ text: {}, image: 'data:image/x' }, 'es')).toBe(true)
+    expect(isStatementPlayable({ text: {} }, 'es')).toBe(false)
+  })
+})
+
+describe('playableShortfall', () => {
+  const activity = <T extends Activity['type']>(type: T, content: Activity<T>['content']) =>
+    ({ type, content }) as Activity
+  const pair = (id: string, complete = true) => ({
+    id,
+    prompt: { es: id },
+    match: complete ? { es: `${id}!` } : {},
+  })
+
+  it('tells how many playable items a started activity lacks for its minimum', () => {
+    expect(
+      playableShortfall(
+        activity('matching', { pairs: [pair('a'), pair('b'), pair('c', false)] }),
+        'es',
+      ),
+    ).toEqual({ count: 2, min: 3, unit: 'pairs' })
+  })
+
+  it('says nothing once the minimum is reached', () => {
+    expect(
+      playableShortfall(activity('matching', { pairs: [pair('a'), pair('b'), pair('c')] }), 'es'),
+    ).toBeUndefined()
+  })
+
+  it('says nothing for an activity nobody has started', () => {
+    expect(
+      playableShortfall(
+        activity('matching', { pairs: [{ id: 'x', prompt: {}, match: {} }] }),
+        'es',
+      ),
+    ).toBeUndefined()
+  })
+
+  it('counts the groups that have something to sort', () => {
+    const group = (id: string, items: string[]) => ({
+      id,
+      name: { es: id },
+      items: items.map((text) => ({ id: `${id}-${text}`, text: { es: text } })),
+    })
+    expect(
+      playableShortfall(
+        activity('grouping', { groups: [group('g1', ['uno']), group('g2', [])] }),
+        'es',
+      ),
+    ).toEqual({ count: 1, min: 2, unit: 'groups' })
+  })
+
+  it('says nothing for the types with no minimum above one', () => {
+    expect(
+      playableShortfall(
+        activity('true-false', {
+          statements: [{ id: 's', text: { es: 'Llueve.' }, answer: true }],
+          shuffle: false,
         }),
         'es',
       ),
-    ).toEqual([])
+    ).toBeUndefined()
   })
 })

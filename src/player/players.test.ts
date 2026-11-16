@@ -175,6 +175,20 @@ describe('players', () => {
     expect(html).toContain('Comprobar')
   })
 
+  it('multiple choice and true or false leave out what has nothing to show', async () => {
+    const questions = structuredClone(contents['multiple-choice'])
+    questions.questions.unshift({ id: 'empty', prompt: {}, options: [] })
+    const choice = await render('multiple-choice', 'es', 'default', questions)
+    expect(choice).toContain('1 de 2')
+    expect(choice).toContain('Planeta más grande')
+
+    const statements = structuredClone(contents['true-false'])
+    statements.statements.unshift({ id: 'empty', text: {}, answer: true })
+    const trueFalse = await render('true-false', 'es', 'default', statements)
+    expect(trueFalse).toContain('1 de 3')
+    expect(trueFalse).toContain('El Sol es una estrella.')
+  })
+
   it('true or false keeps the progress text next to one segment per statement', async () => {
     const html = await render('true-false')
     expect(html).toContain('1 de 3')

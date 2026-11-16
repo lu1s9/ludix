@@ -4,6 +4,7 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { resolveText } from '@/core/activity'
+import { isQuestionPlayable, isStatementPlayable } from '@/core/incomplete'
 import { typeIcons } from '@/core/typeIcons'
 import type {
   Activity,
@@ -36,8 +37,25 @@ function contentOf<T extends ActivityType>(type: T): ContentByType[T] | undefine
   return props.activity.type === type ? (props.activity.content as ContentByType[T]) : undefined
 }
 
-const multipleChoice = computed(() => contentOf('multiple-choice'))
-const trueFalse = computed(() => contentOf('true-false'))
+// Like the players, the sheet leaves out what has nothing to show.
+const multipleChoice = computed(() => {
+  const content = contentOf('multiple-choice')
+  return (
+    content && {
+      questions: content.questions.filter((question) => isQuestionPlayable(question, props.locale)),
+    }
+  )
+})
+const trueFalse = computed(() => {
+  const content = contentOf('true-false')
+  return (
+    content && {
+      statements: content.statements.filter((statement) =>
+        isStatementPlayable(statement, props.locale),
+      ),
+    }
+  )
+})
 const memory = computed(() => contentOf('memory'))
 
 /** Matching: prompts in order, matches sorted so their position gives nothing away. */

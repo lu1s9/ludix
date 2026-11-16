@@ -11,6 +11,7 @@ import {
   primaryButtonClass,
   segmentClass,
   segmentTrayClass,
+  warningClass,
 } from '@/components/editorStyles'
 import EditorTopBar from '@/components/EditorTopBar.vue'
 import LimitIndicator from '@/components/LimitIndicator.vue'
@@ -21,7 +22,7 @@ import ThemeSwatches from '@/components/ThemeSwatches.vue'
 import { useAutosave } from '@/composables/useAutosave'
 import { useRequest } from '@/composables/useRequest'
 import { resolveText } from '@/core/activity'
-import { incompleteIds } from '@/core/incomplete'
+import { incompleteIds, playableShortfall } from '@/core/incomplete'
 import { imageWeight, MAX_IMAGES_BYTES } from '@/core/limits'
 import { keepPending, loadWithPending, uploadKept } from '@/core/pendingSync'
 import type { ActivityStorage } from '@/core/storage'
@@ -66,6 +67,10 @@ const incomplete = computed(() =>
   activity.value ? incompleteIds(activity.value, locale.value) : [],
 )
 provide(incompleteKey, incomplete)
+/** Fewer playable items than the type needs. Advice only: nothing is blocked. */
+const shortfall = computed(() =>
+  activity.value ? playableShortfall(activity.value, locale.value) : undefined,
+)
 
 async function goToIncomplete() {
   // On a small screen the list may be behind the preview.
@@ -339,6 +344,15 @@ onMounted(() => open(loader.run()))
             </div>
           </div>
         </section>
+        <p v-if="shortfall" :class="[warningClass, 'mt-6']" role="status">
+          {{
+            t('limits.belowMin', {
+              min: shortfall.min,
+              count: shortfall.count,
+              items: t(`limits.units.${shortfall.unit}`),
+            })
+          }}
+        </p>
         <component
           :is="definition.Editor"
           :key="locale"

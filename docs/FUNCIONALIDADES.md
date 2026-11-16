@@ -403,7 +403,7 @@ agregar más."
 - Cuando el texto llega al 90 % del máximo, bajo el campo aparece un contador
   en ámbar, por ejemplo "72 / 80".
 - Algunos campos avisan si se dejan vacíos, pero solo después de haber pasado
-  por ellos: por ejemplo "Falta la pregunta: al jugar aparecerá vacía." Un
+  por ellos: por ejemplo "Falta la pista: al jugar aparecerá vacía." Un
   texto escrito en el otro idioma de la actividad cuenta como escrito.
 
 **Elementos incompletos**
@@ -422,15 +422,22 @@ así que lo marcado es exactamente lo que no aparecerá.
 
 Qué cuenta como incompleto, por tipo:
 
-| Tipo              | Se marca cuando…                                                          |
-| ----------------- | ------------------------------------------------------------------------- |
-| Relacionar        | A la pareja le falta el elemento (texto o imagen) o el texto de su pareja |
-| Memorama          | A la pareja le falta la carta 1 (texto o imagen)                          |
-| Agrupar           | Al elemento le faltan texto e imagen                                      |
-| Sopa de letras    | La palabra no quedó dentro de la cuadrícula                               |
-| Crucigrama        | La palabra no tiene respuesta, o no se pudo cruzar con las demás          |
-| Opción múltiple   | Nunca: el reproductor muestra todas las preguntas, también las vacías     |
-| Falso o verdadero | Nunca: el reproductor muestra todas las afirmaciones, también las vacías  |
+| Tipo              | Se marca cuando…                                                                                            |
+| ----------------- | ----------------------------------------------------------------------------------------------------------- |
+| Relacionar        | A la pareja le falta el elemento (texto o imagen) o el texto de su pareja                                   |
+| Memorama          | A la pareja le falta la carta 1 (texto o imagen)                                                            |
+| Agrupar           | Al elemento le faltan texto e imagen                                                                        |
+| Sopa de letras    | La palabra no quedó dentro de la cuadrícula                                                                 |
+| Crucigrama        | La palabra no tiene respuesta, o no se pudo cruzar con las demás                                            |
+| Opción múltiple   | A la pregunta le falta el texto y la imagen, o tiene menos de dos opciones escritas                         |
+| Falso o verdadero | Nunca: una afirmación empezada siempre tiene texto o imagen. Las vacías no se marcan y no aparecen al jugar |
+
+**Menos elementos que el mínimo del tipo.** Cuando una actividad ya empezada
+tiene menos elementos jugables que el mínimo de su tipo, sobre la lista
+aparece un aviso ámbar: "Para jugar bien hacen falta al menos 3 parejas; por
+ahora hay 1." Es solo un consejo: no impide guardar ni jugar. Los mínimos son
+3 parejas en Relacionar, 2 parejas en Memorama, 2 grupos con algún elemento en
+Agrupar y 3 palabras en Crucigrama. Los demás tipos no tienen este aviso.
 
 **Imágenes** (donde el tipo las admite)
 
@@ -640,12 +647,17 @@ no tiene contenido que mostrar: "Esta actividad todavía no tiene contenido."
 
 - Lista "Preguntas". Cada pregunta tiene:
   - El texto de la pregunta ("Escribe la pregunta"). Si se deja vacío y no hay
-    imagen: "Falta la pregunta: al jugar aparecerá vacía."
+    imagen: "Escribe la pregunta, o agrégale una imagen, para que aparezca al
+    jugar."
   - Una imagen opcional, con su descripción.
   - "Opciones · toca ✓ para marcar las correctas": cada opción tiene un botón
     redondo con una palomita, su texto y un botón para quitarla. Al marcarla
     como correcta, el botón y el campo se ponen verdes. Puede haber más de una
     correcta.
+  - Una pregunta empezada a la que le falta el texto y la imagen, o que tiene
+    menos de dos opciones escritas, se marca como incompleta y dice qué le
+    falta ("Escribe al menos dos opciones para que la pregunta aparezca al
+    jugar."). No aparece al jugar ni en la hoja impresa.
   - Mínimo dos opciones (con dos, el botón de quitar se desactiva) y máximo
     seis.
   - Aviso si ninguna está marcada: "Marca al menos una opción como correcta."
@@ -692,8 +704,9 @@ vacía para completarla.
 - Lista "Afirmaciones". Cada una tiene su texto ("Escribe una afirmación"),
   una imagen opcional con su descripción y "La afirmación es:" con un control
   de dos posiciones, "Verdadera" (con palomita) o "Falsa" (con cruz).
-- Si el texto se deja vacío y no hay imagen: "Falta la afirmación: al jugar
-  aparecerá vacía."
+- Si el texto se deja vacío y no hay imagen: "Escribe la afirmación, o
+  agrégale una imagen, para que aparezca al jugar." Una afirmación así no
+  aparece al jugar ni en la hoja impresa.
 - "+ Agregar afirmación".
 - Casilla "Mezclar el orden de las afirmaciones al jugar".
 - Una actividad nueva empieza con una afirmación vacía.
@@ -1227,13 +1240,10 @@ y se probó; no es una especificación.
 
 De comportamiento:
 
-- Los mínimos por tipo no se exigen. Están definidos (por ejemplo, 3 parejas
-  en Relacionar, 2 en Memorama, 2 grupos en Agrupar, 3 palabras en
-  Crucigrama), pero se puede guardar y jugar una actividad con menos. El único
-  mínimo que se respeta es el de dos opciones por pregunta.
-- Opción múltiple y Falso o verdadero muestran al jugar las preguntas y
-  afirmaciones vacías. El Editor avisa en el campo que aparecerán vacías, pero
-  no las cuenta como incompletas ni las deja fuera.
+- Los mínimos por tipo solo se avisan en el Editor: se puede guardar y jugar
+  una actividad con menos.
+- En Opción múltiple, una opción sin texto de una pregunta jugable se muestra
+  vacía al jugar.
 - El peso de las imágenes solo se avisa: se puede pasar de los 4 MB
   recomendados.
 - Los textos que llegan desde una hoja de cálculo pueden superar el máximo de

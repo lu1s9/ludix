@@ -2,6 +2,7 @@
 // Player rules: props only. No vue-i18n, router, stores or global styles.
 import { computed, ref, watch } from 'vue'
 import { resolveText } from '@/core/activity'
+import { isStatementPlayable } from '@/core/incomplete'
 import { shuffled } from '@/core/shuffle'
 import type { Activity, Locale } from '@/core/types'
 import type { PlayerStrings } from '@/player/strings'
@@ -22,7 +23,10 @@ const results = ref<boolean[]>([])
 const finished = ref(false)
 
 function restart() {
-  const ids = props.activity.content.statements.map((statement) => statement.id)
+  // A statement with neither text nor image is left out.
+  const ids = props.activity.content.statements
+    .filter((statement) => isStatementPlayable(statement, props.locale))
+    .map((statement) => statement.id)
   order.value = props.activity.content.shuffle ? shuffled(ids) : ids
   index.value = 0
   answer.value = undefined
@@ -31,11 +35,15 @@ function restart() {
   finished.value = false
 }
 
-// Restart when statements are added, removed or reordered, not on text edits.
+// Restart when statements are added, removed or reordered, or when one starts
+// or stops being playable, not on other text edits.
 const structure = computed(() =>
   JSON.stringify([
     props.activity.content.shuffle,
-    props.activity.content.statements.map((statement) => statement.id),
+    props.activity.content.statements.map((statement) => [
+      statement.id,
+      isStatementPlayable(statement, props.locale),
+    ]),
   ]),
 )
 watch(structure, restart, { immediate: true })

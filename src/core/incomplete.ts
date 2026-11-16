@@ -5,6 +5,7 @@
 // Keep this file free of Vue imports: the players are bundled alone.
 import { resolveText } from './activity'
 import { normalizeWord } from './generators/words'
+import { LIMITS } from './limits'
 import type {
   Activity,
   CardFace,
@@ -27,6 +28,23 @@ type CrosswordEntry = ContentByType['crossword']['entries'][number]
 export const hasText = (text: LocalizedText) => Object.values(text).some(Boolean)
 
 // --- What the players show -------------------------------------------------
+
+/** Multiple choice: a question needs something to ask and two written options to choose from. */
+export function isQuestionPlayable(
+  question: Pick<MultipleChoiceQuestion, 'prompt' | 'image' | 'options'>,
+  locale: Locale,
+): boolean {
+  const written = question.options.filter((option) => resolveText(option.text, locale))
+  return Boolean(resolveText(question.prompt, locale) || question.image) && written.length >= 2
+}
+
+/** True or false: a statement needs text or an image. */
+export function isStatementPlayable(
+  statement: Pick<TrueFalseStatement, 'text' | 'image'>,
+  locale: Locale,
+): boolean {
+  return Boolean(resolveText(statement.text, locale) || statement.image)
+}
 
 /** Matching: a pair needs something to show on both sides. */
 export function isMatchingPairPlayable(
@@ -105,8 +123,7 @@ const idsOf = <T extends { id: string }>(items: T[], incomplete: (item: T) => bo
 
 /**
  * Ids of the items that were started but will not show when playing in
- * `locale`, in the order they are written. Multiple choice and true/false
- * have none: their players show every question.
+ * `locale`, in the order they are written.
  */
 export function incompleteIds(
   activity: Pick<Activity, 'type' | 'content'>,
@@ -116,6 +133,16 @@ export function incompleteIds(
     [T in keyof ContentByType]: { type: T; content: ContentByType[T] }
   }[keyof ContentByType]
   switch (typed.type) {
+    case 'multiple-choice':
+      return idsOf(
+        typed.content.questions,
+        (question) => !isQuestionBlank(question) && !isQuestionPlayable(question, locale),
+      )
+    case 'true-false':
+      return idsOf(
+        typed.content.statements,
+        (statement) => !isStatementBlank(statement) && !isStatementPlayable(statement, locale),
+      )
     case 'matching':
       return idsOf(
         typed.content.pairs,
@@ -153,5 +180,80 @@ export function incompleteIds(
     }
     default:
       return []
+  }
+}
+
+// --- Fewer than the type needs ---------------------------------------------
+
+export interface Shortfall {
+  /** Items that will show when playing. */
+  count: number
+  /** How many the type needs to play well. */
+  min: number
+  unit: 'pairs' | 'groups' | 'words'
+}
+
+/**
+ * What a started activity lacks to reach the minimum of its type, counting
+ * only what will show when playing in `locale`. Undefined when it has enough,
+ * when nobody has started it, and for the types that play well with one item.
+ * It is advice for the editor: nothing stops such an activity from being
+ * saved or played.
+ */
+export function playableShortfall(
+  activity: Pick<Activity, 'type' | 'content'>,
+  locale: Locale,
+): Shortfall | undefined {
+  const typed = activity as {
+    [T in keyof ContentByType]: { type: T; content: ContentByType[T] }
+  }[keyof ContentByType]
+  const short = (
+    started: boolean,
+    count: number,
+    min: number,
+    unit: Shortfall['unit'],
+  ): Shortfall | undefined => (started && count < min ? { count, min, unit } : undefined)
+
+  switch (typed.type) {
+    case 'matching': {
+      const { pairs } = typed.content
+      return short(
+        pairs.some((pair) => !isMatchingPairBlank(pair)),
+        pairs.filter((pair) => isMatchingPairPlayable(pair, locale)).length,
+        LIMITS.matching.items.min,
+        'pairs',
+      )
+    }
+    case 'memory': {
+      const { pairs } = typed.content
+      return short(
+        pairs.some((pair) => !isMemoryPairBlank(pair)),
+        pairs.filter((pair) => isMemoryPairPlayable(pair, locale)).length,
+        LIMITS.memory.items.min,
+        'pairs',
+      )
+    }
+    case 'grouping': {
+      const { groups } = typed.content
+      return short(
+        groups.some((group) => group.items.some((item) => !isGroupingItemBlank(item))),
+        groups.filter((group) => group.items.some((item) => isGroupingItemPlayable(item, locale)))
+          .length,
+        LIMITS.grouping.groups.min,
+        'groups',
+      )
+    }
+    case 'crossword': {
+      const { entries, layouts } = typed.content
+      const layout = layouts[locale] ?? Object.values(layouts)[0]
+      return short(
+        entries.some((entry) => !isCrosswordEntryBlank(entry)),
+        entries.filter((entry) => isCrosswordEntryPlayable(entry, layout)).length,
+        LIMITS.crossword.items.min,
+        'words',
+      )
+    }
+    default:
+      return undefined
   }
 }

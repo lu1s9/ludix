@@ -3,6 +3,7 @@
 // so this component can be bundled alone into an exported HTML file.
 import { computed, ref, watch } from 'vue'
 import { resolveText } from '@/core/activity'
+import { isQuestionPlayable } from '@/core/incomplete'
 import { shuffled } from '@/core/shuffle'
 import type { Activity, Locale } from '@/core/types'
 import type { PlayerStrings } from '@/player/strings'
@@ -24,7 +25,11 @@ const results = ref<boolean[]>([])
 const finished = ref(false)
 
 function restart() {
-  const { questions, shuffle } = props.activity.content
+  const { shuffle } = props.activity.content
+  // A question with nothing to ask or to choose from is left out.
+  const questions = props.activity.content.questions.filter((question) =>
+    isQuestionPlayable(question, props.locale),
+  )
   const arrange = <T,>(items: T[]) => (shuffle ? shuffled(items) : items)
   questionOrder.value = arrange(questions.map((question) => question.id))
   optionOrder.value = Object.fromEntries(
@@ -41,13 +46,15 @@ function restart() {
   finished.value = false
 }
 
-// Restart when questions or options are added, removed or reordered, but not
-// on text edits, so the live preview stays put while the author types.
+// Restart when questions or options are added, removed or reordered, or when
+// a question starts or stops being playable, but not on other text edits, so
+// the live preview stays put while the author types.
 const structure = computed(() =>
   JSON.stringify([
     props.activity.content.shuffle,
     props.activity.content.questions.map((question) => [
       question.id,
+      isQuestionPlayable(question, props.locale),
       question.options.map((option) => option.id),
     ]),
   ]),
