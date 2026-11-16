@@ -8,36 +8,53 @@ import { registry } from '@/activities/registry'
 import { cloudEnabled } from '@/cloud/client'
 import ActionMenu, { type ActionMenuItem } from '@/components/ActionMenu.vue'
 import ConfirmDialog from '@/components/ConfirmDialog.vue'
+import LoadError from '@/components/LoadError.vue'
+import SkeletonBlock from '@/components/SkeletonBlock.vue'
 import TypeIcon from '@/components/TypeIcon.vue'
+import { useRequest } from '@/composables/useRequest'
+import { toasts } from '@/composables/useToasts'
 import { resolveText } from '@/core/activity'
 import { importActivityJson } from '@/core/importJson'
+import { saveUnlessOlder, uploadAllPending } from '@/core/pendingSync'
 import type { Activity, Locale } from '@/core/types'
-import { activeStorage, cloudStorage, deviceStorage, user } from '@/session'
+import { activeStorage, cloudStorage, deviceStorage, pendingStorage, user } from '@/session'
 
 const { t, locale } = useI18n()
 const router = useRouter()
 const create = useCreateActivity()
 
 const activities = ref<Activity[]>()
-const failed = ref(false)
 /** Activities still on this device while signed in to an account. */
 const onDevice = ref<Activity[]>([])
-const moveState = ref<'idle' | 'working' | 'error'>('idle')
+const moveState = ref<'idle' | 'working'>('idle')
+/** How the last "move to my account" ended, when not everything was moved. */
+const moveResult = ref<{ moved: number; total: number }>()
 
 /** The title in the app's language, or in whichever language it was written. */
 function titleOf(activity: Activity): string {
   return resolveText(activity.title, locale.value as Locale) || t('common.untitled')
 }
 
-async function load() {
-  failed.value = false
-  try {
-    activities.value = await (await activeStorage()).list()
-    onDevice.value = cloudStorage.value ? await deviceStorage.list() : []
-  } catch {
-    failed.value = true
-  }
+const loader = useRequest(async () => {
+  const storage = await activeStorage()
+  const cloud = cloudStorage.value
+  // The device's own are read first: they stay visible if the account cannot be reached.
+  onDevice.value = cloud ? await deviceStorage.list().catch(() => []) : []
+  // Changes a closed tab could not upload go up before the list is read.
+  if (cloud && pendingStorage.value) await uploadAllPending(pendingStorage.value, cloud)
+  return storage.list()
+})
+
+async function applyLoad(start: () => Promise<boolean>) {
+  const afterError = loader.state.value === 'error'
+  if (!(await start()) || !loader.data.value) return
+  activities.value = loader.data.value
+  // A normal load says nothing (the list is enough); one that worked after failing does.
+  if (afterError) toasts.success(t('library.loadedAfterError', activities.value.length))
 }
+
+const load = () => applyLoad(loader.run)
+const retryLoad = () => applyLoad(loader.retry)
 
 const heading = ref<HTMLElement>()
 /** The activity whose deletion is being confirmed. */
@@ -55,6 +72,8 @@ async function confirmDelete() {
   deleteState.value = 'working'
   try {
     await (await activeStorage()).remove(activity.id)
+    // Its changes not uploaded yet go with it, or they would bring it back.
+    await pendingStorage.value?.remove(activity.id).catch(() => undefined)
   } catch {
     deleteState.value = 'error'
     return
@@ -91,27 +110,53 @@ function menuItems(activity: Activity): ActionMenuItem[] {
   ]
 }
 
-/** Copies the device's activities to the account, removing each once it is safely there. */
+/**
+ * Copies the device's activities to the account, removing each once it is
+ * safely there. One that fails stays on the device and does not stop the
+ * rest, so trying again only has the missing ones left to move.
+ */
 async function moveToAccount() {
   const cloud = cloudStorage.value
-  if (!cloud) return
+  if (!cloud || moveState.value === 'working') return
   moveState.value = 'working'
-  try {
-    for (const activity of onDevice.value) {
+  moveResult.value = undefined
+  const total = onDevice.value.length
+  let moved = 0
+  for (const activity of onDevice.value) {
+    try {
       // Same activity already in the account and at least as recent: keep that one.
-      const existing = await cloud.get(activity.id)
-      if (!existing || existing.updatedAt < activity.updatedAt) await cloud.save(activity)
+      await saveUnlessOlder(cloud, activity)
       await deviceStorage.remove(activity.id)
+      moved++
+    } catch {
+      // Stays on the device.
     }
-    moveState.value = 'idle'
-  } catch {
-    moveState.value = 'error'
   }
+  moveState.value = 'idle'
+  if (moved < total) moveResult.value = { moved, total }
+  else toasts.success(t('library.moved', moved))
   await load()
 }
 
 const fileInput = ref<HTMLInputElement>()
-const importFailed = ref(false)
+/** Why the last file was not opened: not a Tada copy, or a copy that could not be saved. */
+const importState = ref<'idle' | 'saving' | 'invalid' | 'saveError'>('idle')
+/** A valid copy that is still to be saved, so trying again needs no new file. */
+let importedCopy: Activity | undefined
+
+async function saveImported() {
+  const copy = importedCopy
+  if (!copy || importState.value === 'saving') return
+  importState.value = 'saving'
+  try {
+    await (await activeStorage()).save(copy)
+    importedCopy = undefined
+    importState.value = 'idle'
+    await router.push({ name: 'edit', params: { id: copy.id } })
+  } catch {
+    importState.value = 'saveError'
+  }
+}
 
 /** Adds a copy of an activity from a JSON file exported by the app. */
 async function importFile(event: Event) {
@@ -119,20 +164,19 @@ async function importFile(event: Event) {
   const file = input.files?.[0]
   input.value = ''
   if (!file) return
-  importFailed.value = false
+  importState.value = 'idle'
   // Far beyond any real activity; avoids reading a huge file by mistake.
   const imported =
-    file.size <= 20_000_000 ? importActivityJson(await file.text()) : { ok: false as const }
+    file.size <= 20_000_000
+      ? importActivityJson(await file.text().catch(() => ''))
+      : { ok: false as const }
   if (!imported.ok) {
-    importFailed.value = true
+    // Another try with the same file would fail the same way: no retry, another file.
+    importState.value = 'invalid'
     return
   }
-  try {
-    await (await activeStorage()).save(imported.activity)
-    await router.push({ name: 'edit', params: { id: imported.activity.id } })
-  } catch {
-    importFailed.value = true
-  }
+  importedCopy = imported.activity
+  await saveImported()
 }
 
 function formatDate(iso: string): string {
@@ -211,9 +255,26 @@ const secondaryButton =
       </RouterLink>
     </div>
   </div>
-  <p v-if="importFailed" class="mt-3 text-[15px] text-danger" role="alert">
-    {{ t('library.importError') }}
-  </p>
+  <div
+    v-if="importState === 'invalid' || importState === 'saveError'"
+    class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-row bg-danger-soft px-4 py-2 text-[15px] font-medium text-danger"
+    role="alert"
+  >
+    <p class="flex-[1_1_260px] py-1.5">
+      {{ t(importState === 'invalid' ? 'library.importInvalid' : 'library.importSaveError') }}
+    </p>
+    <button
+      v-if="importState === 'invalid'"
+      type="button"
+      :class="secondaryButton"
+      @click="fileInput?.click()"
+    >
+      {{ t('library.importAnother') }}
+    </button>
+    <button v-else type="button" :class="secondaryButton" @click="saveImported">
+      {{ t('request.retry') }}
+    </button>
+  </div>
 
   <div
     v-if="onDevice.length > 0"
@@ -237,17 +298,60 @@ const secondaryButton =
       type="button"
       class="min-h-11 cursor-pointer rounded-btn bg-warn px-3.5 text-sm font-semibold text-white disabled:cursor-wait disabled:opacity-60"
       :disabled="moveState === 'working'"
+      :aria-busy="moveState === 'working'"
       @click="moveToAccount"
     >
-      {{ t('library.moveToAccount') }}
+      {{ t(moveState === 'working' ? 'library.moving' : 'library.moveToAccount') }}
     </button>
-    <p v-if="moveState === 'error'" class="w-full text-sm font-medium" role="alert">
-      {{ t('library.moveError') }}
+    <p v-if="moveResult" class="w-full text-sm font-medium" role="alert">
+      {{
+        moveResult.moved === 0
+          ? t('library.moveError')
+          : t(
+              'library.movedPartial',
+              { ...moveResult, n: moveResult.total - moveResult.moved },
+              moveResult.total - moveResult.moved,
+            )
+      }}
     </p>
   </div>
 
-  <p v-if="failed" class="mt-6 text-danger" role="alert">{{ t('library.loadError') }}</p>
-  <p v-else-if="!activities" class="mt-6 text-ink-muted">{{ t('common.loading') }}</p>
+  <LoadError
+    v-if="
+      loader.state.value === 'error' ||
+      (loader.state.value === 'loading' && loader.attempts.value > 1)
+    "
+    class="mt-5"
+    :title="t('library.loadError')"
+    :safe="t('library.loadSafe')"
+    :attempts="loader.attempts.value"
+    :busy="loader.state.value === 'loading'"
+    @retry="retryLoad"
+  >
+    <RouterLink :to="{ name: 'home' }" :class="secondaryButton">
+      {{ t('play.goHome') }}
+    </RouterLink>
+  </LoadError>
+
+  <!-- Rows shaped like the list, shown only when the wait is long enough to notice. -->
+  <div v-else-if="!activities" aria-busy="true">
+    <span class="sr-only" role="status">{{ loader.slow.value ? t('common.loading') : '' }}</span>
+    <ul v-if="loader.slow.value" class="mt-5 rounded-card border border-line bg-white">
+      <li
+        v-for="row in 3"
+        :key="row"
+        class="flex items-center gap-3.5 px-4 py-3"
+        :class="{ 'border-t border-line': row > 1 }"
+      >
+        <SkeletonBlock class="size-11 flex-none rounded-btn" />
+        <span class="flex min-h-11 flex-1 flex-col justify-center gap-2">
+          <SkeletonBlock class="h-4 w-1/2" />
+          <SkeletonBlock class="h-3 w-1/3" />
+        </span>
+        <SkeletonBlock class="h-11 w-24 flex-none rounded-btn" />
+      </li>
+    </ul>
+  </div>
 
   <section
     v-else-if="activities.length === 0"

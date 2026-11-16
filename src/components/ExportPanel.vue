@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { toasts } from '@/composables/useToasts'
 import { buildActivityHtml, buildEmbedCode, exportFileName, fetchPlayerAssets } from '@/core/export'
 import { resolveText } from '@/core/activity'
 import { isRemoteImage, mapImages } from '@/core/imageRefs'
@@ -10,7 +11,8 @@ import { fieldLabelClass, iconAttrs, inputClass, secondaryButtonClass } from './
 const props = defineProps<{ activity: Activity }>()
 const { t } = useI18n()
 
-const downloadState = ref<'idle' | 'working' | 'error'>('idle')
+/** The format being prepared, if any. */
+const downloading = ref<'html' | 'json'>()
 const embedOpen = ref(false)
 const hostedUrl = ref('')
 const copied = ref(false)
@@ -50,7 +52,8 @@ function save(content: string, type: string, extension: string) {
 }
 
 async function download(format: 'html' | 'json') {
-  downloadState.value = 'working'
+  if (downloading.value) return
+  downloading.value = format
   try {
     const activity = await portableCopy()
     if (format === 'json') {
@@ -59,9 +62,11 @@ async function download(format: 'html' | 'json') {
       const player = await fetchPlayerAssets(activity.type, import.meta.env.BASE_URL)
       save(buildActivityHtml(activity, player), 'text/html', 'html')
     }
-    downloadState.value = 'idle'
   } catch {
-    downloadState.value = 'error'
+    // Network or server (the player files, a cloud image): the same request can work later.
+    toasts.error(t('export.downloadError'), () => void download(format))
+  } finally {
+    downloading.value = undefined
   }
 }
 
@@ -110,10 +115,11 @@ const tileClass = 'flex size-10 flex-none items-center justify-center rounded-bt
         type="button"
         :class="secondaryButtonClass"
         :aria-labelledby="`export-${item.format}-button export-${item.format}`"
-        :disabled="downloadState === 'working'"
+        :disabled="downloading !== undefined"
+        :aria-busy="downloading === item.format"
         @click="download(item.format)"
       >
-        {{ t('export.download') }}
+        {{ t(downloading === item.format ? 'export.generating' : 'export.download') }}
       </button>
     </div>
 
@@ -137,9 +143,6 @@ const tileClass = 'flex size-10 flex-none items-center justify-center rounded-bt
         {{ t('export.showCode') }}
       </button>
     </div>
-    <p v-if="downloadState === 'error'" class="mt-2 text-sm font-medium text-danger" role="alert">
-      {{ t('export.downloadError') }}
-    </p>
 
     <div v-if="embedOpen" id="embed-panel" class="mt-3 space-y-3">
       <p class="text-sm text-ink-muted">{{ t('export.embedHelp') }}</p>

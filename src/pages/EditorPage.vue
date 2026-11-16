@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onMounted, provide, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, provide, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { registry } from '@/activities/registry'
 import { importTargetKey } from '@/components/BlockList.vue'
@@ -12,22 +12,24 @@ import {
   segmentTrayClass,
 } from '@/components/editorStyles'
 import EditorTopBar from '@/components/EditorTopBar.vue'
+import LoadError from '@/components/LoadError.vue'
 import LocalizedInput from '@/components/LocalizedInput.vue'
+import SkeletonBlock from '@/components/SkeletonBlock.vue'
 import ThemeSwatches from '@/components/ThemeSwatches.vue'
+import { useAutosave } from '@/composables/useAutosave'
+import { useRequest } from '@/composables/useRequest'
 import { resolveText } from '@/core/activity'
+import { keepPending, loadWithPending, uploadKept } from '@/core/pendingSync'
 import type { ActivityStorage } from '@/core/storage'
 import { LANGUAGES, LOCALES, type Activity, type Locale } from '@/core/types'
 import PlayerShell from '@/player/PlayerShell.vue'
-import { activeStorage } from '@/session'
-
-const AUTOSAVE_DELAY_MS = 600
+import { editingStorage } from '@/session'
 
 const props = defineProps<{ id: string }>()
 const { t } = useI18n()
 
 const activity = ref<Activity>()
 const loadState = ref<'loading' | 'ready' | 'missing'>('loading')
-const saveState = ref<'saved' | 'saving' | 'error'>('saved')
 /** Which panel shows on small screens; large screens show both. */
 const panel = ref<'edit' | 'preview'>('edit')
 
@@ -58,70 +60,113 @@ provide(importTargetKey, { activity, locale })
 // Where this activity was loaded from. Edits go back there even if the
 // person signs out meanwhile, so account data never lands on the device.
 let store: ActivityStorage | undefined
+// With an account: the browser copy of the changes that are not uploaded yet.
+let pending: ActivityStorage | undefined
 let tracking = false
-let timer: ReturnType<typeof setTimeout> | undefined
 
-async function save() {
-  clearTimeout(timer)
-  timer = undefined
-  if (!activity.value) return
-  // A plain copy: the database cannot store Vue's reactive proxies.
-  const snapshot: Activity = JSON.parse(JSON.stringify(activity.value))
-  snapshot.updatedAt = new Date().toISOString()
-  try {
+const autosave = useAutosave<Activity>({
+  snapshot() {
+    if (!activity.value || !store) return undefined
+    // A plain copy: the database cannot store Vue's reactive proxies.
+    const snapshot: Activity = JSON.parse(JSON.stringify(activity.value))
+    snapshot.updatedAt = new Date().toISOString()
+    return snapshot
+  },
+  async keep(snapshot) {
+    if (pending) await keepPending(pending, snapshot)
+  },
+  async save(snapshot) {
     if (!store) throw new Error('Nothing loaded')
-    await store.save(snapshot)
-    // A newer edit may already be waiting; then the state stays "saving".
-    if (!timer) saveState.value = 'saved'
-  } catch {
-    saveState.value = 'error'
-  }
-}
-
-function saveIfPending() {
-  if (timer) void save()
-}
+    if (pending) await uploadKept(pending, store, snapshot)
+    else await store.save(snapshot)
+  },
+  // Only the account needs the network; the device's storage is always there.
+  isOnline: () => !pending || navigator.onLine,
+})
+const { status: saveStatus, retryIn } = autosave
+const keptInBrowser = ref(false)
 
 watch(
   activity,
   () => {
-    if (!tracking) return
-    saveState.value = 'saving'
-    clearTimeout(timer)
-    timer = setTimeout(save, AUTOSAVE_DELAY_MS)
+    if (tracking) autosave.changed()
   },
   { deep: true },
 )
 
-function onVisibilityChange() {
-  if (document.visibilityState === 'hidden') saveIfPending()
-}
+const loader = useRequest(async () => {
+  const target = await editingStorage()
+  // With an account, what a closed tab left in the browser is settled against
+  // the account first; the Editor always opens what the account then holds.
+  const found = target.pending
+    ? await loadWithPending(target.pending, target.storage, props.id)
+    : await target.storage.get(props.id)
+  return { ...target, activity: found }
+})
 
-onMounted(async () => {
-  document.addEventListener('visibilitychange', onVisibilityChange)
-  store = await activeStorage()
-  const found = await store.get(props.id).catch(() => undefined)
-  if (!found || !registry[found.type]) {
+async function open(request: Promise<boolean>) {
+  if (!(await request) || !loader.data.value) return
+  const loaded = loader.data.value
+  if (!loaded.activity || !registry[loaded.activity.type]) {
     loadState.value = 'missing'
     return
   }
-  activity.value = found
-  editing.value = found.locales[0]
+  store = loaded.storage
+  pending = loaded.pending
+  keptInBrowser.value = pending !== undefined
+  activity.value = loaded.activity
+  editing.value = loaded.activity.locales[0]
   loadState.value = 'ready'
   // Start tracking after the load itself has been processed, so opening
   // an activity does not count as an edit.
   await nextTick()
   tracking = true
-})
+}
 
-onBeforeUnmount(() => {
-  document.removeEventListener('visibilitychange', onVisibilityChange)
-  saveIfPending()
-})
+onMounted(() => open(loader.run()))
 </script>
 
 <template>
-  <p v-if="loadState === 'loading'" class="pt-10 text-ink-muted">{{ t('common.loading') }}</p>
+  <!-- Trying again may work (no connection, server down): unlike "not found" below. -->
+  <LoadError
+    v-if="loader.state.value === 'error' || (loadState === 'loading' && loader.attempts.value > 1)"
+    class="mt-10 max-w-xl"
+    :title="t('editor.loadError')"
+    :safe="t('editor.loadSafe')"
+    :attempts="loader.attempts.value"
+    :busy="loader.state.value === 'loading'"
+    @retry="open(loader.retry())"
+  >
+    <RouterLink :to="{ name: 'library' }" :class="linkButtonClass">
+      {{ t('common.backToActivities') }}
+    </RouterLink>
+  </LoadError>
+
+  <!-- The shape of the editor, shown only when the wait is long enough to notice. -->
+  <div v-else-if="loadState === 'loading'" class="pt-4" aria-busy="true">
+    <span class="sr-only" role="status">{{ loader.slow.value ? t('common.loading') : '' }}</span>
+    <div
+      v-if="loader.slow.value"
+      class="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_27.5rem]"
+    >
+      <div class="space-y-6">
+        <div class="flex items-center gap-3">
+          <SkeletonBlock class="size-[34px] rounded-btn" />
+          <SkeletonBlock class="h-6 w-56 max-w-full" />
+        </div>
+        <div :class="[cardClass, 'space-y-4']">
+          <SkeletonBlock class="h-11 w-2/3" />
+          <SkeletonBlock class="h-20" />
+          <SkeletonBlock class="h-11 w-1/2" />
+        </div>
+        <div :class="[cardClass, 'space-y-4']">
+          <SkeletonBlock class="h-11" />
+          <SkeletonBlock class="h-11" />
+        </div>
+      </div>
+      <SkeletonBlock class="hidden h-96 rounded-card lg:block" />
+    </div>
+  </div>
 
   <div v-else-if="loadState === 'missing' || !activity || !definition" class="pt-10">
     <p class="text-ink-muted">{{ t('common.notFound') }}</p>
@@ -134,7 +179,10 @@ onBeforeUnmount(() => {
     <EditorTopBar
       :activity="activity"
       :title="resolveText(activity.title, locale)"
-      :save-state="saveState"
+      :save-status="saveStatus"
+      :retry-in="retryIn"
+      :kept-in-browser="keptInBrowser"
+      @retry="autosave.retry()"
     />
 
     <div :class="[segmentTrayClass, 'mt-4 lg:hidden']">

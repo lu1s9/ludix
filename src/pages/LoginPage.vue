@@ -10,24 +10,32 @@ import {
   primaryButtonClass,
   secondaryButtonClass,
 } from '@/components/editorStyles'
+import { createCountdown } from '@/composables/useCountdown'
 import { signInWithEmail, signInWithGoogle, user } from '@/session'
 
 const { t } = useI18n()
 const router = useRouter()
 
 const email = ref('')
-const state = ref<'idle' | 'sending' | 'sent' | 'error'>('idle')
+const state = ref<'idle' | 'sending' | 'sent' | 'error' | 'sendError'>('idle')
+
+/** The service takes one request per minute: a failed one can be asked again after this. */
+const RESEND_WAIT_S = 60
+const { seconds: waitSeconds, start: startWait } = createCountdown()
 
 /** Where the sign-in link brings the person back to. */
 const returnTo = `${window.location.origin}/activities`
 
 async function sendLink() {
+  if (state.value === 'sending' || waitSeconds.value > 0) return
   state.value = 'sending'
   try {
     await signInWithEmail(email.value.trim(), returnTo)
     state.value = 'sent'
   } catch {
-    state.value = 'error'
+    // The email written stays in the field; the button shows the wait.
+    state.value = 'sendError'
+    startWait(RESEND_WAIT_S)
   }
 }
 
@@ -115,13 +123,20 @@ const benefits = [
             <button
               type="submit"
               :class="[primaryButtonClass, 'min-h-13 w-full text-base disabled:cursor-wait']"
-              :disabled="state === 'sending'"
+              :disabled="state === 'sending' || waitSeconds > 0"
+              :aria-busy="state === 'sending'"
             >
               <svg v-bind="iconAttrs" class="size-4.5">
                 <rect x="3" y="5" width="18" height="14" rx="2" />
                 <path :d="envelopePath" />
               </svg>
-              {{ t('login.sendLink') }}
+              {{
+                state === 'sending'
+                  ? t('signInLink.sending')
+                  : waitSeconds > 0
+                    ? t('signInLink.wait', { s: waitSeconds })
+                    : t('login.sendLink')
+              }}
             </button>
             <p class="flex items-center gap-2 text-sm text-ink-muted">
               <svg v-bind="iconAttrs" class="size-4 flex-none">
@@ -141,8 +156,12 @@ const benefits = [
             {{ t('login.google') }}
           </button>
 
-          <p v-if="state === 'error'" class="mt-3 text-sm font-medium text-danger" role="alert">
-            {{ t('login.error') }}
+          <p
+            v-if="state === 'error' || state === 'sendError'"
+            class="mt-3 text-sm font-medium text-danger"
+            role="alert"
+          >
+            {{ state === 'error' ? t('login.error') : t('signInLink.error', { s: RESEND_WAIT_S }) }}
           </p>
         </template>
       </template>

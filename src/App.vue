@@ -3,6 +3,7 @@ import { watchEffect } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
 import AppHeader from '@/components/AppHeader.vue'
+import ToastHost from '@/components/ToastHost.vue'
 import { framed } from '@/router'
 
 const { t } = useI18n()
@@ -46,4 +47,5 @@ watchEffect(() => {
       </div>
     </footer>
   </div>
+  <ToastHost />
 </template>

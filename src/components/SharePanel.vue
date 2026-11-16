@@ -3,6 +3,7 @@
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { cloudEnabled } from '@/cloud/client'
+import { useRequest } from '@/composables/useRequest'
 import { resolveText } from '@/core/activity'
 import { buildEmbedCode } from '@/core/export'
 import type { Activity } from '@/core/types'
@@ -19,7 +20,8 @@ const props = defineProps<{ activity: Activity }>()
 const { t } = useI18n()
 
 const shared = ref(false)
-const state = ref<'loading' | 'ready' | 'error'>('loading')
+/** Changing the switch: waiting for the answer, or the last change failed. */
+const toggleState = ref<'idle' | 'saving' | 'error'>('idle')
 const copied = ref<'link' | 'embed'>()
 
 const origin = window.location.origin
@@ -31,30 +33,31 @@ const embedCode = computed(() =>
   ),
 )
 
-async function load() {
+/** Asks the account whether the activity is shared now. */
+const current = useRequest(async () => {
   const cloud = cloudStorage.value
-  if (!cloud) return
-  state.value = 'loading'
-  try {
-    shared.value = await cloud.isShared(props.activity.id)
-    state.value = 'ready'
-  } catch {
-    state.value = 'error'
-  }
+  if (cloud) shared.value = await cloud.isShared(props.activity.id)
+})
+
+function load() {
+  toggleState.value = 'idle'
+  if (cloudStorage.value) void current.run()
 }
 
 async function toggle(event: Event) {
   const cloud = cloudStorage.value
-  const wanted = (event.target as HTMLInputElement).checked
+  const input = event.target as HTMLInputElement
+  const wanted = input.checked
   if (!cloud) return
+  toggleState.value = 'saving'
   try {
     await cloud.setShared(props.activity.id, wanted)
     shared.value = wanted
-    state.value = 'ready'
+    toggleState.value = 'idle'
   } catch {
     // Show what is really stored, not what was clicked.
-    ;(event.target as HTMLInputElement).checked = shared.value
-    state.value = 'error'
+    input.checked = shared.value
+    toggleState.value = 'error'
   }
 }
 
@@ -90,13 +93,25 @@ watch(cloudStorage, load, { immediate: true })
           type="checkbox"
           :class="checkboxClass"
           :checked="shared"
-          :disabled="state === 'loading'"
+          :disabled="current.state.value !== 'success' || toggleState === 'saving'"
           @change="toggle"
         />
         <span>{{ t('share.toggle') }}</span>
       </label>
-      <p v-if="state === 'error'" class="mt-1 text-sm font-medium text-danger" role="alert">
+      <p v-if="toggleState === 'error'" class="mt-1 text-sm font-medium text-danger" role="alert">
         {{ t('share.error') }}
+      </p>
+      <!-- Not knowing the current state is a different failure: the switch waits for it. -->
+      <p
+        v-else-if="current.state.value === 'error'"
+        class="mt-1 text-sm font-medium text-danger"
+        role="alert"
+      >
+        {{ t('share.loadError') }}
+        {{ current.attempts.value >= 2 ? t('request.keepsFailing') : '' }}
+        <button type="button" :class="linkButtonClass" @click="current.retry()">
+          {{ t('request.retry') }}
+        </button>
       </p>
 
       <div v-if="shared" class="mt-2 space-y-3">

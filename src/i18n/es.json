@@ -75,9 +75,16 @@
     "inAccount": "Guardadas en tu cuenta ({email}).",
     "onDevice": "Tienes 1 actividad guardada solo en este dispositivo. | Tienes {n} actividades guardadas solo en este dispositivo.",
     "moveToAccount": "Pasarlas a mi cuenta",
-    "moveError": "No se pudieron pasar todas. Las que faltan siguen en este dispositivo.",
+    "moveError": "No se pudo pasar ninguna. Todas siguen en este dispositivo.",
+    "moving": "Pasando…",
+    "moved": "Se pasó 1 actividad a tu cuenta. | Se pasaron {n} actividades a tu cuenta.",
+    "movedPartial": "Se pasaron {moved} de {total}. La que falta sigue en este dispositivo. | Se pasaron {moved} de {total}. Las {n} que faltan siguen en este dispositivo.",
+    "loadSafe": "Tus actividades no se perdieron.",
+    "loadedAfterError": "Listo: se cargó 1 actividad. | Listo: se cargaron {n} actividades.",
     "import": "Abrir una copia editable",
-    "importError": "No se pudo importar el archivo. Debe ser un JSON descargado desde esta aplicación.",
+    "importInvalid": "Este archivo no es una copia de Tada. Elige el archivo que descargaste con «Copia editable».",
+    "importAnother": "Elegir otro archivo",
+    "importSaveError": "No se pudo guardar la copia. No se agregó nada.",
     "inBrowser": "Se guardan en este navegador.",
     "signInHint": "Inicia sesión para verlas también en otros dispositivos.",
     "create": "Crear actividad",
@@ -102,10 +109,33 @@
     "general": "Datos generales",
     "saving": "Guardando…",
     "saved": "Guardado",
-    "error": "No se pudo guardar",
+    "loadError": "No se pudo abrir esta actividad.",
+    "loadSafe": "Sigue guardada: nada se perdió.",
     "theme": "Tema",
     "languages": "Idiomas",
     "writingIn": "Idioma que estás escribiendo"
+  },
+  "save": {
+    "retrying": "No se pudo guardar · reintentando en {s} s",
+    "failed": "No se pudo guardar",
+    "failedKept": "No se pudo guardar. Tus cambios siguen en este dispositivo.",
+    "failedHere": "No se pudo guardar. Tus cambios siguen en esta pestaña: no la cierres.",
+    "offlineShort": "Sin conexión",
+    "offline": "Sin conexión. Se guarda en este dispositivo y se sube cuando vuelva el internet."
+  },
+  "request": {
+    "retry": "Reintentar",
+    "retrying": "Reintentando…",
+    "checkConnection": "Revisa tu conexión a internet.",
+    "keepsFailing": "Sigue sin responder. Si sigue fallando, intenta en unos minutos."
+  },
+  "toast": {
+    "close": "Cerrar aviso"
+  },
+  "signInLink": {
+    "sending": "Enviando…",
+    "error": "No se pudo enviar. Puedes volver a pedirlo en {s} s.",
+    "wait": "Volver a enviar en {s} s"
   },
   "themes": {
     "default": "Clásico",
@@ -143,10 +173,12 @@
     "link": "Enlace para jugar",
     "copyLink": "Copiar enlace",
     "embed": "Código para insertarla en otra página",
-    "error": "No se pudo cambiar. Inténtalo de nuevo."
+    "error": "No se pudo cambiar. Inténtalo de nuevo.",
+    "loadError": "No se pudo consultar si está compartida."
   },
   "play": {
-    "unavailable": "Esta actividad no está disponible.",
+    "unavailable": "Esta actividad ya no está disponible. Pide a quien te la compartió un enlace nuevo.",
+    "loadError": "No se pudo cargar la actividad.",
     "goHome": "Ir al inicio"
   },
   "export": {
@@ -156,7 +188,8 @@
     "offlineHint": "Un archivo que se abre con doble clic.",
     "editable": "Copia editable",
     "editableHint": "Para respaldarla o dársela a otra persona.",
-    "downloadError": "No se pudo generar el archivo. Inténtalo de nuevo.",
+    "downloadError": "No se pudo generar el archivo. La actividad no cambió.",
+    "generating": "Generando…",
     "embed": "Insertar en tu sitio",
     "embedHint": "Para un blog o plataforma escolar.",
     "showCode": "Ver código",
@@ -170,7 +203,7 @@
   "image": {
     "add": "+ Agregar imagen",
     "remove": "Quitar imagen",
-    "error": "No se pudo leer la imagen. Prueba con otro archivo."
+    "error": "No se pudo leer «{name}». Prueba con un JPG o PNG."
   },
   "csv": {
     "title": "Importar desde una hoja de cálculo",

@@ -7,17 +7,19 @@ import { dangerButtonClass, fileLabelFocusClass, linkButtonClass } from './edito
 /** The image as a data URI, or undefined when there is none. */
 const image = defineModel<string | undefined>({ required: true })
 const { t } = useI18n()
-const failed = ref(false)
+/** The name of the file that could not be read, if the last one failed. */
+const failedName = ref<string>()
 
 async function pick(event: Event) {
   const input = event.target as HTMLInputElement
   const file = input.files?.[0]
   if (!file) return
-  failed.value = false
+  failedName.value = undefined
   try {
     image.value = await compressImage(file)
   } catch {
-    failed.value = true
+    // The same file would fail again: no retry, the message asks for another format.
+    failedName.value = file.name
   } finally {
     // Lets the same file be picked again.
     input.value = ''
@@ -37,6 +39,8 @@ async function pick(event: Event) {
       {{ t('image.add') }}
       <input type="file" accept="image/*" class="sr-only" @change="pick" />
     </label>
-    <p v-if="failed" class="mt-1 text-sm text-danger" role="alert">{{ t('image.error') }}</p>
+    <p v-if="failedName" class="mt-1 text-sm text-danger" role="alert">
+      {{ t('image.error', { name: failedName }) }}
+    </p>
   </div>
 </template>

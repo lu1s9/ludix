@@ -75,9 +75,16 @@
     "inAccount": "Saved in your account ({email}).",
     "onDevice": "You have 1 activity saved only on this device. | You have {n} activities saved only on this device.",
     "moveToAccount": "Move them to my account",
-    "moveError": "Not all of them could be moved. The rest are still on this device.",
+    "moveError": "None of them could be moved. They are all still on this device.",
+    "moving": "Moving…",
+    "moved": "1 activity was moved to your account. | {n} activities were moved to your account.",
+    "movedPartial": "{moved} of {total} were moved. The one left is still on this device. | {moved} of {total} were moved. The {n} left are still on this device.",
+    "loadSafe": "Your activities were not lost.",
+    "loadedAfterError": "Done: 1 activity loaded. | Done: {n} activities loaded.",
     "import": "Open an editable copy",
-    "importError": "The file could not be imported. It must be a JSON file downloaded from this app.",
+    "importInvalid": "This file is not a Tada copy. Choose the file you downloaded with “Editable copy”.",
+    "importAnother": "Choose another file",
+    "importSaveError": "The copy could not be saved. Nothing was added.",
     "inBrowser": "They are saved in this browser.",
     "signInHint": "Sign in to see them on other devices too.",
     "create": "Create activity",
@@ -102,10 +109,33 @@
     "general": "General details",
     "saving": "Saving…",
     "saved": "Saved",
-    "error": "Could not save",
+    "loadError": "This activity could not be opened.",
+    "loadSafe": "It is still saved: nothing was lost.",
     "theme": "Theme",
     "languages": "Languages",
     "writingIn": "Language you are writing"
+  },
+  "save": {
+    "retrying": "Couldn't save · retrying in {s} s",
+    "failed": "Couldn't save",
+    "failedKept": "Couldn't save. Your changes are still on this device.",
+    "failedHere": "Couldn't save. Your changes are still in this tab: don't close it.",
+    "offlineShort": "Offline",
+    "offline": "Offline. Saved on this device and uploaded when you're back online."
+  },
+  "request": {
+    "retry": "Try again",
+    "retrying": "Trying again…",
+    "checkConnection": "Check your internet connection.",
+    "keepsFailing": "Still not responding. If it keeps failing, try again in a few minutes."
+  },
+  "toast": {
+    "close": "Close notice"
+  },
+  "signInLink": {
+    "sending": "Sending…",
+    "error": "Couldn't send it. You can ask again in {s} s.",
+    "wait": "Send again in {s} s"
   },
   "themes": {
     "default": "Classic",
@@ -143,10 +173,12 @@
     "link": "Link to play",
     "copyLink": "Copy link",
     "embed": "Code to embed it in another page",
-    "error": "Could not change it. Please try again."
+    "error": "Could not change it. Please try again.",
+    "loadError": "Could not check whether it is shared."
   },
   "play": {
-    "unavailable": "This activity is not available.",
+    "unavailable": "This activity is no longer available. Ask whoever shared it for a new link.",
+    "loadError": "The activity could not be loaded.",
     "goHome": "Go to the home page"
   },
   "export": {
@@ -156,7 +188,8 @@
     "offlineHint": "A file that opens with a double click.",
     "editable": "Editable copy",
     "editableHint": "To back it up or give it to someone else.",
-    "downloadError": "The file could not be created. Please try again.",
+    "downloadError": "The file could not be created. The activity did not change.",
+    "generating": "Preparing…",
     "embed": "Embed on your site",
     "embedHint": "For a blog or school platform.",
     "showCode": "Show code",
@@ -170,7 +203,7 @@
   "image": {
     "add": "+ Add image",
     "remove": "Remove image",
-    "error": "The image could not be read. Try another file."
+    "error": "Couldn't read “{name}”. Try a JPG or PNG."
   },
   "csv": {
     "title": "Import from a spreadsheet",

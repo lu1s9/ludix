@@ -1,19 +1,47 @@
 <script setup lang="ts">
 // The bar that stays at the top of the editor: the way back, what is being
 // edited and whether it is saved, and the actions on the whole activity.
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+import type { SaveStatus } from '@/composables/useAutosave'
 import type { Activity } from '@/core/types'
-import { ghostButtonClass, iconAttrs, primaryButtonClass } from './editorStyles'
+import {
+  ghostButtonClass,
+  iconAttrs,
+  primaryButtonClass,
+  secondaryButtonClass,
+} from './editorStyles'
 import SharePopover from './SharePopover.vue'
 import TypeIcon from './TypeIcon.vue'
 
-defineProps<{
+const props = defineProps<{
   activity: Activity
   /** The title in the language being written. */
   title: string
-  saveState: 'saved' | 'saving' | 'error'
+  saveStatus: SaveStatus
+  /** Seconds until the next automatic retry, while retrying. */
+  retryIn: number
+  /** Unsaved changes are kept in the browser (account activities); otherwise only in this tab. */
+  keptInBrowser: boolean
 }>()
+const emit = defineEmits<{ retry: [] }>()
 const { t } = useI18n()
+
+/** The short status next to the activity type. */
+const statusText = computed(() => {
+  switch (props.saveStatus) {
+    case 'saved':
+      return t('editor.saved')
+    case 'saving':
+      return t('editor.saving')
+    case 'retrying':
+      return t('save.retrying', { s: props.retryIn })
+    case 'offline':
+      return t('save.offlineShort')
+    default:
+      return t('save.failed')
+  }
+})
 </script>
 
 <template>
@@ -38,18 +66,21 @@ const { t } = useI18n()
             <span aria-hidden="true">·</span>
             <span
               class="inline-flex items-center gap-1"
-              :class="{ 'font-semibold text-danger': saveState === 'error' }"
+              :class="{
+                'font-semibold text-danger': saveStatus === 'retrying' || saveStatus === 'failed',
+                'font-semibold text-warn': saveStatus === 'offline',
+              }"
               role="status"
             >
               <svg
-                v-if="saveState === 'saved'"
+                v-if="saveStatus === 'saved'"
                 v-bind="iconAttrs"
                 stroke-width="3"
                 class="size-3.5"
               >
                 <path d="M5 12.5l4.5 4.5L19 7.5" />
               </svg>
-              {{ t(`editor.${saveState}`) }}
+              {{ statusText }}
             </span>
           </span>
         </div>
@@ -73,5 +104,25 @@ const { t } = useI18n()
         </RouterLink>
       </div>
     </div>
+    <!-- What is safe and what can be done, once saving needs the person's attention. -->
+    <div
+      v-if="saveStatus === 'failed'"
+      class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-row bg-danger-soft px-4 py-2 text-[15px] font-medium text-danger"
+      role="alert"
+    >
+      <p class="flex-[1_1_16rem] py-1.5">
+        {{ t(keptInBrowser ? 'save.failedKept' : 'save.failedHere') }}
+      </p>
+      <button type="button" :class="secondaryButtonClass" @click="emit('retry')">
+        {{ t('request.retry') }}
+      </button>
+    </div>
+    <p
+      v-else-if="saveStatus === 'offline'"
+      class="mt-3 rounded-row bg-warn-soft px-4 py-3 text-[15px] font-medium text-warn"
+      role="alert"
+    >
+      {{ t('save.offline') }}
+    </p>
   </header>
 </template>

@@ -1,0 +1,246 @@
+import 'fake-indexeddb/auto'
+import { beforeEach, describe, expect, it } from 'vitest'
+import { createActivity } from './activity'
+import {
+  createPendingStorage,
+  keepPending,
+  keepThenUpload,
+  loadWithPending,
+  saveUnlessOlder,
+  uploadAllPending,
+  uploadKept,
+} from './pendingSync'
+import { createIndexedDbStorage, type ActivityStorage } from './storage'
+import type { Activity } from './types'
+
+let counter = 0
+let device: ActivityStorage
+let pending: ActivityStorage
+let cloud: ActivityStorage & { failing: boolean; saves: Activity[] }
+
+function activity(overrides: Partial<Activity> = {}): Activity {
+  return {
+    ...createActivity('multiple-choice', { questions: [], shuffle: false }, 'es'),
+    ...overrides,
+  }
+}
+
+/** Stands in for the account: a storage that can be made to fail like a dropped network. */
+function fakeCloud(name: string) {
+  const inner = createIndexedDbStorage(name)
+  const check = () => {
+    if (fake.failing) throw new Error('network')
+  }
+  const fake = {
+    failing: false,
+    saves: [] as Activity[],
+    async list() {
+      check()
+      return inner.list()
+    },
+    async get(id: string) {
+      check()
+      return inner.get(id)
+    },
+    async save(item: Activity) {
+      check()
+      fake.saves.push(item)
+      await inner.save(item)
+    },
+    async remove(id: string) {
+      check()
+      await inner.remove(id)
+    },
+  }
+  return fake
+}
+
+beforeEach(() => {
+  counter++
+  device = createIndexedDbStorage(`device-${counter}`)
+  pending = createPendingStorage(`user-${counter}`)
+  cloud = fakeCloud(`cloud-${counter}`)
+})
+
+describe('pending changes of an account activity', () => {
+  it('are kept apart from the activities of the device', async () => {
+    const edited = activity()
+    await pending.save(edited)
+    expect(await device.list()).toEqual([])
+    expect(await createIndexedDbStorage().list()).toEqual([])
+  })
+
+  it('are kept apart for each account', async () => {
+    await pending.save(activity())
+    expect(await createPendingStorage(`someone-else-${counter}`).list()).toEqual([])
+  })
+
+  it('stay in the browser when the upload fails', async () => {
+    const edited = activity({ title: { es: 'Edited' } })
+    cloud.failing = true
+    await expect(keepThenUpload(pending, cloud, edited)).rejects.toThrow('network')
+    expect(await pending.get(edited.id)).toEqual(edited)
+  })
+
+  it('are cleared once uploaded', async () => {
+    const edited = activity()
+    await keepThenUpload(pending, cloud, edited)
+    expect(cloud.saves).toEqual([edited])
+    expect(await pending.list()).toEqual([])
+  })
+
+  it('are not cleared by the upload of an older version', async () => {
+    const older = activity({ updatedAt: '2026-01-01T00:00:00.000Z' })
+    const newer = { ...older, updatedAt: '2026-01-02T00:00:00.000Z' }
+    // The newer change is kept while the older upload is still on its way.
+    const slowCloud: ActivityStorage = {
+      ...cloud,
+      async save(item) {
+        await pending.save(newer)
+        await cloud.save(item)
+      },
+    }
+    await keepThenUpload(pending, slowCloud, older)
+    expect(await pending.get(older.id)).toEqual(newer)
+  })
+})
+
+describe('saveUnlessOlder', () => {
+  it('saves an activity the account does not have', async () => {
+    const item = activity()
+    await saveUnlessOlder(cloud, item)
+    expect(cloud.saves).toEqual([item])
+  })
+
+  it('replaces an older copy', async () => {
+    const old = activity({ updatedAt: '2026-01-01T00:00:00.000Z' })
+    await cloud.save(old)
+    const recent = { ...old, updatedAt: '2026-01-02T00:00:00.000Z' }
+    await saveUnlessOlder(cloud, recent)
+    expect(await cloud.get(old.id)).toEqual(recent)
+  })
+
+  it('never overwrites a copy that is newer or just as recent', async () => {
+    const recent = activity({ updatedAt: '2026-01-02T00:00:00.000Z', title: { es: 'Cloud' } })
+    await cloud.save(recent)
+    await saveUnlessOlder(cloud, { ...recent, updatedAt: '2026-01-01T00:00:00.000Z', title: {} })
+    await saveUnlessOlder(cloud, { ...recent, title: { es: 'Same date' } })
+    expect(await cloud.get(recent.id)).toEqual(recent)
+  })
+})
+
+describe('loadWithPending', () => {
+  it('returns the account copy when nothing is pending', async () => {
+    const item = activity()
+    await cloud.save(item)
+    expect(await loadWithPending(pending, cloud, item.id)).toEqual(item)
+  })
+
+  it('returns nothing for an unknown activity', async () => {
+    expect(await loadWithPending(pending, cloud, 'missing')).toBeUndefined()
+  })
+
+  it('uploads a left-over copy that is newer, with the date it was written', async () => {
+    const old = activity({ updatedAt: '2026-01-01T00:00:00.000Z' })
+    await cloud.save(old)
+    const edited = { ...old, updatedAt: '2026-01-02T00:00:00.000Z', title: { es: 'Edited' } }
+    await pending.save(edited)
+
+    expect(await loadWithPending(pending, cloud, old.id)).toEqual(edited)
+    expect(cloud.saves).toEqual([old, edited])
+    expect(await cloud.get(old.id)).toEqual(edited)
+    expect(await pending.list()).toEqual([])
+  })
+
+  it('discards a left-over copy the account has overtaken, leaving the account untouched', async () => {
+    const stale = activity({ updatedAt: '2026-01-01T00:00:00.000Z', title: { es: 'Stale' } })
+    await pending.save(stale)
+    const recent = { ...stale, updatedAt: '2026-01-02T00:00:00.000Z', title: { es: 'Recent' } }
+    await cloud.save(recent)
+
+    expect(await loadWithPending(pending, cloud, stale.id)).toEqual(recent)
+    expect(cloud.saves).toEqual([recent])
+    expect(await cloud.get(stale.id)).toEqual(recent)
+    expect(await pending.list()).toEqual([])
+  })
+
+  it('does not open a left-over copy while the account cannot be read', async () => {
+    const stale = activity({ updatedAt: '2026-01-01T00:00:00.000Z', title: { es: 'Stale' } })
+    await pending.save(stale)
+    const recent = { ...stale, updatedAt: '2026-01-02T00:00:00.000Z', title: { es: 'Recent' } }
+    await cloud.save(recent)
+
+    // The first read fails: nothing is opened, and the copy waits.
+    cloud.failing = true
+    await expect(loadWithPending(pending, cloud, stale.id)).rejects.toThrow('network')
+    expect(await pending.get(stale.id)).toEqual(stale)
+
+    // Once the account answers, its newer copy wins and is never written over.
+    cloud.failing = false
+    expect(await loadWithPending(pending, cloud, stale.id)).toEqual(recent)
+    expect(cloud.saves).toEqual([recent])
+    expect(await cloud.get(stale.id)).toEqual(recent)
+    expect(await pending.list()).toEqual([])
+  })
+
+  it('fails when the account cannot be reached and nothing is pending', async () => {
+    cloud.failing = true
+    await expect(loadWithPending(pending, cloud, 'any')).rejects.toThrow('network')
+  })
+})
+
+describe('writes to the browser copy', () => {
+  /** A storage whose first save takes longer than the ones after it. */
+  function slowFirstSave(inner: ActivityStorage): ActivityStorage {
+    let first = true
+    return {
+      ...inner,
+      async save(item) {
+        if (first) {
+          first = false
+          await new Promise((resolve) => setTimeout(resolve, 20))
+        }
+        await inner.save(item)
+      },
+    }
+  }
+
+  it('land in the order they were asked for', async () => {
+    const slow = slowFirstSave(pending)
+    const older = activity({ updatedAt: '2026-01-01T00:00:00.000Z' })
+    const newer = { ...older, updatedAt: '2026-01-02T00:00:00.000Z' }
+    await Promise.all([keepPending(slow, older), keepPending(slow, newer)])
+    expect(await pending.get(older.id)).toEqual(newer)
+  })
+
+  it('are not removed by an upload that ends while a newer one is being written', async () => {
+    const older = activity({ updatedAt: '2026-01-01T00:00:00.000Z' })
+    const newer = { ...older, updatedAt: '2026-01-02T00:00:00.000Z' }
+    await keepPending(pending, older)
+    await Promise.all([uploadKept(pending, cloud, older), keepPending(pending, newer)])
+    expect(await pending.get(older.id)).toEqual(newer)
+  })
+})
+
+describe('uploadAllPending', () => {
+  it('uploads what is newer, drops what is stale, and keeps what could not go up', async () => {
+    const edited = activity({ updatedAt: '2026-01-02T00:00:00.000Z' })
+    await cloud.save({ ...edited, updatedAt: '2026-01-01T00:00:00.000Z' })
+    const stale = activity({ updatedAt: '2026-01-01T00:00:00.000Z' })
+    const recent = { ...stale, updatedAt: '2026-01-03T00:00:00.000Z' }
+    await cloud.save(recent)
+    await pending.save(edited)
+    await pending.save(stale)
+
+    await uploadAllPending(pending, cloud)
+    expect(await cloud.get(edited.id)).toEqual(edited)
+    expect(await cloud.get(stale.id)).toEqual(recent)
+    expect(await pending.list()).toEqual([])
+
+    const offline = activity()
+    await pending.save(offline)
+    cloud.failing = true
+    await uploadAllPending(pending, cloud)
+    expect(await pending.get(offline.id)).toEqual(offline)
+  })
+})
