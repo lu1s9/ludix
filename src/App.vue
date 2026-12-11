@@ -42,12 +42,20 @@ watchEffect(() => {
         :class="$route.meta.wide ? 'max-w-340' : 'max-w-280'"
       >
         <span>{{ $t('footer.license') }}</span>
-        <a
-          href="https://github.com/lu1s9/ludix"
-          class="underline underline-offset-4 hover:text-ink"
-        >
-          {{ $t('about.repository') }}
-        </a>
+        <nav class="flex flex-wrap items-center gap-4" :aria-label="$t('footer.links')">
+          <RouterLink to="/privacy" class="underline underline-offset-4 hover:text-ink">
+            {{ $t('legal.privacy.title') }}
+          </RouterLink>
+          <RouterLink to="/terms" class="underline underline-offset-4 hover:text-ink">
+            {{ $t('legal.terms.title') }}
+          </RouterLink>
+          <a
+            href="https://github.com/lu1s9/ludix"
+            class="underline underline-offset-4 hover:text-ink"
+          >
+            {{ $t('about.repository') }}
+          </a>
+        </nav>
       </div>
     </footer>
   </div>

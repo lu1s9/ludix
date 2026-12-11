@@ -163,14 +163,21 @@
     "intro": "La cuenta es opcional. Sirve para guardar tus actividades en la nube, abrirlas en otros dispositivos y compartirlas con un enlace.",
     "unavailable": "Las cuentas no están disponibles en esta instalación. Todo lo demás funciona sin cuenta.",
     "email": "Correo electrónico",
-    "sendLink": "Enviarme un enlace de acceso",
-    "noPassword": "Sin contraseña: te enviamos un enlace para entrar.",
+    "sendLink": "Enviarme un código de acceso",
+    "noPassword": "Sin contraseña: te enviamos un código de 6 dígitos y un enlace a tu correo.",
+    "orEmail": "o con tu correo",
     "google": "Continuar con Google",
     "sentTitle": "Revisa tu correo",
-    "sentBody": "Enviamos un enlace de acceso a {email}. Ábrelo en este dispositivo para entrar.",
-    "sentStep1": "Abre tu correo en este mismo dispositivo.",
-    "sentStep2": "Busca el mensaje de Ludix (revisa también la carpeta de spam).",
-    "sentStep3": "Toca el enlace y llegarás a Mis actividades.",
+    "sentBody": "Enviamos un código de 6 dígitos y un enlace de acceso a {email}.",
+    "codeLabel": "Código de 6 dígitos",
+    "verifyCode": "Entrar",
+    "verifying": "Verificando…",
+    "codeInvalid": "Ese código no es válido o ya venció. Revisa el correo o pide uno nuevo.",
+    "resendCode": "Reenviar código",
+    "changeEmail": "Usar otro correo",
+    "sentStep1": "Abre el mensaje de Ludix (revisa también la carpeta de spam).",
+    "sentStep2": "Escribe aquí el código de 6 dígitos, incluso si abriste el correo en otro dispositivo.",
+    "sentStep3": "Si estás en este mismo dispositivo, también puedes tocar el botón del correo.",
     "error": "No se pudo iniciar sesión. Inténtalo de nuevo en unos minutos.",
     "benefitsTitle": "Con una cuenta puedes…",
     "benefitCloud": "Guardar tus actividades en la nube.",
@@ -468,7 +475,59 @@
       "description": "Completa la cuadrícula a partir de las pistas."
     }
   },
+  "legal": {
+    "updated": "Última actualización: diciembre de 2026.",
+    "privacy": {
+      "title": "Privacidad",
+      "intro": "Ludix está diseñado para recoger la menor cantidad posible de datos. Puedes usarlo sin crear una cuenta.",
+      "sections": {
+        "noAccount": {
+          "title": "Sin cuenta",
+          "body": "Todas tus actividades e imágenes se guardan únicamente en tu navegador (IndexedDB). No se envía ningún contenido a nuestros servidores."
+        },
+        "withAccount": {
+          "title": "Con cuenta opcional",
+          "body": "Si inicias sesión por correo o con Google, almacenamos tu dirección de correo electrónico, tus actividades y las imágenes que subas para sincronizarlas entre dispositivos y permitir compartirlas por enlace. El almacenamiento se gestiona sobre Supabase."
+        },
+        "shared": {
+          "title": "Actividades compartidas",
+          "body": "Solo las actividades en las que actives explícitamente el enlace compartido pueden ser abiertas por otras personas que conozcan esa dirección. Las actividades privadas solo son accesibles desde tu cuenta."
+        },
+        "cookies": {
+          "title": "Sin anuncios ni rastreadores",
+          "body": "No mostramos publicidad, no vendemos datos ni usamos cookies de seguimiento de terceros. Solo almacenamos los datos técnicos necesarios para mantener tu sesión y tu idioma preferido."
+        },
+        "deletion": {
+          "title": "Control y eliminación",
+          "body": "Puedes descargar una copia editable de tus actividades o borrarlas en cualquier momento desde «Mis actividades»."
+        }
+      }
+    },
+    "terms": {
+      "title": "Términos de uso",
+      "intro": "Al usar Ludix aceptas estas condiciones simples y transparentes.",
+      "sections": {
+        "free": {
+          "title": "Gratis y software libre",
+          "body": "Ludix es gratuito, sin planes de pago ni anuncios. Su código fuente se distribuye bajo licencia AGPL-3.0."
+        },
+        "ownership": {
+          "title": "Lo que creas es tuyo",
+          "body": "Los textos, imágenes y actividades que crees te pertenecen. Los archivos HTML que exportes con Ludix cuentan con una excepción de licencia para que puedas usarlos, alojarlos y compartirlos libremente."
+        },
+        "acceptableUse": {
+          "title": "Uso responsable",
+          "body": "Eres responsable del contenido que publiques o compartas mediante enlaces. No está permitido subir material ilegal, malicioso o abusar de los límites de almacenamiento del servicio."
+        },
+        "warranty": {
+          "title": "Disponibilidad",
+          "body": "Ludix se ofrece tal cual, sin garantías de disponibilidad ininterrumpida. Te recomendamos conservar copias editables o archivos HTML de tus actividades importantes."
+        }
+      }
+    }
+  },
   "footer": {
-    "license": "Software libre bajo licencia AGPL-3.0."
+    "license": "Software libre bajo licencia AGPL-3.0.",
+    "links": "Enlaces del proyecto"
   }
 }

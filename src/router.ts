@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import EditorPage from './pages/EditorPage.vue'
 import HomePage from './pages/HomePage.vue'
+import LegalPage from './pages/LegalPage.vue'
 import LibraryPage from './pages/LibraryPage.vue'
 import LoginPage from './pages/LoginPage.vue'
 import PlayPage from './pages/PlayPage.vue'
@@ -49,6 +50,20 @@ export const router = createRouter({
       meta: { title: 'print.print' },
     },
     { path: '/login', name: 'login', component: LoginPage, meta: { title: 'login.title' } },
+    {
+      path: '/privacy',
+      name: 'privacy',
+      component: LegalPage,
+      props: { kind: 'privacy' },
+      meta: { title: 'legal.privacy.title' },
+    },
+    {
+      path: '/terms',
+      name: 'terms',
+      component: LegalPage,
+      props: { kind: 'terms' },
+      meta: { title: 'legal.terms.title' },
+    },
     // Unknown paths fall back to home.
     { path: '/:pathMatch(.*)*', redirect: '/' },
   ],

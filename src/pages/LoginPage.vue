@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import { cloudEnabled, googleSignInEnabled } from '@/cloud/client'
@@ -11,32 +11,59 @@ import {
   secondaryButtonClass,
 } from '@/components/editorStyles'
 import { createCountdown } from '@/composables/useCountdown'
-import { signInWithEmail, signInWithGoogle, user } from '@/session'
+import { signInWithEmail, signInWithGoogle, user, verifyEmailCode } from '@/session'
 
 const { t } = useI18n()
 const router = useRouter()
 
 const email = ref('')
-const state = ref<'idle' | 'sending' | 'sent' | 'error' | 'sendError'>('idle')
+const code = ref('')
+const state = ref<'idle' | 'sending' | 'sent' | 'verifying' | 'error' | 'sendError'>('idle')
+const codeError = ref(false)
 
-/** The service takes one request per minute: a failed one can be asked again after this. */
+/** The service takes one request per minute: a failed or repeated one waits this long. */
 const RESEND_WAIT_S = 60
 const { seconds: waitSeconds, start: startWait } = createCountdown()
 
 /** Where the sign-in link brings the person back to. */
 const returnTo = `${window.location.origin}/activities`
 
+const normalizedCode = computed(() => code.value.replace(/\D/g, '').slice(0, 6))
+const sentView = computed(() => state.value === 'sent' || state.value === 'verifying')
+
 async function sendLink() {
   if (state.value === 'sending' || waitSeconds.value > 0) return
+  const wasSent = sentView.value
+  codeError.value = false
   state.value = 'sending'
   try {
     await signInWithEmail(email.value.trim(), returnTo)
+    code.value = ''
     state.value = 'sent'
+    startWait(RESEND_WAIT_S)
   } catch {
     // The email written stays in the field; the button shows the wait.
-    state.value = 'sendError'
+    state.value = wasSent ? 'sent' : 'sendError'
     startWait(RESEND_WAIT_S)
   }
+}
+
+async function submitCode() {
+  if (state.value === 'verifying' || normalizedCode.value.length !== 6) return
+  codeError.value = false
+  state.value = 'verifying'
+  try {
+    await verifyEmailCode(email.value.trim(), normalizedCode.value)
+  } catch {
+    codeError.value = true
+    state.value = 'sent'
+  }
+}
+
+function changeEmail() {
+  code.value = ''
+  codeError.value = false
+  state.value = 'idle'
 }
 
 async function useGoogle() {
@@ -80,7 +107,7 @@ const benefits = [
     <section
       class="flex min-w-0 flex-[999_1_26rem] flex-col justify-center rounded-card border border-line bg-white p-6 sm:p-10"
     >
-      <div v-if="cloudEnabled && state === 'sent'" role="status">
+      <div v-if="cloudEnabled && sentView" role="status">
         <span
           class="flex size-16 items-center justify-center rounded-card bg-sand text-ink"
           aria-hidden="true"
@@ -94,7 +121,54 @@ const benefits = [
           {{ t('login.sentTitle') }}
         </h1>
         <p class="mt-3 leading-relaxed text-ink-muted">{{ t('login.sentBody', { email }) }}</p>
-        <ol class="mt-4.5 list-decimal space-y-2 rounded-row bg-paper py-4 pr-4.5 pl-9 text-[15px]">
+
+        <form class="mt-5 flex flex-col gap-3.5" @submit.prevent="submitCode">
+          <div class="flex flex-col gap-1.5">
+            <label for="login-code" :class="fieldLabelClass">{{ t('login.codeLabel') }}</label>
+            <input
+              id="login-code"
+              v-model="code"
+              type="text"
+              inputmode="numeric"
+              autocomplete="one-time-code"
+              maxlength="6"
+              placeholder="000000"
+              :class="[inputClass, 'min-h-13 text-center font-mono text-2xl tracking-[0.35em]']"
+              @input="codeError = false"
+            />
+          </div>
+          <button
+            type="submit"
+            :class="[primaryButtonClass, 'min-h-13 w-full text-base disabled:cursor-not-allowed']"
+            :disabled="state === 'verifying' || normalizedCode.length !== 6"
+            :aria-busy="state === 'verifying'"
+          >
+            {{ state === 'verifying' ? t('login.verifying') : t('login.verifyCode') }}
+          </button>
+          <p v-if="codeError" class="text-sm font-medium text-danger" role="alert">
+            {{ t('login.codeInvalid') }}
+          </p>
+        </form>
+
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-2 text-sm">
+          <button
+            type="button"
+            class="cursor-pointer font-medium text-ink underline underline-offset-4 disabled:cursor-not-allowed disabled:text-ink-muted disabled:no-underline"
+            :disabled="waitSeconds > 0"
+            @click="sendLink"
+          >
+            {{ waitSeconds > 0 ? t('signInLink.wait', { s: waitSeconds }) : t('login.resendCode') }}
+          </button>
+          <button
+            type="button"
+            class="cursor-pointer text-ink-muted underline underline-offset-4 hover:text-ink"
+            @click="changeEmail"
+          >
+            {{ t('login.changeEmail') }}
+          </button>
+        </div>
+
+        <ol class="mt-5 list-decimal space-y-2 rounded-row bg-paper py-4 pr-4.5 pl-9 text-[15px]">
           <li>{{ t('login.sentStep1') }}</li>
           <li>{{ t('login.sentStep2') }}</li>
           <li>{{ t('login.sentStep3') }}</li>
@@ -108,7 +182,46 @@ const benefits = [
         <p v-if="!cloudEnabled" class="mt-6 text-ink-muted">{{ t('login.unavailable') }}</p>
 
         <template v-else>
-          <form class="mt-6 flex flex-col gap-4" @submit.prevent="sendLink">
+          <div v-if="googleSignInEnabled" class="mt-6 flex flex-col gap-5">
+            <button
+              type="button"
+              :class="[secondaryButtonClass, 'min-h-13 w-full gap-3 text-base font-semibold']"
+              @click="useGoogle"
+            >
+              <svg class="size-5 flex-none" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="#4285F4"
+                  d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.3h6.45a5.52 5.52 0 0 1-2.39 3.62v3h3.87c2.26-2.08 3.56-5.15 3.56-8.65z"
+                />
+                <path
+                  fill="#34A853"
+                  d="M12 24c3.24 0 5.95-1.07 7.93-2.9l-3.87-3a7.17 7.17 0 0 1-10.67-3.77H1.4v3.1A12 12 0 0 0 12 24z"
+                />
+                <path
+                  fill="#FBBC05"
+                  d="M5.39 14.33a7.2 7.2 0 0 1 0-4.66v-3.1H1.4a12 12 0 0 0 0 10.86l3.99-3.1z"
+                />
+                <path
+                  fill="#EA4335"
+                  d="M12 4.75c1.76 0 3.34.61 4.59 1.8l3.44-3.44C17.94 1.19 15.23 0 12 0A12 12 0 0 0 1.4 6.57l3.99 3.1A7.16 7.16 0 0 1 12 4.75z"
+                />
+              </svg>
+              {{ t('login.google') }}
+            </button>
+            <div
+              class="flex items-center gap-3 text-xs font-medium tracking-wide text-ink-muted uppercase"
+            >
+              <span class="h-px flex-1 bg-line" aria-hidden="true" />
+              <span>{{ t('login.orEmail') }}</span>
+              <span class="h-px flex-1 bg-line" aria-hidden="true" />
+            </div>
+          </div>
+
+          <form
+            class="flex flex-col gap-4"
+            :class="googleSignInEnabled ? 'mt-5' : 'mt-6'"
+            @submit.prevent="sendLink"
+          >
             <div class="flex flex-col gap-1.5">
               <label for="login-email" :class="fieldLabelClass">{{ t('login.email') }}</label>
               <input
@@ -146,15 +259,6 @@ const benefits = [
               {{ t('login.noPassword') }}
             </p>
           </form>
-
-          <button
-            v-if="googleSignInEnabled"
-            type="button"
-            :class="[secondaryButtonClass, 'mt-4 min-h-13 w-full text-base']"
-            @click="useGoogle"
-          >
-            {{ t('login.google') }}
-          </button>
 
           <p
             v-if="state === 'error' || state === 'sendError'"

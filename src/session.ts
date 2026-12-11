@@ -89,6 +89,16 @@ export async function signInWithEmail(email: string, redirectTo: string): Promis
   if (error) throw error
 }
 
+export async function verifyEmailCode(email: string, token: string): Promise<void> {
+  const client = await getClient()
+  const { error } = await client.auth.verifyOtp({
+    email,
+    token: token.replace(/\s+/g, ''),
+    type: 'email',
+  })
+  if (error) throw error
+}
+
 export async function signInWithGoogle(redirectTo: string): Promise<void> {
   const client = await getClient()
   const { error } = await client.auth.signInWithOAuth({

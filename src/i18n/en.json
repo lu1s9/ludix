@@ -163,14 +163,21 @@
     "intro": "An account is optional. It saves your activities to the cloud, so you can open them on other devices and share them with a link.",
     "unavailable": "Accounts are not available in this installation. Everything else works without one.",
     "email": "Email",
-    "sendLink": "Email me a sign-in link",
-    "noPassword": "No password: we email you a link to sign in.",
+    "sendLink": "Email me a sign-in code",
+    "noPassword": "No password: we email you a 6-digit code and a sign-in link.",
+    "orEmail": "or with email",
     "google": "Continue with Google",
     "sentTitle": "Check your email",
-    "sentBody": "We sent a sign-in link to {email}. Open it on this device to sign in.",
-    "sentStep1": "Open your email on this same device.",
-    "sentStep2": "Look for the message from Ludix (check your spam folder too).",
-    "sentStep3": "Tap the link and you will land on My activities.",
+    "sentBody": "We sent a 6-digit code and a sign-in link to {email}.",
+    "codeLabel": "6-digit code",
+    "verifyCode": "Sign in",
+    "verifying": "Checking…",
+    "codeInvalid": "That code is invalid or expired. Check your email or ask for a new one.",
+    "resendCode": "Resend code",
+    "changeEmail": "Use another email",
+    "sentStep1": "Open the message from Ludix (check your spam folder too).",
+    "sentStep2": "Enter the 6-digit code here, even if you opened your email on another device.",
+    "sentStep3": "If you are on this same device, you can also tap the button in the email.",
     "error": "Could not sign in. Please try again in a few minutes.",
     "benefitsTitle": "With an account you can…",
     "benefitCloud": "Save your activities to the cloud.",
@@ -468,7 +475,59 @@
       "description": "Fill in the grid using the clues."
     }
   },
+  "legal": {
+    "updated": "Last updated: December 2026.",
+    "privacy": {
+      "title": "Privacy",
+      "intro": "Ludix is designed to collect as little data as possible. You can use it without an account.",
+      "sections": {
+        "noAccount": {
+          "title": "Without an account",
+          "body": "All of your activities and images stay in your browser (IndexedDB). Nothing is sent to our servers."
+        },
+        "withAccount": {
+          "title": "With an optional account",
+          "body": "If you sign in with email or Google, we store your email address, your activities and the images you upload so they sync across devices and can be shared by link. Cloud storage is hosted on Supabase."
+        },
+        "shared": {
+          "title": "Shared activities",
+          "body": "Only activities where you explicitly turn on link sharing can be opened by others who have that link. Private activities are readable only from your account."
+        },
+        "cookies": {
+          "title": "No ads or trackers",
+          "body": "We do not show ads, sell data or use third-party tracking cookies. We only store the technical data required to keep your session and language preference."
+        },
+        "deletion": {
+          "title": "Control and deletion",
+          "body": "You can download an editable copy of your activities or delete them at any time from My activities."
+        }
+      }
+    },
+    "terms": {
+      "title": "Terms of use",
+      "intro": "By using Ludix you agree to these simple, plain terms.",
+      "sections": {
+        "free": {
+          "title": "Free and open source",
+          "body": "Ludix is free, with no paid plans and no ads. Its source code is licensed under AGPL-3.0."
+        },
+        "ownership": {
+          "title": "What you create is yours",
+          "body": "The texts, images and activities you create belong to you. Exported HTML files carry a license exception so you can use, host and share them freely."
+        },
+        "acceptableUse": {
+          "title": "Responsible use",
+          "body": "You are responsible for any content you publish or share via links. Illegal or malicious content and abuse of storage quotas are not allowed."
+        },
+        "warranty": {
+          "title": "Availability",
+          "body": "Ludix is provided as-is without warranties of uninterrupted availability. Keep editable copies or exported HTML files of important activities."
+        }
+      }
+    }
+  },
   "footer": {
-    "license": "Free software under the AGPL-3.0 license."
+    "license": "Free software under the AGPL-3.0 license.",
+    "links": "Project links"
   }
 }
