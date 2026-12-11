@@ -28,7 +28,7 @@ const { seconds: waitSeconds, start: startWait } = createCountdown()
 /** Where the sign-in link brings the person back to. */
 const returnTo = `${window.location.origin}/activities`
 
-const normalizedCode = computed(() => code.value.replace(/\D/g, '').slice(0, 6))
+const normalizedCode = computed(() => code.value.replace(/\D/g, '').slice(0, 10))
 const sentView = computed(() => state.value === 'sent' || state.value === 'verifying')
 
 async function sendLink() {
@@ -49,7 +49,7 @@ async function sendLink() {
 }
 
 async function submitCode() {
-  if (state.value === 'verifying' || normalizedCode.value.length !== 6) return
+  if (state.value === 'verifying' || normalizedCode.value.length < 6) return
   codeError.value = false
   state.value = 'verifying'
   try {
@@ -131,16 +131,16 @@ const benefits = [
               type="text"
               inputmode="numeric"
               autocomplete="one-time-code"
-              maxlength="6"
-              placeholder="000000"
-              :class="[inputClass, 'min-h-13 text-center font-mono text-2xl tracking-[0.35em]']"
+              maxlength="16"
+              placeholder="••••••••"
+              :class="[inputClass, 'min-h-13 text-center font-mono text-2xl tracking-[0.25em]']"
               @input="codeError = false"
             />
           </div>
           <button
             type="submit"
             :class="[primaryButtonClass, 'min-h-13 w-full text-base disabled:cursor-not-allowed']"
-            :disabled="state === 'verifying' || normalizedCode.length !== 6"
+            :disabled="state === 'verifying' || normalizedCode.length < 6"
             :aria-busy="state === 'verifying'"
           >
             {{ state === 'verifying' ? t('login.verifying') : t('login.verifyCode') }}

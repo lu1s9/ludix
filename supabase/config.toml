@@ -251,11 +251,11 @@ otp_expiry = 3600
 
 # Custom email templates for sign-in (new and returning accounts)
 [auth.email.template.magic_link]
-subject = "{{ .Token }} — Tu acceso a Ludix"
+subject = "Tu acceso a Ludix"
 content_path = "./supabase/templates/magic_link.html"
 
 [auth.email.template.confirmation]
-subject = "{{ .Token }} — Tu acceso a Ludix"
+subject = "Tu acceso a Ludix"
 content_path = "./supabase/templates/magic_link.html"
 
 # Uncomment to customize notification email template
