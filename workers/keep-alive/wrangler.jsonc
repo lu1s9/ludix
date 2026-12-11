@@ -1,11 +1,17 @@
 {
   "$schema": "../../node_modules/wrangler/config-schema.json",
-  "name": "creador-recursos-keep-alive",
+  "name": "ludix-keep-alive",
   "main": "index.js",
-  "compatibility_date": "2026-11-01",
+  "compatibility_date": "2026-12-11",
   // Runs on a schedule only; it has no public address.
   "workers_dev": false,
   "triggers": { "crons": ["17 6 * * *"] },
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "logs": { "enabled": true, "invocation_logs": true },
+    "traces": { "enabled": true },
+  },
   "vars": {
     "SUPABASE_URL": "https://utqfizioggrwqgpfyxjz.supabase.co",
     // The publishable key is public by design (it is also in the site's

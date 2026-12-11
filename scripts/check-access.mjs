@@ -263,6 +263,19 @@ try {
 
   const removed = await images(alice.client).remove([path])
   check('owner can delete their image', !removed.error && removed.data?.length === 1)
+
+  // --- keep-alive
+  const keepAliveAnonRead = await anon.from('keep_alive').select('id')
+  check('a visitor cannot read keep_alive directly', Boolean(keepAliveAnonRead.error))
+
+  const keepAliveAuthRead = await alice.client.from('keep_alive').select('id')
+  check('an account cannot read keep_alive directly', Boolean(keepAliveAuthRead.error))
+
+  const keepAliveAnonWrite = await anon.from('keep_alive').update({ touched_at: new Date().toISOString() }).eq('id', 1)
+  check('a visitor cannot write keep_alive directly', Boolean(keepAliveAnonWrite.error))
+
+  const beat = await anon.rpc('heartbeat')
+  check('a visitor can invoke heartbeat()', !beat.error, beat.error?.message)
 } finally {
   // Deleting the accounts removes their activities too.
   for (const { id } of [alice, bob, carol]) {
