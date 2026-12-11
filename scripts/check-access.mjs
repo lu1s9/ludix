@@ -271,7 +271,10 @@ try {
   const keepAliveAuthRead = await alice.client.from('keep_alive').select('id')
   check('an account cannot read keep_alive directly', Boolean(keepAliveAuthRead.error))
 
-  const keepAliveAnonWrite = await anon.from('keep_alive').update({ touched_at: new Date().toISOString() }).eq('id', 1)
+  const keepAliveAnonWrite = await anon
+    .from('keep_alive')
+    .update({ touched_at: new Date().toISOString() })
+    .eq('id', 1)
   check('a visitor cannot write keep_alive directly', Boolean(keepAliveAnonWrite.error))
 
   const beat = await anon.rpc('heartbeat')

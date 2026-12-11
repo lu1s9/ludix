@@ -5,7 +5,10 @@
  * shape of each activity type.
  */
 
-export const isDataImage = (image: string) => image.startsWith('data:image/')
+/** Only base64-encoded raster images are accepted as embedded data URIs (no SVG). */
+export const DATA_IMAGE_PATTERN = /^data:image\/(?:jpeg|png|webp|gif);base64,/
+
+export const isDataImage = (image: string) => DATA_IMAGE_PATTERN.test(image)
 export const isRemoteImage = (image: string) => /^https?:\/\//.test(image)
 
 /**

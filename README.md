@@ -5,7 +5,7 @@ them, print them and export them as standalone HTML files. No account required.
 
 **Try it: https://ludix.mx**
 
-Ludix combines playful learning (*lúdico*) with **X** as a symbol of exchange,
+Ludix combines playful learning (_lúdico_) with **X** as a symbol of exchange,
 connection and open knowledge — an open space designed to make studying
 practical, free and barrier-free.
 

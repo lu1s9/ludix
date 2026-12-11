@@ -85,19 +85,26 @@ describe('validateActivity: limits on shared content', () => {
     return input
   }
 
-  it.each(['data:image/jpeg;base64,AAAA', 'https://example.org/a.jpg', ''])(
-    'accepts %j as an image',
-    (image) => {
-      expect(validateActivity(withImage(image)).ok).toBe(true)
-    },
-  )
+  it.each([
+    'data:image/jpeg;base64,AAAA',
+    'data:image/png;base64,AAAA',
+    'data:image/webp;base64,AAAA',
+    'data:image/gif;base64,AAAA',
+    'https://example.org/a.jpg',
+    '',
+  ])('accepts %j as an image', (image) => {
+    expect(validateActivity(withImage(image)).ok).toBe(true)
+  })
 
-  it.each(['javascript:alert(1)', 'data:text/html,<script>1</script>', 'file:///etc/passwd'])(
-    'rejects %j as an image',
-    (image) => {
-      expect(issuesOf(withImage(image))[0]).toMatch(/^content\.questions\.0\.image/)
-    },
-  )
+  it.each([
+    'javascript:alert(1)',
+    'data:text/html,<script>1</script>',
+    'data:image/svg+xml,<svg onload=alert(1)>',
+    'data:image/svg+xml;base64,PHN2Zz48L3N2Zz4=',
+    'file:///etc/passwd',
+  ])('rejects %j as an image', (image) => {
+    expect(issuesOf(withImage(image))[0]).toMatch(/^content\.questions\.0\.image/)
+  })
 
   it('rejects a crossword too large to draw', () => {
     const content = {

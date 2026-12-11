@@ -18,8 +18,10 @@ const Id = v.pipe(v.string(), v.nonEmpty())
 const MAX_GRID = 60
 const Index = v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(MAX_GRID))
 const Step = v.picklist([-1, 0, 1])
-// An embedded image or a web address; nothing else can be an image source.
-const Image = v.optional(v.pipe(v.string(), v.regex(/^(data:image\/|https?:\/\/|$)/)))
+// An embedded raster image (no SVG) or a web address; nothing else can be an image source.
+const Image = v.optional(
+  v.pipe(v.string(), v.regex(/^(?:data:image\/(?:jpeg|png|webp|gif);base64,|https?:\/\/|$)/)),
+)
 
 /** One optional value per supported language, and no other keys. */
 const perLocale = <T extends v.GenericSchema>(schema: T) =>

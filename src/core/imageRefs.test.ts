@@ -64,8 +64,13 @@ describe('mapImages', () => {
 })
 
 describe('image kinds', () => {
-  it('tells data URIs and remote URLs apart', () => {
+  it('tells data URIs and remote URLs apart and rejects SVG data URIs', () => {
     expect(isDataImage('data:image/jpeg;base64,AAAA')).toBe(true)
+    expect(isDataImage('data:image/png;base64,AAAA')).toBe(true)
+    expect(isDataImage('data:image/webp;base64,AAAA')).toBe(true)
+    expect(isDataImage('data:image/gif;base64,AAAA')).toBe(true)
+    expect(isDataImage('data:image/svg+xml;base64,PHN2Zz4=')).toBe(false)
+    expect(isDataImage('data:image/svg+xml,<svg/>')).toBe(false)
     expect(isDataImage('https://example.org/a.jpg')).toBe(false)
     expect(isRemoteImage('https://example.org/a.jpg')).toBe(true)
     expect(isRemoteImage('data:image/jpeg;base64,AAAA')).toBe(false)
