@@ -1,14 +1,14 @@
 {
   "app": {
-    "name": "Tada",
+    "name": "Ludix",
     "language": "Idioma",
     "skipToContent": "Saltar al contenido"
   },
   "home": {
     "badge": "Gratis · Sin cuenta · Sin límites",
     "title": "Crea una actividad para tu clase en minutos.",
-    "titleTada": "¡Ta‑da!",
-    "subtitle": "Escribe tus preguntas y Tada la convierte en un juego. Juégala en pantalla, imprímela como hoja de trabajo o descárgala para usarla sin internet.",
+    "titleAccent": "Aprender jugando.",
+    "subtitle": "Ludix: donde el aprendizaje lúdico se encuentra con el conocimiento libre. Escribe tus preguntas y conviértelas en un juego para pantalla, papel o sin internet.",
     "demo": {
       "question": "¿Cuál es el planeta más grande?",
       "a": "Marte",
@@ -29,7 +29,8 @@
     }
   },
   "about": {
-    "whyTitle": "Por qué existe Tada",
+    "whyTitle": "Por qué existe Ludix",
+    "origin": "Ludix nace de la unión entre lo lúdico (aprender disfrutando, sin fricciones) y la X como símbolo de intercambio, conexión y conocimiento abierto. Creemos que estudiar debe ser una experiencia accesible, clara y libre para todos.",
     "points": {
       "free": {
         "title": "Gratis y sin límites.",
@@ -51,7 +52,7 @@
     "repository": "Ver el código en GitHub"
   },
   "nav": {
-    "home": "Tada, ir al inicio",
+    "home": "Ludix, ir al inicio",
     "main": "Principal",
     "myActivities": "Mis actividades",
     "signIn": "Iniciar sesión",
@@ -83,7 +84,7 @@
     "loadSafe": "Tus actividades no se perdieron.",
     "loadedAfterError": "Listo: se cargó 1 actividad. | Listo: se cargaron {n} actividades.",
     "import": "Abrir una copia editable",
-    "importInvalid": "Este archivo no es una copia de Tada. Elige el archivo que descargaste con «Copia editable».",
+    "importInvalid": "Este archivo no es una copia de Ludix. Elige el archivo que descargaste con «Copia editable».",
     "importAnother": "Elegir otro archivo",
     "importSaveError": "No se pudo guardar la copia. No se agregó nada.",
     "inBrowser": "Se guardan en este navegador.",
@@ -168,7 +169,7 @@
     "sentTitle": "Revisa tu correo",
     "sentBody": "Enviamos un enlace de acceso a {email}. Ábrelo en este dispositivo para entrar.",
     "sentStep1": "Abre tu correo en este mismo dispositivo.",
-    "sentStep2": "Busca el mensaje de Tada (revisa también la carpeta de spam).",
+    "sentStep2": "Busca el mensaje de Ludix (revisa también la carpeta de spam).",
     "sentStep3": "Toca el enlace y llegarás a Mis actividades.",
     "error": "No se pudo iniciar sesión. Inténtalo de nuevo en unos minutos.",
     "benefitsTitle": "Con una cuenta puedes…",
@@ -336,7 +337,7 @@
     "language": "Idioma",
     "answers": "Respuestas",
     "answersLabel": "Hoja de respuestas · solo para el docente",
-    "footer": "Hecho con Tada",
+    "footer": "Hecho con Ludix",
     "name": "Nombre",
     "date": "Fecha",
     "true": "V",

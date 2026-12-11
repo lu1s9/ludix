@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// The Tada mark: a white sparkle on a coral tile. Decorative; whoever uses it
+// The Ludix mark: a white sparkle on a coral tile. Decorative; whoever uses it
 // writes the name next to it.
 withDefaults(
   defineProps<{

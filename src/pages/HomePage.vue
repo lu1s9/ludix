@@ -29,7 +29,7 @@ const cardClass =
         class="font-display text-4xl leading-[1.02] font-extrabold tracking-[-0.03em] sm:text-6xl"
       >
         {{ t('home.title') }}
-        <span class="block text-brand">{{ t('home.titleTada') }}</span>
+        <span class="block text-brand">{{ t('home.titleAccent') }}</span>
       </h1>
       <p class="max-w-[560px] text-lg leading-relaxed text-ink-muted sm:text-[19px]">
         {{ t('home.subtitle') }}
@@ -195,16 +195,21 @@ const cardClass =
         <span class="ml-1" aria-hidden="true">{{ whyOpen ? '↑' : '→' }}</span>
       </button>
     </div>
-    <ul
+    <div
       v-show="whyOpen"
       id="why-details"
-      class="mt-4 max-w-2xl space-y-3 border-t border-line pt-4"
+      class="mt-4 max-w-2xl space-y-4 border-t border-line pt-4"
     >
-      <li v-for="point in ['free', 'noAccount', 'yours', 'open'] as const" :key="point">
-        <strong>{{ t(`about.points.${point}.title`) }}</strong>
-        <span class="text-ink-muted"> {{ t(`about.points.${point}.text`) }}</span>
-      </li>
-    </ul>
+      <p class="text-[15px] leading-relaxed text-ink-muted">
+        {{ t('about.origin') }}
+      </p>
+      <ul class="space-y-3">
+        <li v-for="point in ['free', 'noAccount', 'yours', 'open'] as const" :key="point">
+          <strong>{{ t(`about.points.${point}.title`) }}</strong>
+          <span class="text-ink-muted"> {{ t(`about.points.${point}.text`) }}</span>
+        </li>
+      </ul>
+    </div>
   </section>
 </template>
 

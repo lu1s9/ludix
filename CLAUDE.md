@@ -1,4 +1,4 @@
-# Tada
+# Ludix
 
 - Especificación funcional: `docs/FUNCIONALIDADES.md`.
-- Rediseño visual en curso: seguir `docs/redesign/HANDOFF.md` (fuente de verdad). Las maquetas en `docs/redesign/mockups/` son solo referencia visual.
+- Referencia del sistema visual (rediseño ya aplicado en `main`): `docs/redesign/HANDOFF.md`. Las maquetas en `docs/redesign/mockups/` son solo referencia histórica.

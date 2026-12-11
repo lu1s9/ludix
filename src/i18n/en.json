@@ -1,14 +1,14 @@
 {
   "app": {
-    "name": "Tada",
+    "name": "Ludix",
     "language": "Language",
     "skipToContent": "Skip to content"
   },
   "home": {
     "badge": "Free · No account · No limits",
     "title": "Make an activity for your class in minutes.",
-    "titleTada": "Ta‑da!",
-    "subtitle": "Write your questions and Tada turns them into a game. Play it on screen, print it as a worksheet or download it to use without internet.",
+    "titleAccent": "Play to learn.",
+    "subtitle": "Ludix: where playful learning meets open knowledge. Write your questions and turn them into a game for screen, print or offline use.",
     "demo": {
       "question": "Which planet is the largest?",
       "a": "Mars",
@@ -29,7 +29,8 @@
     }
   },
   "about": {
-    "whyTitle": "Why Tada exists",
+    "whyTitle": "Why Ludix exists",
+    "origin": "Ludix comes from combining playful learning (studying with joy and no friction) with X as a symbol of exchange, connection and open knowledge. We believe learning should be accessible, clear and free for everyone.",
     "points": {
       "free": {
         "title": "Free, with no limits.",
@@ -51,7 +52,7 @@
     "repository": "See the code on GitHub"
   },
   "nav": {
-    "home": "Tada, go to home",
+    "home": "Ludix, go to home",
     "main": "Main",
     "myActivities": "My activities",
     "signIn": "Sign in",
@@ -83,7 +84,7 @@
     "loadSafe": "Your activities were not lost.",
     "loadedAfterError": "Done: 1 activity loaded. | Done: {n} activities loaded.",
     "import": "Open an editable copy",
-    "importInvalid": "This file is not a Tada copy. Choose the file you downloaded with “Editable copy”.",
+    "importInvalid": "This file is not a Ludix copy. Choose the file you downloaded with “Editable copy”.",
     "importAnother": "Choose another file",
     "importSaveError": "The copy could not be saved. Nothing was added.",
     "inBrowser": "They are saved in this browser.",
@@ -168,7 +169,7 @@
     "sentTitle": "Check your email",
     "sentBody": "We sent a sign-in link to {email}. Open it on this device to sign in.",
     "sentStep1": "Open your email on this same device.",
-    "sentStep2": "Look for the message from Tada (check your spam folder too).",
+    "sentStep2": "Look for the message from Ludix (check your spam folder too).",
     "sentStep3": "Tap the link and you will land on My activities.",
     "error": "Could not sign in. Please try again in a few minutes.",
     "benefitsTitle": "With an account you can…",
@@ -336,7 +337,7 @@
     "language": "Language",
     "answers": "Answers",
     "answersLabel": "Answer sheet · teacher only",
-    "footer": "Made with Tada",
+    "footer": "Made with Ludix",
     "name": "Name",
     "date": "Date",
     "true": "T",

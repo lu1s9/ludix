@@ -139,7 +139,7 @@ async function moveToAccount() {
 }
 
 const fileInput = ref<HTMLInputElement>()
-/** Why the last file was not opened: not a Tada copy, or a copy that could not be saved. */
+/** Why the last file was not opened: not a Ludix copy, or a copy that could not be saved. */
 const importState = ref<'idle' | 'saving' | 'invalid' | 'saveError'>('idle')
 /** A valid copy that is still to be saved, so trying again needs no new file. */
 let importedCopy: Activity | undefined

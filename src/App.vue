@@ -42,7 +42,7 @@ watchEffect(() => {
         :class="$route.meta.wide ? 'max-w-340' : 'max-w-280'"
       >
         <span>{{ $t('footer.license') }}</span>
-        <a href="https://github.com/lu1s9/tada" class="underline underline-offset-4 hover:text-ink">
+        <a href="https://github.com/lu1s9/ludix" class="underline underline-offset-4 hover:text-ink">
           {{ $t('about.repository') }}
         </a>
       </div>

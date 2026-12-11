@@ -17,7 +17,7 @@ import { createIndexedDbStorage, type ActivityStorage } from './storage'
 import type { Activity } from './types'
 
 export function createPendingStorage(userId: string): ActivityStorage {
-  return createIndexedDbStorage(`tada-pending-${userId}`)
+  return createIndexedDbStorage(`ludix-pending-${userId}`)
 }
 
 /**
@@ -27,7 +27,7 @@ export function createPendingStorage(userId: string): ActivityStorage {
  */
 async function withSyncLock<T>(id: string, task: () => Promise<T>): Promise<T> {
   const locks = typeof navigator === 'undefined' ? undefined : navigator.locks
-  return locks ? locks.request(`tada-sync-${id}`, task) : task()
+  return locks ? locks.request(`ludix-sync-${id}`, task) : task()
 }
 
 /** The last write to each browser copy store, so the next one waits for it. */

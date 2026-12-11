@@ -1,7 +1,7 @@
-# Tada — Plan de implementación
+# Ludix — Plan de implementación
 
 > Proyecto personal, open source y gratuito. Inspirado en la idea del CREA, pero **hecho desde cero** (sin código institucional).
-> Nombre del proyecto: **Tada**. En japonés, _tada_ (ただ) significa "gratis"; y "¡ta-da!" es lo que se dice al mostrar algo recién hecho.
+> Nombre del proyecto: **Ludix** (`ludix.mx`). Nace de la unión entre lo lúdico (aprender disfrutando, sin fricciones) y la X como símbolo de intercambio, conexión y conocimiento abierto.
 
 ---
 
@@ -277,7 +277,7 @@ Notas de implementación:
 - [x] Landing simple que explica el proyecto + enlace al repo.
 - [x] Paquete para contribuir: los idiomas se definen en un solo lugar (`LANGUAGES` en `src/core/types.ts`), `CONTRIBUTING.md` con las guías para agregar un idioma y un tipo de actividad, plantillas de issues y PR, `SECURITY.md`, CI y README con capturas.
 - [ ] Hacer público el repo (el enlace de la portada da 404 mientras sea privado). Pasos, en orden:
-  1. ~~Limpiar del historial la carpeta `.atl` del primer commit.~~ Hecho: historial reescrito sin `.atl` y con el correo anónimo de GitHub como autor. El repo se recreó como `lu1s9/tada` para no arrastrar los commits anteriores. Cloudflare Pages quedó conectado al repo nuevo, conservando la misma dirección del sitio.
+  1. ~~Limpiar del historial la carpeta `.atl` del primer commit.~~ Hecho: historial reescrito sin `.atl` y con el correo anónimo de GitHub como autor. El repo se recreó como `lu1s9/tada` (renombrándose a `lu1s9/ludix`) para no arrastrar los commits anteriores. Cloudflare Pages quedó conectado al repo nuevo y enlazado a `ludix.mx`.
   2. Revisar el texto de `LICENSE-EXCEPTION.md`.
   3. Cambiar la visibilidad del repo.
   4. Activar GitHub Actions en el repo (Settings → Actions → General), que quedó desactivado porque no arranca en repos privados de la cuenta. El CI nunca corrió, así que hay que revisar su primera ejecución.

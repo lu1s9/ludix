@@ -1,12 +1,13 @@
-# Tada
+# Ludix
 
 A free, open source web tool to create interactive learning activities, play
 them, print them and export them as standalone HTML files. No account required.
 
-**Try it: https://creador-recursos-educativos.pages.dev**
+**Try it: https://ludix.mx**
 
-The name works in two languages: _tada_ (ただ) is Japanese for "free of
-charge", and "ta-da!" is what you say when you show something you just made.
+Ludix combines playful learning (*lúdico*) with **X** as a symbol of exchange,
+connection and open knowledge — an open space designed to make studying
+practical, free and barrier-free.
 
 ![The editor with a live preview of a crossword](docs/screenshots/editor.jpeg)
 
@@ -88,9 +89,10 @@ allowed redirect URLs in its Auth settings, and set `VITE_SUPABASE_URL` and
 `VITE_SUPABASE_ANON_KEY` (the project's publishable key) in the hosting dashboard.
 
 Supabase pauses free projects after a week without activity. The small
-Cloudflare Worker in `workers/keep-alive` queries the database once a day to
-prevent that. Put your project URL and publishable key in its
-`wrangler.jsonc` and deploy it:
+Cloudflare Worker in `workers/keep-alive` calls the `heartbeat` database
+function once a day (updating a single row in `public.keep_alive`) to prevent
+that. Put your project URL and publishable key in its `wrangler.jsonc` and
+deploy it:
 
 ```sh
 pnpm dlx wrangler login

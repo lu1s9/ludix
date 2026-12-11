@@ -1,4 +1,4 @@
-# Tada — Inventario de funcionalidades
+# Ludix — Inventario de funcionalidades
 
 Documento de referencia del producto. Describe **qué hace** el sistema hoy,
 pantalla por pantalla y actividad por actividad, con sus textos, estados y
@@ -9,7 +9,7 @@ interfaz también está completa en inglés. Donde un texto incluye un dato que
 cambia (un número, un título, un correo), aquí aparece como N, X, Y o entre
 paréntesis.
 
-Sitio en producción: https://creador-recursos-educativos.pages.dev
+Sitio en producción: https://ludix.mx
 
 ---
 
@@ -17,14 +17,14 @@ Sitio en producción: https://creador-recursos-educativos.pages.dev
 
 ### Qué es
 
-Tada es una herramienta web gratuita y de código abierto para crear
+Ludix es una herramienta web gratuita y de código abierto para crear
 actividades educativas interactivas. Quien la usa escribe el contenido
 (preguntas, palabras, parejas), y la herramienta lo convierte en una actividad
 que se puede jugar en pantalla, imprimir como hoja de trabajo, descargar como
 un archivo que funciona sin internet, o compartir con un enlace.
 
-El nombre tiene doble sentido: en japonés, _tada_ (ただ) significa _gratis_;
-y _¡ta-da!_ es lo que se dice al mostrar algo recién hecho.
+Ludix nace de la unión entre lo lúdico (aprender disfrutando, sin fricciones)
+y la X como símbolo de intercambio, conexión y conocimiento abierto.
 
 ### A quién va dirigido
 
@@ -78,7 +78,7 @@ Una dirección desconocida lleva al Inicio.
 
 **Encabezado**
 
-- El logotipo y el nombre "Tada", que llevan al Inicio.
+- El logotipo y el nombre "Ludix", que llevan al Inicio.
 - Enlace "Mis actividades".
 - "Iniciar sesión", o "Cerrar sesión" si hay una sesión abierta. Solo aparece
   si la instalación tiene cuentas activadas. Al cerrar sesión se vuelve al
@@ -96,8 +96,8 @@ angostas los elementos del encabezado pasan a una segunda línea.
 - Enlace "Ver el código en GitHub".
 
 **Título de la pestaña del navegador:** nombre de la pantalla seguido de
-"· Tada" (por ejemplo, "Mis actividades · Tada"). El Inicio muestra solo
-"Tada".
+"· Ludix" (por ejemplo, "Mis actividades · Ludix"). El Inicio muestra solo
+"Ludix".
 
 **Avisos breves.** Algunos resultados se anuncian con un aviso que aparece
 abajo, sobre la página (abajo al centro en el celular, abajo a la izquierda en
@@ -122,10 +122,10 @@ al final y se despliega solo si se pide.
 1. **Presentación**
    - Etiqueta: "Gratis · Sin cuenta · Sin límites".
    - Título: "Crea una actividad para tu clase en minutos." y, en una segunda
-     línea con el color de la marca, "¡Ta‑da!".
-   - Texto: "Escribe tus preguntas y Tada la convierte en un juego. Juégala en
-     pantalla, imprímela como hoja de trabajo o descárgala para usarla sin
-     internet."
+     línea con el color de la marca, "Aprender jugando.".
+   - Texto: "Ludix: donde el aprendizaje lúdico se encuentra con el
+     conocimiento libre. Escribe tus preguntas y conviértelas en un juego para
+     pantalla, papel o sin internet."
    - A un lado, un dibujo decorativo de una pregunta a medio jugar. No es
      interactivo y no se muestra en pantallas angostas.
 2. **"¿Qué vas a crear?"**: siete tarjetas, una por tipo. Cada una tiene el
@@ -146,8 +146,9 @@ al final y se despliega solo si se pide.
      3. "Juégala, imprímela o compártela."
 3. **Resumen del proyecto**: una franja con cuatro puntos marcados con una
    palomita ("Gratis y sin límites.", "Sin cuenta obligatoria.", "Lo que creas
-   es tuyo.", "Código abierto.") y el botón "Por qué existe Tada", que
-   despliega debajo la explicación de cada punto y la vuelve a plegar.
+   es tuyo.", "Código abierto.") y el botón "Por qué existe Ludix", que
+   despliega debajo el origen del nombre y la explicación de cada punto, y los
+   vuelve a plegar.
 
 Los siete tipos, con el texto de su tarjeta:
 
@@ -232,7 +233,7 @@ actividades guardadas en el navegador antes de entrar):
   a "Sigue sin responder. Si sigue fallando, intenta en unos minutos." Cuando
   un reintento funciona, un aviso breve dice "Listo: se cargaron N
   actividades."
-- El archivo no es una copia de Tada: "Este archivo no es una copia de Tada.
+- El archivo no es una copia de Ludix: "Este archivo no es una copia de Ludix.
   Elige el archivo que descargaste con «Copia editable»." con el botón "Elegir
   otro archivo".
 - El archivo es válido pero no se pudo guardar: "No se pudo guardar la copia.
@@ -568,11 +569,11 @@ arriba al desplazarse, salvo en pantallas angostas)
 **La hoja**
 
 - Una franja superior con el ícono y el nombre del tipo de actividad a la
-  izquierda y "Tada" a la derecha, sobre una línea gruesa.
+  izquierda y "Ludix" a la derecha, sobre una línea gruesa.
 - Título e instrucciones de la actividad.
 - Una línea "Nombre" y otra "Fecha", para llenar a mano.
 - El contenido, según el tipo (sección 4).
-- Un pie con "Hecho con Tada" y el número de hoja.
+- Un pie con "Hecho con Ludix" y el número de hoja.
 - La hoja de respuestas va en una página aparte. Su franja dice "Hoja de
   respuestas · solo para el docente" y su título es "título — Respuestas".
 - Los textos de la hoja salen en el idioma elegido para imprimir, no en el de
@@ -611,7 +612,7 @@ Dos paneles lado a lado (uno sobre otro en pantallas angostas).
 acceso a (correo). Ábrelo en este dispositivo para entrar." y tres pasos:
 
 1. "Abre tu correo en este mismo dispositivo."
-2. "Busca el mensaje de Tada (revisa también la carpeta de spam)."
+2. "Busca el mensaje de Ludix (revisa también la carpeta de spam)."
 3. "Toca el enlace y llegarás a Mis actividades."
 
 **Panel de beneficios** (oscuro)
@@ -1098,7 +1099,7 @@ queda esperando para siempre a un servidor que no contesta.
   fallo aconseja "Revisa tu conexión a internet."; desde el segundo, "Sigue
   sin responder. Si sigue fallando, intenta en unos minutos." Mientras
   reintenta, el botón dice "Reintentando…".
-- Cuando reintentar no serviría (un archivo que no es una copia de Tada, una
+- Cuando reintentar no serviría (un archivo que no es una copia de Ludix, una
   imagen ilegible, un enlace que ya no existe), no se ofrece reintentar sino
   otra salida.
 
