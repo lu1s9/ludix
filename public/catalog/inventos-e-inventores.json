@@ -1,0 +1,87 @@
+{
+  "id": "11111111-1111-4111-8111-000000000006",
+  "schemaVersion": 2,
+  "type": "matching",
+  "title": {
+    "es": "Inventos y figuras de la ciencia",
+    "en": "Inventions & Scientific Pioneers"
+  },
+  "instructions": {
+    "es": "Une cada invento o descubrimiento con su protagonista.",
+    "en": "Match each invention or discovery with the person behind it."
+  },
+  "locales": ["es", "en"],
+  "theme": "default",
+  "content": {
+    "pairs": [
+      {
+        "id": "p1",
+        "prompt": {
+          "es": "Radioactividad (polonio y radio)",
+          "en": "Radioactivity (polonium & radium)"
+        },
+        "match": {
+          "es": "Marie Curie",
+          "en": "Marie Curie"
+        }
+      },
+      {
+        "id": "p2",
+        "prompt": {
+          "es": "Penicilina",
+          "en": "Penicillin"
+        },
+        "match": {
+          "es": "Alexander Fleming",
+          "en": "Alexander Fleming"
+        }
+      },
+      {
+        "id": "p3",
+        "prompt": {
+          "es": "Imprenta moderna",
+          "en": "Movable-type printing press"
+        },
+        "match": {
+          "es": "Johannes Gutenberg",
+          "en": "Johannes Gutenberg"
+        }
+      },
+      {
+        "id": "p4",
+        "prompt": {
+          "es": "Primer algoritmo para máquina",
+          "en": "First computer algorithm"
+        },
+        "match": {
+          "es": "Ada Lovelace",
+          "en": "Ada Lovelace"
+        }
+      },
+      {
+        "id": "p5",
+        "prompt": {
+          "es": "World Wide Web (Web)",
+          "en": "World Wide Web"
+        },
+        "match": {
+          "es": "Tim Berners-Lee",
+          "en": "Tim Berners-Lee"
+        }
+      },
+      {
+        "id": "p6",
+        "prompt": {
+          "es": "Televisión a color (sistema tricromático)",
+          "en": "Color television system"
+        },
+        "match": {
+          "es": "Guillermo González Camarena",
+          "en": "Guillermo González Camarena"
+        }
+      }
+    ]
+  },
+  "createdAt": "2026-12-20T12:00:00.000Z",
+  "updatedAt": "2026-12-20T12:00:00.000Z"
+}

@@ -1,0 +1,111 @@
+{
+  "id": "11111111-1111-4111-8111-000000000008",
+  "schemaVersion": 2,
+  "type": "memory",
+  "title": {
+    "es": "Símbolos de la tabla periódica",
+    "en": "Periodic Table Symbols"
+  },
+  "instructions": {
+    "es": "Empareja cada elemento químico con su símbolo.",
+    "en": "Pair each chemical element with its symbol."
+  },
+  "locales": ["es", "en"],
+  "theme": "night",
+  "content": {
+    "pairs": [
+      {
+        "id": "p1",
+        "first": {
+          "text": {
+            "es": "Oxígeno",
+            "en": "Oxygen"
+          }
+        },
+        "second": {
+          "text": {
+            "es": "O",
+            "en": "O"
+          }
+        }
+      },
+      {
+        "id": "p2",
+        "first": {
+          "text": {
+            "es": "Oro",
+            "en": "Gold"
+          }
+        },
+        "second": {
+          "text": {
+            "es": "Au",
+            "en": "Au"
+          }
+        }
+      },
+      {
+        "id": "p3",
+        "first": {
+          "text": {
+            "es": "Hierro",
+            "en": "Iron"
+          }
+        },
+        "second": {
+          "text": {
+            "es": "Fe",
+            "en": "Fe"
+          }
+        }
+      },
+      {
+        "id": "p4",
+        "first": {
+          "text": {
+            "es": "Sodio",
+            "en": "Sodium"
+          }
+        },
+        "second": {
+          "text": {
+            "es": "Na",
+            "en": "Na"
+          }
+        }
+      },
+      {
+        "id": "p5",
+        "first": {
+          "text": {
+            "es": "Carbono",
+            "en": "Carbon"
+          }
+        },
+        "second": {
+          "text": {
+            "es": "C",
+            "en": "C"
+          }
+        }
+      },
+      {
+        "id": "p6",
+        "first": {
+          "text": {
+            "es": "Plata",
+            "en": "Silver"
+          }
+        },
+        "second": {
+          "text": {
+            "es": "Ag",
+            "en": "Ag"
+          }
+        }
+      }
+    ]
+  },
+  "createdAt": "2026-12-20T12:00:00.000Z",
+  "updatedAt": "2026-12-20T12:00:00.000Z"
+}

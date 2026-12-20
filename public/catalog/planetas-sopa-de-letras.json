@@ -1,0 +1,226 @@
+{
+  "id": "11111111-1111-4111-8111-000000000011",
+  "schemaVersion": 2,
+  "type": "word-search",
+  "title": {
+    "es": "Sopa de letras: el espacio",
+    "en": "Space Word Search"
+  },
+  "instructions": {
+    "es": "Encuentra todas las palabras escondidas en la cuadrícula.",
+    "en": "Find all the hidden words in the grid."
+  },
+  "locales": ["es", "en"],
+  "theme": "ocean",
+  "content": {
+    "words": [
+      {
+        "id": "w1",
+        "text": {
+          "es": "MARTE",
+          "en": "MARS"
+        }
+      },
+      {
+        "id": "w2",
+        "text": {
+          "es": "VENUS",
+          "en": "VENUS"
+        }
+      },
+      {
+        "id": "w3",
+        "text": {
+          "es": "TIERRA",
+          "en": "EARTH"
+        }
+      },
+      {
+        "id": "w4",
+        "text": {
+          "es": "URANO",
+          "en": "URANUS"
+        }
+      },
+      {
+        "id": "w5",
+        "text": {
+          "es": "SATURNO",
+          "en": "SATURN"
+        }
+      },
+      {
+        "id": "w6",
+        "text": {
+          "es": "JUPITER",
+          "en": "JUPITER"
+        }
+      },
+      {
+        "id": "w7",
+        "text": {
+          "es": "COMETA",
+          "en": "COMET"
+        }
+      },
+      {
+        "id": "w8",
+        "text": {
+          "es": "LUNA",
+          "en": "MOON"
+        }
+      }
+    ],
+    "size": 10,
+    "diagonals": true,
+    "backwards": false,
+    "grids": {
+      "es": {
+        "rows": [
+          "TIERRAURYI",
+          "XOMXLUNAPU",
+          "VVOMDZWRLR",
+          "ELDHMXGBJA",
+          "NUJUPITERN",
+          "UJCOMETAMO",
+          "SCESATURNO",
+          "DEOZNWXDOU",
+          "MARTEPBPVJ",
+          "GTLKUPGGSJ"
+        ],
+        "placements": [
+          {
+            "word": "SATURNO",
+            "row": 6,
+            "col": 3,
+            "dRow": 0,
+            "dCol": 1
+          },
+          {
+            "word": "JUPITER",
+            "row": 4,
+            "col": 2,
+            "dRow": 0,
+            "dCol": 1
+          },
+          {
+            "word": "TIERRA",
+            "row": 0,
+            "col": 0,
+            "dRow": 0,
+            "dCol": 1
+          },
+          {
+            "word": "COMETA",
+            "row": 5,
+            "col": 2,
+            "dRow": 0,
+            "dCol": 1
+          },
+          {
+            "word": "MARTE",
+            "row": 8,
+            "col": 0,
+            "dRow": 0,
+            "dCol": 1
+          },
+          {
+            "word": "VENUS",
+            "row": 2,
+            "col": 0,
+            "dRow": 1,
+            "dCol": 0
+          },
+          {
+            "word": "URANO",
+            "row": 1,
+            "col": 9,
+            "dRow": 1,
+            "dCol": 0
+          },
+          {
+            "word": "LUNA",
+            "row": 1,
+            "col": 4,
+            "dRow": 0,
+            "dCol": 1
+          }
+        ]
+      },
+      "en": {
+        "rows": [
+          "XRZZZXHUFB",
+          "GJUPITERET",
+          "VMYNDTCAAZ",
+          "JEAJPBONRN",
+          "LONROXMUTE",
+          "IZEUSYESHC",
+          "COLGSMTJAU",
+          "SATURNGNAZ",
+          "JZBKOCQEOZ",
+          "OMFIMOONYC"
+        ],
+        "placements": [
+          {
+            "word": "JUPITER",
+            "row": 1,
+            "col": 1,
+            "dRow": 0,
+            "dCol": 1
+          },
+          {
+            "word": "URANUS",
+            "row": 0,
+            "col": 7,
+            "dRow": 1,
+            "dCol": 0
+          },
+          {
+            "word": "SATURN",
+            "row": 7,
+            "col": 0,
+            "dRow": 0,
+            "dCol": 1
+          },
+          {
+            "word": "VENUS",
+            "row": 2,
+            "col": 0,
+            "dRow": 1,
+            "dCol": 1
+          },
+          {
+            "word": "EARTH",
+            "row": 1,
+            "col": 8,
+            "dRow": 1,
+            "dCol": 0
+          },
+          {
+            "word": "COMET",
+            "row": 2,
+            "col": 6,
+            "dRow": 1,
+            "dCol": 0
+          },
+          {
+            "word": "MARS",
+            "row": 2,
+            "col": 1,
+            "dRow": 1,
+            "dCol": 1
+          },
+          {
+            "word": "MOON",
+            "row": 9,
+            "col": 4,
+            "dRow": 0,
+            "dCol": 1
+          }
+        ]
+      }
+    }
+  },
+  "createdAt": "2026-12-20T12:00:00.000Z",
+  "updatedAt": "2026-12-20T12:00:00.000Z"
+}

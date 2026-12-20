@@ -20,7 +20,9 @@ watchEffect(() => {
       ? t('legal.privacy.intro')
       : route.name === 'terms'
         ? t('legal.terms.intro')
-        : t('seo.homeDescription')
+        : route.name === 'explore'
+          ? t('explore.seoDescription')
+          : t('seo.homeDescription')
   applyPageSeo({
     title,
     description,

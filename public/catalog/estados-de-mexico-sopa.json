@@ -1,0 +1,146 @@
+{
+  "id": "11111111-1111-4111-8111-000000000012",
+  "schemaVersion": 2,
+  "type": "word-search",
+  "title": {
+    "es": "Estados de México"
+  },
+  "instructions": {
+    "es": "Localiza los 8 estados de México en la cuadrícula."
+  },
+  "locales": ["es"],
+  "theme": "forest",
+  "content": {
+    "words": [
+      {
+        "id": "w1",
+        "text": {
+          "es": "JALISCO"
+        }
+      },
+      {
+        "id": "w2",
+        "text": {
+          "es": "OAXACA"
+        }
+      },
+      {
+        "id": "w3",
+        "text": {
+          "es": "YUCATAN"
+        }
+      },
+      {
+        "id": "w4",
+        "text": {
+          "es": "SONORA"
+        }
+      },
+      {
+        "id": "w5",
+        "text": {
+          "es": "PUEBLA"
+        }
+      },
+      {
+        "id": "w6",
+        "text": {
+          "es": "CHIAPAS"
+        }
+      },
+      {
+        "id": "w7",
+        "text": {
+          "es": "VERACRUZ"
+        }
+      },
+      {
+        "id": "w8",
+        "text": {
+          "es": "HIDALGO"
+        }
+      }
+    ],
+    "size": 12,
+    "diagonals": true,
+    "backwards": false,
+    "grids": {
+      "es": {
+        "rows": [
+          "TKFIWCHIAPAS",
+          "RTOOAXACASPD",
+          "TFWRXBHFSRWM",
+          "KZMMPYUCATAN",
+          "EKNXIKQUJULV",
+          "MMYKZYROAZXE",
+          "PUEBLAGVLSHR",
+          "WKTVXLGPIOIA",
+          "YKLQAXZASNXC",
+          "TJHDVDWACODR",
+          "XSIBTGATORMU",
+          "KHIKXXWVSALZ"
+        ],
+        "placements": [
+          {
+            "word": "VERACRUZ",
+            "row": 4,
+            "col": 11,
+            "dRow": 1,
+            "dCol": 0
+          },
+          {
+            "word": "JALISCO",
+            "row": 4,
+            "col": 8,
+            "dRow": 1,
+            "dCol": 0
+          },
+          {
+            "word": "YUCATAN",
+            "row": 3,
+            "col": 5,
+            "dRow": 0,
+            "dCol": 1
+          },
+          {
+            "word": "CHIAPAS",
+            "row": 0,
+            "col": 5,
+            "dRow": 0,
+            "dCol": 1
+          },
+          {
+            "word": "HIDALGO",
+            "row": 11,
+            "col": 1,
+            "dRow": -1,
+            "dCol": 1
+          },
+          {
+            "word": "OAXACA",
+            "row": 1,
+            "col": 3,
+            "dRow": 0,
+            "dCol": 1
+          },
+          {
+            "word": "SONORA",
+            "row": 6,
+            "col": 9,
+            "dRow": 1,
+            "dCol": 0
+          },
+          {
+            "word": "PUEBLA",
+            "row": 6,
+            "col": 0,
+            "dRow": 0,
+            "dCol": 1
+          }
+        ]
+      }
+    }
+  },
+  "createdAt": "2026-12-20T12:00:00.000Z",
+  "updatedAt": "2026-12-20T12:00:00.000Z"
+}

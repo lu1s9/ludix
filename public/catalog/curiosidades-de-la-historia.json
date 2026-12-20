@@ -1,0 +1,62 @@
+{
+  "id": "11111111-1111-4111-8111-000000000004",
+  "schemaVersion": 2,
+  "type": "true-false",
+  "title": {
+    "es": "Verdades y mitos de la historia",
+    "en": "History: True or False"
+  },
+  "instructions": {
+    "es": "Lee con atención y marca si cada hecho histórico es verdadero o falso.",
+    "en": "Read carefully and choose whether each historical statement is true or false."
+  },
+  "locales": ["es", "en"],
+  "theme": "sunset",
+  "content": {
+    "statements": [
+      {
+        "id": "s1",
+        "text": {
+          "es": "La imprenta de tipos móviles de Gutenberg se creó en el siglo XV.",
+          "en": "Gutenberg built his movable-type printing press in the 15th century."
+        },
+        "answer": true
+      },
+      {
+        "id": "s2",
+        "text": {
+          "es": "Los antiguos egipcios construyeron las pirámides de Guiza después de la caída de Roma.",
+          "en": "Ancient Egyptians built the Pyramids of Giza after the fall of Rome."
+        },
+        "answer": false
+      },
+      {
+        "id": "s3",
+        "text": {
+          "es": "Tenochtitlan fue fundada en un islote del lago de Texcoco.",
+          "en": "Tenochtitlan was founded on an island in Lake Texcoco."
+        },
+        "answer": true
+      },
+      {
+        "id": "s4",
+        "text": {
+          "es": "La llegada del ser humano a la Luna ocurrió en 1969.",
+          "en": "Humans first landed on the Moon in 1969."
+        },
+        "answer": true
+      },
+      {
+        "id": "s5",
+        "text": {
+          "es": "La Revolución Industrial comenzó en América del Sur.",
+          "en": "The Industrial Revolution began in South America."
+        },
+        "answer": false
+      }
+    ],
+    "shuffle": true
+  },
+  "createdAt": "2026-12-20T12:00:00.000Z",
+  "updatedAt": "2026-12-20T12:00:00.000Z"
+}

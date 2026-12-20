@@ -1,0 +1,97 @@
+{
+  "id": "11111111-1111-4111-8111-000000000009",
+  "schemaVersion": 2,
+  "type": "grouping",
+  "title": {
+    "es": "Agudas, graves y esdrújulas"
+  },
+  "instructions": {
+    "es": "Coloca cada palabra en el grupo que le corresponde."
+  },
+  "locales": ["es"],
+  "theme": "sunset",
+  "content": {
+    "groups": [
+      {
+        "id": "g1",
+        "name": {
+          "es": "Agudas"
+        },
+        "items": [
+          {
+            "id": "i1",
+            "text": {
+              "es": "Canción"
+            }
+          },
+          {
+            "id": "i2",
+            "text": {
+              "es": "Reloj"
+            }
+          },
+          {
+            "id": "i3",
+            "text": {
+              "es": "Café"
+            }
+          }
+        ]
+      },
+      {
+        "id": "g2",
+        "name": {
+          "es": "Graves"
+        },
+        "items": [
+          {
+            "id": "i4",
+            "text": {
+              "es": "Árbol"
+            }
+          },
+          {
+            "id": "i5",
+            "text": {
+              "es": "Lápiz"
+            }
+          },
+          {
+            "id": "i6",
+            "text": {
+              "es": "Mesa"
+            }
+          }
+        ]
+      },
+      {
+        "id": "g3",
+        "name": {
+          "es": "Esdrújulas"
+        },
+        "items": [
+          {
+            "id": "i7",
+            "text": {
+              "es": "Brújula"
+            }
+          },
+          {
+            "id": "i8",
+            "text": {
+              "es": "Música"
+            }
+          },
+          {
+            "id": "i9",
+            "text": {
+              "es": "Pájaro"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "createdAt": "2026-12-20T12:00:00.000Z",
+  "updatedAt": "2026-12-20T12:00:00.000Z"
+}

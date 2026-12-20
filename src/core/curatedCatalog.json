@@ -1,0 +1,236 @@
+[
+  {
+    "slug": "sistema-solar-opcion-multiple",
+    "type": "multiple-choice",
+    "title": {
+      "es": "El sistema solar",
+      "en": "The Solar System"
+    },
+    "summary": {
+      "es": "5 preguntas esenciales sobre planetas, estrellas y órbitas para primaria.",
+      "en": "5 essential questions about planets, stars and orbits for primary school."
+    },
+    "subject": "sciences",
+    "grade": "primary",
+    "locales": ["es", "en"],
+    "theme": "ocean",
+    "updatedAt": "2026-12-20T12:00:00.000Z"
+  },
+  {
+    "slug": "capitales-del-mundo",
+    "type": "multiple-choice",
+    "title": {
+      "es": "Capitales del mundo",
+      "en": "World Capitals"
+    },
+    "summary": {
+      "es": "Repaso rápido de capitales de América, Europa, Asia y Oceanía.",
+      "en": "Quick review of capitals across the Americas, Europe, Asia and Oceania."
+    },
+    "subject": "geography",
+    "grade": "secondary",
+    "locales": ["es", "en"],
+    "theme": "default",
+    "updatedAt": "2026-12-20T12:00:00.000Z"
+  },
+  {
+    "slug": "cuerpo-humano-falso-verdadero",
+    "type": "true-false",
+    "title": {
+      "es": "Mitos y verdades del cuerpo humano",
+      "en": "Human Body: True or False"
+    },
+    "summary": {
+      "es": "6 afirmaciones sobre órganos, huesos y sentidos para primaria.",
+      "en": "6 statements about organs, bones and senses for primary school."
+    },
+    "subject": "sciences",
+    "grade": "primary",
+    "locales": ["es", "en"],
+    "theme": "forest",
+    "updatedAt": "2026-12-20T12:00:00.000Z"
+  },
+  {
+    "slug": "curiosidades-de-la-historia",
+    "type": "true-false",
+    "title": {
+      "es": "Verdades y mitos de la historia",
+      "en": "History: True or False"
+    },
+    "summary": {
+      "es": "Afirmaciones clave de historia universal para repasar en secundaria.",
+      "en": "Key world history statements for a quick secondary review."
+    },
+    "subject": "history",
+    "grade": "secondary",
+    "locales": ["es", "en"],
+    "theme": "sunset",
+    "updatedAt": "2026-12-20T12:00:00.000Z"
+  },
+  {
+    "slug": "animales-ingles-espanol",
+    "type": "matching",
+    "title": {
+      "es": "Animales: español e inglés",
+      "en": "Animals: Spanish & English"
+    },
+    "summary": {
+      "es": "Relaciona 6 animales comunes con su nombre en inglés.",
+      "en": "Match 6 everyday animals between Spanish and English."
+    },
+    "subject": "languages",
+    "grade": "primary",
+    "locales": ["es", "en"],
+    "theme": "forest",
+    "updatedAt": "2026-12-20T12:00:00.000Z"
+  },
+  {
+    "slug": "inventos-e-inventores",
+    "type": "matching",
+    "title": {
+      "es": "Inventos y figuras de la ciencia",
+      "en": "Inventions & Scientific Pioneers"
+    },
+    "summary": {
+      "es": "Conecta 6 descubrimientos e inventos clave con quien los impulsó.",
+      "en": "Pair 6 landmark discoveries and inventions with their pioneers."
+    },
+    "subject": "history",
+    "grade": "secondary",
+    "locales": ["es", "en"],
+    "theme": "default",
+    "updatedAt": "2026-12-20T12:00:00.000Z"
+  },
+  {
+    "slug": "fracciones-equivalentes-memorama",
+    "type": "memory",
+    "title": {
+      "es": "Memorama de fracciones y decimales",
+      "en": "Fractions & Decimals Memory"
+    },
+    "summary": {
+      "es": "Encuentra las 6 parejas entre fracciones simples y su valor decimal o porcentaje.",
+      "en": "Find all 6 pairs matching simple fractions with their decimal equivalent."
+    },
+    "subject": "math",
+    "grade": "primary",
+    "locales": ["es", "en"],
+    "theme": "ocean",
+    "updatedAt": "2026-12-20T12:00:00.000Z"
+  },
+  {
+    "slug": "tabla-periodica-simbolos",
+    "type": "memory",
+    "title": {
+      "es": "Símbolos de la tabla periódica",
+      "en": "Periodic Table Symbols"
+    },
+    "summary": {
+      "es": "Memorama con 6 elementos químicos esenciales y su símbolo.",
+      "en": "Memory game pairing 6 essential chemical elements with their symbols."
+    },
+    "subject": "sciences",
+    "grade": "secondary",
+    "locales": ["es", "en"],
+    "theme": "night",
+    "updatedAt": "2026-12-20T12:00:00.000Z"
+  },
+  {
+    "slug": "acentuacion-agudas-graves-esdrujulas",
+    "type": "grouping",
+    "title": {
+      "es": "Agudas, graves y esdrújulas"
+    },
+    "summary": {
+      "es": "Clasifica 9 palabras cotidianas según su sílaba tónica."
+    },
+    "subject": "language",
+    "grade": "primary",
+    "locales": ["es"],
+    "theme": "sunset",
+    "updatedAt": "2026-12-20T12:00:00.000Z"
+  },
+  {
+    "slug": "animales-vertebrados-agrupar",
+    "type": "grouping",
+    "title": {
+      "es": "Clasificación de animales vertebrados",
+      "en": "Classifying Vertebrates"
+    },
+    "summary": {
+      "es": "Agrupa mamíferos, aves y reptiles arrastrando o tocando.",
+      "en": "Sort mammals, birds and reptiles by dragging or tapping."
+    },
+    "subject": "sciences",
+    "grade": "primary",
+    "locales": ["es", "en"],
+    "theme": "forest",
+    "updatedAt": "2026-12-20T12:00:00.000Z"
+  },
+  {
+    "slug": "planetas-sopa-de-letras",
+    "type": "word-search",
+    "title": {
+      "es": "Sopa de letras: el espacio",
+      "en": "Space Word Search"
+    },
+    "summary": {
+      "es": "Encuentra 8 planetas y astros escondidos en una cuadrícula de 10×10.",
+      "en": "Find 8 planets and space words hidden in a 10×10 grid."
+    },
+    "subject": "sciences",
+    "grade": "primary",
+    "locales": ["es", "en"],
+    "theme": "ocean",
+    "updatedAt": "2026-12-20T12:00:00.000Z"
+  },
+  {
+    "slug": "estados-de-mexico-sopa",
+    "type": "word-search",
+    "title": {
+      "es": "Estados de México"
+    },
+    "summary": {
+      "es": "Sopa de letras de 12×12 con 8 estados de la República Mexicana."
+    },
+    "subject": "geography",
+    "grade": "primary",
+    "locales": ["es"],
+    "theme": "forest",
+    "updatedAt": "2026-12-20T12:00:00.000Z"
+  },
+  {
+    "slug": "sistema-solar-crucigrama",
+    "type": "crossword",
+    "title": {
+      "es": "Crucigrama del sistema solar",
+      "en": "Solar System Crossword"
+    },
+    "summary": {
+      "es": "Crucigrama imprimible con 5 pistas claras sobre planetas y astros.",
+      "en": "Printable crossword with 5 clear clues about planets and space."
+    },
+    "subject": "sciences",
+    "grade": "primary",
+    "locales": ["es", "en"],
+    "theme": "default",
+    "updatedAt": "2026-12-20T12:00:00.000Z"
+  },
+  {
+    "slug": "partes-de-la-computadora-crucigrama",
+    "type": "crossword",
+    "title": {
+      "es": "Partes de la computadora",
+      "en": "Computer Parts Crossword"
+    },
+    "summary": {
+      "es": "Crucigrama de vocabulario básico de hardware para clase de tecnología.",
+      "en": "Basic hardware vocabulary crossword for technology classes."
+    },
+    "subject": "technology",
+    "grade": "secondary",
+    "locales": ["es", "en"],
+    "theme": "night",
+    "updatedAt": "2026-12-20T12:00:00.000Z"
+  }
+]

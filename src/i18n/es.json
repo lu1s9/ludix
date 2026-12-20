@@ -58,6 +58,7 @@
   "nav": {
     "home": "Ludix, ir al inicio",
     "main": "Principal",
+    "explore": "Explorar",
     "myActivities": "Mis actividades",
     "signIn": "Iniciar sesión",
     "signOut": "Cerrar sesión"
@@ -538,10 +539,65 @@
     "breadcrumb": "Ruta de navegación",
     "createNow": "Crear ahora",
     "allFormats": "Ver todos los formatos",
+    "examplesTitle": "Ejemplos listos para usar",
+    "seeGallery": "Ver galería completa",
     "whatIncludes": "Qué incluye",
     "faqTitle": "Preguntas frecuentes",
     "otherFormats": "Otros formatos en Ludix",
     "viewFormat": "Ver cómo funciona →"
+  },
+  "explore": {
+    "badge": "{count} actividades listas · Gratis y sin cuenta",
+    "title": "Explorar actividades",
+    "subtitle": "Actividades educativas preparadas y revisadas listas para jugar en clase, descargar sin internet o usar como plantilla editable.",
+    "seoDescription": "Explora actividades educativas interactivas listas para jugar, imprimir o adaptar gratis en Ludix: sopas de letras, crucigramas, memoramas, cuestionarios y más.",
+    "filtersLabel": "Filtrar actividades",
+    "searchLabel": "Buscar",
+    "searchPlaceholder": "Sistema solar, fracciones, animales…",
+    "typeLabel": "Formato",
+    "allTypes": "Todos los formatos",
+    "subjectLabel": "Materia",
+    "allSubjects": "Todas las materias",
+    "empty": "No encontramos actividades con esos filtros.",
+    "clearFilters": "Mostrar todas",
+    "useTemplate": "Usar como plantilla",
+    "cloning": "Abriendo copia…",
+    "cloneError": "No se pudo crear la copia editable.",
+    "backToExplore": "Explorar",
+    "downloadOffline": "Descargar sin internet",
+    "moreExamples": "Más actividades listas para clase",
+    "subjects": {
+      "sciences": "Ciencias",
+      "geography": "Geografía",
+      "history": "Historia",
+      "language": "Lenguaje",
+      "math": "Matemáticas",
+      "languages": "Idiomas",
+      "technology": "Tecnología"
+    },
+    "grades": {
+      "primary": "Primaria",
+      "secondary": "Secundaria",
+      "general": "General"
+    }
+  },
+  "aiDraft": {
+    "open": "Borrador con tu IA",
+    "title": "Crear borrador con tu IA favorita",
+    "intro": "Arma un borrador en segundos usando ChatGPT, Gemini o Claude (gratis y sin cuenta en Ludix). Ludix prepara las instrucciones exactas para que solo copies y pegues el resultado.",
+    "step1": "Paso 1 · Prepara y copia las instrucciones",
+    "topicLabel": "Tema",
+    "topicPlaceholder": "Por ejemplo: La Revolución Mexicana",
+    "gradeLabel": "Nivel (opcional)",
+    "gradePlaceholder": "5.º de primaria",
+    "countLabel": "Cantidad",
+    "copyPrompt": "Copiar instrucciones",
+    "copied": "¡Instrucciones copiadas!",
+    "pasteInAiHint": "Pégalas en ChatGPT, Gemini o tu IA favorita.",
+    "previewPrompt": "Ver instrucciones completas",
+    "step2": "Paso 2 · Pega aquí lo que te respondió tu IA",
+    "responseLabel": "Respuesta de tu IA",
+    "import": "Agregar a la actividad"
   },
   "footer": {
     "license": "Software libre bajo licencia AGPL-3.0.",

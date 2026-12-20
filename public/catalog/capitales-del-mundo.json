@@ -1,0 +1,187 @@
+{
+  "id": "11111111-1111-4111-8111-000000000002",
+  "schemaVersion": 2,
+  "type": "multiple-choice",
+  "title": {
+    "es": "Capitales del mundo",
+    "en": "World Capitals"
+  },
+  "instructions": {
+    "es": "Selecciona la capital que corresponde a cada país.",
+    "en": "Select the capital city for each country."
+  },
+  "locales": ["es", "en"],
+  "theme": "default",
+  "content": {
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": {
+          "es": "¿Cuál es la capital de Canadá?",
+          "en": "What is the capital of Canada?"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "es": "Ottawa",
+              "en": "Ottawa"
+            },
+            "correct": true
+          },
+          {
+            "id": "o2",
+            "text": {
+              "es": "Toronto",
+              "en": "Toronto"
+            },
+            "correct": false
+          },
+          {
+            "id": "o3",
+            "text": {
+              "es": "Vancouver",
+              "en": "Vancouver"
+            },
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "prompt": {
+          "es": "¿Cuál es la capital de Australia?",
+          "en": "What is the capital of Australia?"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "es": "Canberra",
+              "en": "Canberra"
+            },
+            "correct": true
+          },
+          {
+            "id": "o2",
+            "text": {
+              "es": "Sídney",
+              "en": "Sydney"
+            },
+            "correct": false
+          },
+          {
+            "id": "o3",
+            "text": {
+              "es": "Melbourne",
+              "en": "Melbourne"
+            },
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q3",
+        "prompt": {
+          "es": "¿Cuál es la capital de Japón?",
+          "en": "What is the capital of Japan?"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "es": "Tokio",
+              "en": "Tokyo"
+            },
+            "correct": true
+          },
+          {
+            "id": "o2",
+            "text": {
+              "es": "Kioto",
+              "en": "Kyoto"
+            },
+            "correct": false
+          },
+          {
+            "id": "o3",
+            "text": {
+              "es": "Osaka",
+              "en": "Osaka"
+            },
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q4",
+        "prompt": {
+          "es": "¿Cuál es la capital de Brasil?",
+          "en": "What is the capital of Brazil?"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "es": "Brasilia",
+              "en": "Brasília"
+            },
+            "correct": true
+          },
+          {
+            "id": "o2",
+            "text": {
+              "es": "Río de Janeiro",
+              "en": "Rio de Janeiro"
+            },
+            "correct": false
+          },
+          {
+            "id": "o3",
+            "text": {
+              "es": "São Paulo",
+              "en": "São Paulo"
+            },
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q5",
+        "prompt": {
+          "es": "¿Cuál es la capital de Portugal?",
+          "en": "What is the capital of Portugal?"
+        },
+        "options": [
+          {
+            "id": "o1",
+            "text": {
+              "es": "Lisboa",
+              "en": "Lisbon"
+            },
+            "correct": true
+          },
+          {
+            "id": "o2",
+            "text": {
+              "es": "Oporto",
+              "en": "Porto"
+            },
+            "correct": false
+          },
+          {
+            "id": "o3",
+            "text": {
+              "es": "Madrid",
+              "en": "Madrid"
+            },
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "shuffle": true
+  },
+  "createdAt": "2026-12-20T12:00:00.000Z",
+  "updatedAt": "2026-12-20T12:00:00.000Z"
+}

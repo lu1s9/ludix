@@ -37,6 +37,7 @@ export function goToBlock(id: string) {
 // row per block with its remove button, and the button that adds another.
 import { computed, inject, ref, useId } from 'vue'
 import { useI18n } from 'vue-i18n'
+import AiDraftHelper from './AiDraftHelper.vue'
 import CsvImport from './CsvImport.vue'
 import { addBlockClass, iconAttrs, noticeIconPath, secondaryButtonClass } from './editorStyles'
 import LimitIndicator from './LimitIndicator.vue'
@@ -88,8 +89,20 @@ const { t } = useI18n()
 const target = inject(importTargetKey, undefined)
 const incomplete = inject(incompleteKey, undefined)
 const importOpen = ref(false)
+const aiOpen = ref(false)
 const headingId = useId()
 const importId = useId()
+const aiId = useId()
+
+function toggleImport() {
+  importOpen.value = !importOpen.value
+  if (importOpen.value) aiOpen.value = false
+}
+
+function toggleAi() {
+  aiOpen.value = !aiOpen.value
+  if (aiOpen.value) importOpen.value = false
+}
 
 const count = computed(() => props.limit?.count ?? props.items.length)
 const isFull = computed(() => props.limit !== undefined && count.value >= props.limit.max)
@@ -104,20 +117,33 @@ const freshIds = computed(() => props.fresh?.ids ?? [])
         {{ title }}
         <span v-if="!limit" class="font-normal text-ink-faint">· {{ items.length }}</span>
       </h2>
-      <button
-        v-if="target?.activity.value"
-        type="button"
-        :class="secondaryButtonClass"
-        :aria-expanded="importOpen"
-        :aria-controls="importId"
-        @click="importOpen = !importOpen"
-      >
-        <svg v-bind="iconAttrs" class="size-4.5">
-          <rect x="3" y="4" width="18" height="16" rx="2" />
-          <path d="M3 10h18M3 15h18M9 4v16" />
-        </svg>
-        {{ t('csv.open') }}
-      </button>
+      <div v-if="target?.activity.value" class="flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          :class="secondaryButtonClass"
+          :aria-expanded="aiOpen"
+          :aria-controls="aiId"
+          @click="toggleAi"
+        >
+          <svg v-bind="iconAttrs" class="size-4.5">
+            <path d="M4 19h16M6 15l4-10 4 10M7.5 11.5h5M18 5v6M15 8h6" />
+          </svg>
+          {{ t('aiDraft.open') }}
+        </button>
+        <button
+          type="button"
+          :class="secondaryButtonClass"
+          :aria-expanded="importOpen"
+          :aria-controls="importId"
+          @click="toggleImport"
+        >
+          <svg v-bind="iconAttrs" class="size-4.5">
+            <rect x="3" y="4" width="18" height="16" rx="2" />
+            <path d="M3 10h18M3 15h18M9 4v16" />
+          </svg>
+          {{ t('csv.open') }}
+        </button>
+      </div>
     </div>
 
     <LimitIndicator
@@ -132,6 +158,14 @@ const freshIds = computed(() => props.fresh?.ids ?? [])
     </LimitIndicator>
 
     <!-- Kept in the page while closed, so pasted rows survive closing it. -->
+    <AiDraftHelper
+      v-if="target?.activity.value"
+      v-show="aiOpen"
+      :id="aiId"
+      :activity="target.activity.value"
+      :locale="target.locale.value"
+      class="mt-3"
+    />
     <CsvImport
       v-if="target?.activity.value"
       v-show="importOpen"

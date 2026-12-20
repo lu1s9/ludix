@@ -1,0 +1,111 @@
+{
+  "id": "11111111-1111-4111-8111-000000000010",
+  "schemaVersion": 2,
+  "type": "grouping",
+  "title": {
+    "es": "Clasificación de animales vertebrados",
+    "en": "Classifying Vertebrates"
+  },
+  "instructions": {
+    "es": "Clasifica cada animal en su grupo correspondiente.",
+    "en": "Place each animal into the right group."
+  },
+  "locales": ["es", "en"],
+  "theme": "forest",
+  "content": {
+    "groups": [
+      {
+        "id": "g1",
+        "name": {
+          "es": "Mamíferos",
+          "en": "Mammals"
+        },
+        "items": [
+          {
+            "id": "i1",
+            "text": {
+              "es": "Delfín",
+              "en": "Dolphin"
+            }
+          },
+          {
+            "id": "i2",
+            "text": {
+              "es": "Murciélago",
+              "en": "Bat"
+            }
+          },
+          {
+            "id": "i3",
+            "text": {
+              "es": "Jaguar",
+              "en": "Jaguar"
+            }
+          }
+        ]
+      },
+      {
+        "id": "g2",
+        "name": {
+          "es": "Aves",
+          "en": "Birds"
+        },
+        "items": [
+          {
+            "id": "i4",
+            "text": {
+              "es": "Pingüino",
+              "en": "Penguin"
+            }
+          },
+          {
+            "id": "i5",
+            "text": {
+              "es": "Colibrí",
+              "en": "Hummingbird"
+            }
+          },
+          {
+            "id": "i6",
+            "text": {
+              "es": "Búho",
+              "en": "Owl"
+            }
+          }
+        ]
+      },
+      {
+        "id": "g3",
+        "name": {
+          "es": "Reptiles",
+          "en": "Reptiles"
+        },
+        "items": [
+          {
+            "id": "i7",
+            "text": {
+              "es": "Iguana",
+              "en": "Iguana"
+            }
+          },
+          {
+            "id": "i8",
+            "text": {
+              "es": "Cocodrilo",
+              "en": "Crocodile"
+            }
+          },
+          {
+            "id": "i9",
+            "text": {
+              "es": "Tortuga",
+              "en": "Turtle"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "createdAt": "2026-12-20T12:00:00.000Z",
+  "updatedAt": "2026-12-20T12:00:00.000Z"
+}

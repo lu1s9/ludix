@@ -22,22 +22,22 @@ Objetivo: eliminar la "hoja en blanco", multiplicar el tráfico orgánico y crea
 
 ### 1.1 Galería curada (`/explorar`)
 
-- [ ] Definir el contrato de catálogo estático (`catalog.json` + JSON de cada actividad curada con imágenes optimizadas, hospedado en Cloudflare Pages o R2 para costo \$0 y latencia mínima):
+- [x] Definir el contrato de catálogo estático (`src/core/curatedCatalog.json` + `public/catalog/*.json` hospedado en Cloudflare Pages para costo \$0 y latencia mínima):
   - Metadatos: `id`, `slug`, `type`, `title`, `subject` (materia), `grade` (nivel), `locales`, `tags`, `updatedAt`.
-- [ ] Curar y publicar las primeras 15–20 actividades estudiadas y revisadas (Primaria y Secundaria, en español e inglés).
-- [ ] Pantalla `/explorar` con filtros por tipo de actividad, materia e idioma, y acciones directas por actividad:
+- [x] Curar y publicar las primeras 14 actividades estudiadas y revisadas (2 por cada uno de los 7 tipos; Primaria y Secundaria, en español e inglés).
+- [x] Pantalla `/explorar` con filtros por tipo de actividad, materia e idioma, y acciones directas por actividad:
   - **Jugar** (sin cuenta).
   - **Usar como plantilla** (clona a _Mis actividades_ con `id` nuevo para editarla).
   - **Descargar** (archivo offline en web; almacenamiento local en app móvil).
 
 ### 1.2 Plantillas clonables y SEO _long-tail_
 
-- [ ] Conectar 2–3 actividades curadas reales dentro de cada landing `/crear/:slug` con botones **"Probar"** y **"Usar como plantilla"**.
-- [ ] Pre-renderizar páginas individuales de actividades curadas (`/explorar/:slug`) dentro de `scripts/prerender.mjs` y agregarlas automáticamente a `public/sitemap.xml`.
+- [x] Conectar 2 actividades curadas reales dentro de cada landing `/crear/:slug` con botones **"Probar"** y **"Usar como plantilla"**.
+- [x] Pre-renderizar páginas individuales de actividades curadas (`/explorar/:slug`) dentro de `scripts/prerender.mjs` y agregarlas a `public/sitemap.xml` (25 páginas estáticas pre-renderizadas).
 
 ### 1.3 Borrador asistido por IA (sin romper "gratis y sin cuenta")
 
-- [ ] **Nivel 1 (costo \$0, sin cuenta ni API keys):** botón **"Crear borrador con tu IA"** en el Editor (junto a _Pegar desde una hoja de cálculo_):
+- [x] **Nivel 1 (costo \$0, sin cuenta ni API keys):** botón **"Crear borrador con tu IA"** en el Editor (integrado en `BlockList.vue` junto a _Pegar desde una hoja de cálculo_, disponible en los 7 tipos):
   - El docente elige tema, grado y cantidad de elementos.
   - Ludix genera un _prompt_ exacto para copiar y pegar en ChatGPT/Gemini/Claude pidiendo la salida en el formato tabular que `csvImport.ts` ya importa y Valibot valida.
 - [ ] **Nivel 2 (futuro, opcional):** evaluar endpoint en Cloudflare Worker con _structured outputs_ validados por Valibot + Cloudflare Turnstile + cuota diaria gratuita o _Bring Your Own Key_ (BYOK local).

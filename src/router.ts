@@ -1,6 +1,8 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import ActivityLandingPage from './pages/ActivityLandingPage.vue'
 import EditorPage from './pages/EditorPage.vue'
+import ExploreActivityPage from './pages/ExploreActivityPage.vue'
+import ExplorePage from './pages/ExplorePage.vue'
 import HomePage from './pages/HomePage.vue'
 import LegalPage from './pages/LegalPage.vue'
 import LibraryPage from './pages/LibraryPage.vue'
@@ -19,6 +21,19 @@ export const router = createRouter({
       path: '/crear/:slug',
       name: 'activity-landing',
       component: ActivityLandingPage,
+      props: true,
+      meta: { ownSeo: true },
+    },
+    {
+      path: '/explorar',
+      name: 'explore',
+      component: ExplorePage,
+      meta: { title: 'explore.title' },
+    },
+    {
+      path: '/explorar/:slug',
+      name: 'explore-activity',
+      component: ExploreActivityPage,
       props: true,
       meta: { ownSeo: true },
     },

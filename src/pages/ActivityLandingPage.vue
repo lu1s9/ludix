@@ -1,12 +1,16 @@
 <script setup lang="ts">
-import { computed, watchEffect } from 'vue'
+import { computed, ref, watchEffect } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import { useCreateActivity } from '@/activities/createActivity'
 import { primaryButtonClass, secondaryButtonClass } from '@/components/editorStyles'
 import TypeIcon from '@/components/TypeIcon.vue'
+import { toasts } from '@/composables/useToasts'
+import { resolveText } from '@/core/activity'
+import { cloneCuratedActivity, curatedByType, loadCuratedActivity } from '@/core/catalog'
 import { ACTIVITY_LANDINGS, applyPageSeo, findActivityLandingBySlug } from '@/core/seo'
 import type { Locale } from '@/core/types'
+import { activeStorage } from '@/session'
 
 const props = defineProps<{ slug: string }>()
 const { t, locale } = useI18n()
@@ -16,7 +20,25 @@ const create = useCreateActivity()
 const landing = computed(() => findActivityLandingBySlug(props.slug))
 const currentLocale = computed<Locale>(() => (locale.value === 'en' ? 'en' : 'es'))
 const copy = computed(() => landing.value?.copy[currentLocale.value])
+const examples = computed(() => (landing.value ? curatedByType(landing.value.type) : []))
 const others = computed(() => ACTIVITY_LANDINGS.filter((item) => item.slug !== props.slug))
+const cloningSlug = ref<string>()
+
+async function useExample(slug: string) {
+  if (cloningSlug.value) return
+  cloningSlug.value = slug
+  try {
+    const loaded = await loadCuratedActivity(slug)
+    if (!loaded) throw new Error('Curated activity not found')
+    const cloned = cloneCuratedActivity(loaded)
+    await (await activeStorage()).save(cloned)
+    await router.push({ name: 'edit', params: { id: cloned.id } })
+  } catch {
+    toasts.error(t('explore.cloneError'), () => void useExample(slug))
+  } finally {
+    cloningSlug.value = undefined
+  }
+}
 
 watchEffect(() => {
   if (!landing.value || !copy.value) {
@@ -91,6 +113,60 @@ watchEffect(() => {
           </RouterLink>
         </div>
       </div>
+    </section>
+
+    <!-- Ejemplos listos para probar o usar como plantilla -->
+    <section v-if="examples.length" class="space-y-4" aria-labelledby="examples-title">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 id="examples-title" class="font-display text-2xl font-bold tracking-tight">
+          {{ t('landing.examplesTitle') }}
+        </h2>
+        <RouterLink
+          :to="{ name: 'explore' }"
+          class="text-sm font-semibold text-brand-ink underline underline-offset-4"
+        >
+          {{ t('landing.seeGallery') }} →
+        </RouterLink>
+      </div>
+      <ul class="grid gap-4 sm:grid-cols-2">
+        <li
+          v-for="example in examples"
+          :key="example.slug"
+          class="flex flex-col gap-3 rounded-card border border-line bg-white p-5"
+        >
+          <div class="flex flex-wrap items-center gap-1.5 text-xs font-semibold">
+            <span class="rounded-md bg-sand px-2 py-0.5 text-ink">
+              {{ t(`explore.subjects.${example.subject}`) }}
+            </span>
+            <span class="rounded-md border border-line px-2 py-0.5 text-ink-muted">
+              {{ t(`explore.grades.${example.grade}`) }}
+            </span>
+          </div>
+          <h3 class="font-display text-lg font-bold text-ink">
+            {{ resolveText(example.title, currentLocale) }}
+          </h3>
+          <p class="text-[15px] leading-snug text-ink-muted">
+            {{ resolveText(example.summary, currentLocale) }}
+          </p>
+          <div class="mt-auto flex flex-wrap gap-2 pt-2">
+            <RouterLink
+              :to="{ name: 'explore-activity', params: { slug: example.slug } }"
+              :class="[secondaryButtonClass, 'flex-1']"
+            >
+              {{ t('common.play') }}
+            </RouterLink>
+            <button
+              type="button"
+              :class="[primaryButtonClass, 'flex-1']"
+              :disabled="cloningSlug !== undefined"
+              :aria-busy="cloningSlug === example.slug"
+              @click="useExample(example.slug)"
+            >
+              {{ cloningSlug === example.slug ? t('explore.cloning') : t('explore.useTemplate') }}
+            </button>
+          </div>
+        </li>
+      </ul>
     </section>
 
     <!-- Qué incluye -->

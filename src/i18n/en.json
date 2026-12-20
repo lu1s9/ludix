@@ -58,6 +58,7 @@
   "nav": {
     "home": "Ludix, go to home",
     "main": "Main",
+    "explore": "Explore",
     "myActivities": "My activities",
     "signIn": "Sign in",
     "signOut": "Sign out"
@@ -538,10 +539,65 @@
     "breadcrumb": "Breadcrumb",
     "createNow": "Create now",
     "allFormats": "See all formats",
+    "examplesTitle": "Ready-to-use examples",
+    "seeGallery": "Browse full gallery",
     "whatIncludes": "What is included",
     "faqTitle": "Frequently asked questions",
     "otherFormats": "Other formats on Ludix",
     "viewFormat": "See how it works →"
+  },
+  "explore": {
+    "badge": "{count} ready activities · Free and no account",
+    "title": "Explore activities",
+    "subtitle": "Curated educational activities ready to play in class, download for offline use or clone as an editable template.",
+    "seoDescription": "Browse ready-to-play interactive educational activities on Ludix: word searches, crosswords, memory games, quizzes and more — free and offline-ready.",
+    "filtersLabel": "Filter activities",
+    "searchLabel": "Search",
+    "searchPlaceholder": "Solar system, fractions, animals…",
+    "typeLabel": "Format",
+    "allTypes": "All formats",
+    "subjectLabel": "Subject",
+    "allSubjects": "All subjects",
+    "empty": "No activities match those filters.",
+    "clearFilters": "Show all",
+    "useTemplate": "Use as template",
+    "cloning": "Opening copy…",
+    "cloneError": "Could not create an editable copy.",
+    "backToExplore": "Explore",
+    "downloadOffline": "Download for offline",
+    "moreExamples": "More classroom-ready activities",
+    "subjects": {
+      "sciences": "Science",
+      "geography": "Geography",
+      "history": "History",
+      "language": "Language",
+      "math": "Math",
+      "languages": "Languages",
+      "technology": "Technology"
+    },
+    "grades": {
+      "primary": "Primary",
+      "secondary": "Secondary",
+      "general": "General"
+    }
+  },
+  "aiDraft": {
+    "open": "Draft with your AI",
+    "title": "Create a draft with your favorite AI",
+    "intro": "Build a draft in seconds using ChatGPT, Gemini or Claude (free, with no account needed in Ludix). Ludix writes the exact prompt so you only copy and paste the result.",
+    "step1": "Step 1 · Prepare and copy the prompt",
+    "topicLabel": "Topic",
+    "topicPlaceholder": "For example: The Solar System",
+    "gradeLabel": "Grade (optional)",
+    "gradePlaceholder": "Grade 5",
+    "countLabel": "Count",
+    "copyPrompt": "Copy prompt",
+    "copied": "Prompt copied!",
+    "pasteInAiHint": "Paste it into ChatGPT, Gemini or your favorite AI.",
+    "previewPrompt": "Preview full prompt",
+    "step2": "Step 2 · Paste your AI's answer below",
+    "responseLabel": "AI answer",
+    "import": "Add to activity"
   },
   "footer": {
     "license": "Free software under the AGPL-3.0 license.",

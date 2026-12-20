@@ -34,6 +34,9 @@ const linkClass =
         </span>
       </RouterLink>
       <nav class="flex flex-wrap items-center gap-2" :aria-label="$t('nav.main')">
+        <RouterLink :to="{ name: 'explore' }" :class="linkClass" active-class="bg-sand">
+          {{ $t('nav.explore') }}
+        </RouterLink>
         <RouterLink :to="{ name: 'library' }" :class="linkClass" active-class="bg-sand">
           {{ $t('nav.myActivities') }}
         </RouterLink>

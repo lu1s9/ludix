@@ -10,6 +10,7 @@ const root = fileURLToPath(new URL('..', import.meta.url))
 const distDir = join(root, 'dist')
 const template = readFileSync(join(distDir, 'index.html'), 'utf8')
 const landings = JSON.parse(readFileSync(join(root, 'src/core/seoLandings.json'), 'utf8'))
+const catalog = JSON.parse(readFileSync(join(root, 'src/core/curatedCatalog.json'), 'utf8'))
 const es = JSON.parse(readFileSync(join(root, 'src/i18n/es.json'), 'utf8'))
 
 function escapeHtml(text) {
@@ -26,6 +27,10 @@ function toInlineJson(value) {
 
 function replaceTag(html, pattern, replacement) {
   return html.replace(pattern, () => replacement)
+}
+
+function resolveEs(localized) {
+  return localized.es ?? localized.en ?? ''
 }
 
 function renderPage({ path, title, description, bodyHtml, extraJsonLd }) {
@@ -105,7 +110,11 @@ writeRoute(
         <p>${escapeHtml(es.home.subtitle)}</p>
         <h2>${escapeHtml(es.home.typesTitle)}</h2>
         <ul>${homeLinks}</ul>
-        <nav><a href="/privacy">${escapeHtml(es.legal.privacy.title)}</a> · <a href="/terms">${escapeHtml(es.legal.terms.title)}</a></nav>
+        <nav>
+          <a href="/explorar">${escapeHtml(es.nav.explore)}</a> ·
+          <a href="/privacy">${escapeHtml(es.legal.privacy.title)}</a> ·
+          <a href="/terms">${escapeHtml(es.legal.terms.title)}</a>
+        </nav>
       </main>
     `,
   }),
@@ -123,6 +132,13 @@ for (const entry of landings) {
       acceptedAnswer: { '@type': 'Answer', text: item.answer },
     })),
   }
+  const examplesHtml = catalog
+    .filter((item) => item.type === entry.type)
+    .map(
+      (item) =>
+        `<li><a href="/explorar/${escapeHtml(item.slug)}">${escapeHtml(resolveEs(item.title))}</a> — ${escapeHtml(resolveEs(item.summary))}</li>`,
+    )
+    .join('')
   const highlightsHtml = copy.highlights.map((item) => `<li>${escapeHtml(item)}</li>`).join('')
   const faqHtml = copy.faq
     .map((item) => `<h3>${escapeHtml(item.question)}</h3><p>${escapeHtml(item.answer)}</p>`)
@@ -147,6 +163,8 @@ for (const entry of landings) {
           <nav><a href="/">Ludix</a> / ${escapeHtml(es.activityTypes[entry.type].label)}</nav>
           <h1>${escapeHtml(copy.h1)}</h1>
           <p>${escapeHtml(copy.lead)}</p>
+          <h2>${escapeHtml(es.landing.examplesTitle)}</h2>
+          <ul>${examplesHtml}</ul>
           <h2>${escapeHtml(es.landing.whatIncludes)}</h2>
           <ul>${highlightsHtml}</ul>
           <h2>${escapeHtml(es.landing.faqTitle)}</h2>
@@ -159,7 +177,58 @@ for (const entry of landings) {
   )
 }
 
-// 3. Legal pages (/privacy, /terms)
+// 3. Curated gallery (/explorar) and individual curated activities (/explorar/:slug)
+const catalogLinks = catalog
+  .map(
+    (item) =>
+      `<li><a href="/explorar/${escapeHtml(item.slug)}">${escapeHtml(resolveEs(item.title))}</a> (${escapeHtml(es.activityTypes[item.type].label)}) — ${escapeHtml(resolveEs(item.summary))}</li>`,
+  )
+  .join('')
+
+writeRoute(
+  '/explorar',
+  renderPage({
+    path: '/explorar',
+    title: `${es.explore.title} · Ludix`,
+    description: es.explore.seoDescription,
+    bodyHtml: `
+      <main>
+        <h1>${escapeHtml(es.explore.title)}</h1>
+        <p>${escapeHtml(es.explore.subtitle)}</p>
+        <ul>${catalogLinks}</ul>
+      </main>
+    `,
+  }),
+)
+
+for (const item of catalog) {
+  const title = resolveEs(item.title)
+  const summary = resolveEs(item.summary)
+  const typeLabel = es.activityTypes[item.type].label
+  const subjectLabel = es.explore.subjects[item.subject]
+  const gradeLabel = es.explore.grades[item.grade]
+  const typeLanding = landings.find((l) => l.type === item.type)
+
+  writeRoute(
+    `/explorar/${item.slug}`,
+    renderPage({
+      path: `/explorar/${item.slug}`,
+      title: `${title} — ${typeLabel} | Ludix`,
+      description: summary,
+      bodyHtml: `
+        <main>
+          <nav><a href="/">Ludix</a> / <a href="/explorar">${escapeHtml(es.explore.title)}</a></nav>
+          <h1>${escapeHtml(title)}</h1>
+          <p>${escapeHtml(typeLabel)} · ${escapeHtml(subjectLabel)} · ${escapeHtml(gradeLabel)}</p>
+          <p>${escapeHtml(summary)}</p>
+          ${typeLanding ? `<p><a href="/crear/${escapeHtml(typeLanding.slug)}">${escapeHtml(typeLanding.copy.es.h1)}</a></p>` : ''}
+        </main>
+      `,
+    }),
+  )
+}
+
+// 4. Legal pages (/privacy, /terms)
 for (const kind of ['privacy', 'terms']) {
   const page = es.legal[kind]
   const sectionsHtml = Object.values(page.sections)
@@ -176,4 +245,5 @@ for (const kind of ['privacy', 'terms']) {
   )
 }
 
-console.log(`prerender: generated ${1 + landings.length + 2} static HTML pages`)
+const totalPages = 1 + landings.length + 1 + catalog.length + 2
+console.log(`prerender: generated ${totalPages} static HTML pages`)

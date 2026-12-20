@@ -1,0 +1,70 @@
+{
+  "id": "11111111-1111-4111-8111-000000000003",
+  "schemaVersion": 2,
+  "type": "true-false",
+  "title": {
+    "es": "Mitos y verdades del cuerpo humano",
+    "en": "Human Body: True or False"
+  },
+  "instructions": {
+    "es": "Decide si cada afirmación es verdadera o falsa.",
+    "en": "Decide whether each statement is true or false."
+  },
+  "locales": ["es", "en"],
+  "theme": "forest",
+  "content": {
+    "statements": [
+      {
+        "id": "s1",
+        "text": {
+          "es": "La piel es el órgano más grande del cuerpo humano.",
+          "en": "The skin is the largest organ of the human body."
+        },
+        "answer": true
+      },
+      {
+        "id": "s2",
+        "text": {
+          "es": "El corazón humano tiene dos pulmones en su interior.",
+          "en": "The human heart has two lungs inside it."
+        },
+        "answer": false
+      },
+      {
+        "id": "s3",
+        "text": {
+          "es": "El fémur es el hueso más largo del cuerpo humano.",
+          "en": "The femur is the longest bone in the human body."
+        },
+        "answer": true
+      },
+      {
+        "id": "s4",
+        "text": {
+          "es": "Los adultos tienen más huesos que los bebés recién nacidos.",
+          "en": "Adults have more bones than newborn babies."
+        },
+        "answer": false
+      },
+      {
+        "id": "s5",
+        "text": {
+          "es": "La sangre transporta oxígeno desde los pulmones al resto del cuerpo.",
+          "en": "Blood carries oxygen from the lungs to the rest of the body."
+        },
+        "answer": true
+      },
+      {
+        "id": "s6",
+        "text": {
+          "es": "El cerebro deja de trabajar por completo cuando dormimos.",
+          "en": "The brain stops working completely while we sleep."
+        },
+        "answer": false
+      }
+    ],
+    "shuffle": true
+  },
+  "createdAt": "2026-12-20T12:00:00.000Z",
+  "updatedAt": "2026-12-20T12:00:00.000Z"
+}
