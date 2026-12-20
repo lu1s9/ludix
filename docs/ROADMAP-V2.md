@@ -1,0 +1,108 @@
+# Ludix — Roadmap Post-V1 (`v1.1` → `v2.0`)
+
+Plan de evolución tras el lanzamiento público de **`v1.0.0`** en [ludix.mx](https://ludix.mx).
+Mantiene intactos los principios del proyecto: **gratis, sin anuncios, conocimiento abierto, sin cuenta obligatoria y con costo operativo mínimo**.
+
+---
+
+## 0. Seguimiento inmediato post-V1 (primeras 2 semanas)
+
+- [ ] Revisar indexación en **Google Search Console** (`sitemap.xml` y páginas `/crear/:slug`).
+- [ ] Revisar visitas, rutas más usadas y _Core Web Vitals_ en **Cloudflare Web Analytics**.
+- [ ] Confirmar en **Cloudflare Workers Logs** las ejecuciones diarias `supabase_heartbeat_ok` de `ludix-keep-alive`.
+- [ ] Prueba real con 3–5 docentes preparando una clase y recoger fricciones.
+- [ ] Prueba manual de accesibilidad con lector de pantalla (VoiceOver) y solo teclado en los 7 reproductores.
+- [ ] Evaluar mejora táctil / zoom de la **Sopa de letras `16×16`** en pantallas de 320 px.
+
+---
+
+## 1. V1.1 — Galería curada, Plantillas SEO y Borrador IA sin costo
+
+Objetivo: eliminar la "hoja en blanco", multiplicar el tráfico orgánico y crear el catálogo base que luego alimentará las **Descargas offline** de la app móvil.
+
+### 1.1 Galería curada (`/explorar`)
+
+- [ ] Definir el contrato de catálogo estático (`catalog.json` + JSON de cada actividad curada con imágenes optimizadas, hospedado en Cloudflare Pages o R2 para costo \$0 y latencia mínima):
+  - Metadatos: `id`, `slug`, `type`, `title`, `subject` (materia), `grade` (nivel), `locales`, `tags`, `updatedAt`.
+- [ ] Curar y publicar las primeras 15–20 actividades estudiadas y revisadas (Primaria y Secundaria, en español e inglés).
+- [ ] Pantalla `/explorar` con filtros por tipo de actividad, materia e idioma, y acciones directas por actividad:
+  - **Jugar** (sin cuenta).
+  - **Usar como plantilla** (clona a _Mis actividades_ con `id` nuevo para editarla).
+  - **Descargar** (archivo offline en web; almacenamiento local en app móvil).
+
+### 1.2 Plantillas clonables y SEO _long-tail_
+
+- [ ] Conectar 2–3 actividades curadas reales dentro de cada landing `/crear/:slug` con botones **"Probar"** y **"Usar como plantilla"**.
+- [ ] Pre-renderizar páginas individuales de actividades curadas (`/explorar/:slug`) dentro de `scripts/prerender.mjs` y agregarlas automáticamente a `public/sitemap.xml`.
+
+### 1.3 Borrador asistido por IA (sin romper "gratis y sin cuenta")
+
+- [ ] **Nivel 1 (costo \$0, sin cuenta ni API keys):** botón **"Crear borrador con tu IA"** en el Editor (junto a _Pegar desde una hoja de cálculo_):
+  - El docente elige tema, grado y cantidad de elementos.
+  - Ludix genera un _prompt_ exacto para copiar y pegar en ChatGPT/Gemini/Claude pidiendo la salida en el formato tabular que `csvImport.ts` ya importa y Valibot valida.
+- [ ] **Nivel 2 (futuro, opcional):** evaluar endpoint en Cloudflare Worker con _structured outputs_ validados por Valibot + Cloudflare Turnstile + cuota diaria gratuita o _Bring Your Own Key_ (BYOK local).
+
+---
+
+## 2. V1.2 — Endurecimiento DevSecOps, GRC y Ciberseguridad (OWASP)
+
+Objetivo: consolidar Ludix como referencia práctica de seguridad desde el diseño y cumplimiento (OWASP ASVS, MASVS, LFPDPPP, GDPR e ISO 27001).
+
+### 2.1 Supply Chain y CI/CD (OWASP A06)
+
+- [ ] Activar **Dependabot** (npm + GitHub Actions) en `lu1s9/ludix`.
+- [ ] Activar **GitHub CodeQL** (gratis en repositorios públicos) para análisis estático (SAST).
+- [ ] Agregar `pnpm audit --audit-level=high` como verificación en `.github/workflows/ci.yml`.
+
+### 2.2 Control de acceso, abuso y Storage (OWASP A01 / A04 / A07)
+
+- [ ] Extender `scripts/check-access.mjs` en CI cada vez que se agregue una tabla o RPC nuevo.
+- [ ] Implementar cuota acumulada de almacenamiento por cuenta en `activity-images`.
+- [ ] Validar **magic bytes** reales de JPEG (`FF D8 FF`) en servidor antes de aceptar subidas a Storage (no confiar solo en el `Content-Type` declarado).
+- [ ] Implementar limpieza periódica de imágenes huérfanas al editar o borrar actividades.
+- [ ] Evaluar **Cloudflare Turnstile** en `/login` si aparece tráfico abusivo hacia Resend SMTP.
+
+### 2.3 Privacidad y GRC (Derechos ARCO / LFPDPPP / GDPR / BCP)
+
+- [ ] Implementar flujo de **eliminación total de cuenta** (_"Eliminar mi cuenta y todos mis datos"_): borrado completo de `activities`, carpeta `<uid>/` en `activity-images` y registro en `auth.users`.
+- [ ] Mantener la garantía de **privacidad de menores**: jugar y usar _Descargas_ nunca requiere cuenta ni recolecta PII.
+- [ ] Documentar y automatizar respaldos periódicos de Postgres (BCP/DRP, definiendo RPO/RTO) antes de escalar el número de cuentas activas.
+
+---
+
+## 3. V1.3 — Expansión de producto
+
+- [ ] Nuevos tipos de actividad (cada uno con Editor, Player < 150 KB, Impresión B/N, importación CSV y landing `/crear/:slug`):
+  - **Completar huecos** (_fill in the blanks_)
+  - **Ordenar secuencias**
+  - **Línea de tiempo**
+- [ ] Agregar nuevos idiomas (prioridad: **Portugués**) siguiendo `CONTRIBUTING.md`.
+- [ ] Evaluar **Modo aula en vivo** (proyectar + responder desde celular con código de sala sin cuenta, usando Cloudflare Durable Objects o Supabase Realtime).
+
+---
+
+## 4. V2.0 (Fase 6) — App móvil Android (Capacitor + Google Play)
+
+Objetivo: llevar Ludix a Google Play Store con valor móvil real y soporte **100% offline**.
+
+### 4.1 Empaquetado y experiencia móvil
+
+- [ ] Integrar **Capacitor** sobre el build web existente (objetivo inicial: **Android / Google Play Store**).
+- [ ] Ajustes táctiles, _safe areas_, ícono adaptativo (`L+X` Carbón + Esmeralda) y _splash screen_.
+- [ ] Compartir nativo con `@capacitor/share` y soporte de **Android App Links / Deep Links** hacia `/play/:id` (publicando `https://ludix.mx/.well-known/assetlinks.json`).
+
+### 4.2 Sección "Descargas" (offline en la app)
+
+- [ ] Conectar la pestaña **Explorar** con la Galería curada para descargar actividades completas (JSON + imágenes) al dispositivo.
+- [ ] Crear la sección **Descargas** para gestionar actividades guardadas offline:
+  - Listar y buscar actividades descargadas + indicador de espacio ocupado.
+  - **Jugar sin internet** al instante.
+  - **Clonar al Editor** para personalizarla.
+  - **Eliminar** descargas para liberar almacenamiento.
+
+### 4.3 Seguridad móvil (OWASP MASVS) y publicación en Google Play
+
+- [ ] Verificar almacenamiento seguro de sesión en Android, desactivar `allowBackup` y _debugging_ en builds de release, y mantener CSP estricta en el WebView.
+- [ ] Preparar ficha de tienda, política de privacidad (`https://ludix.mx/privacy`), declaración de seguridad de datos (_Data Safety_) y eliminación de cuenta (requisito obligatorio de Google Play para apps con cuentas).
+- [ ] Completar la **prueba cerrada** obligatoria de Google Play (mínimo 12 testers durante 14 días continuos) antes de pasar a producción.
+- [ ] _(Si más adelante se suma iOS / App Store)_: agregar _Sign in with Apple_ junto a Google Sign-In.
