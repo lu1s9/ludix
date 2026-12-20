@@ -3,5 +3,8 @@ pnpm-lock.yaml
 LICENSE
 PLAN-creador-actividades.md
 .atl
+.memory
+docs/redesign
+odd
 public/players
 .wrangler

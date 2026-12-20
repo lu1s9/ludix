@@ -2,6 +2,14 @@
 
 One short note per phase. See `PLAN-creador-actividades.md` for the roadmap.
 
+## v1.0.0 — Public release: Ludix
+
+- Rebranded to **Ludix** (`https://ludix.mx`) with the geometric **L+X** monogram, Charcoal + Emerald visual identity, modular home page and Studio + Blocks design system.
+- Resilient offline-first cloud sync with browser pending copies, request timeouts and automatic retries; bulk image upload for Memory and Matching; optional image descriptions (`imageAlt`).
+- Authentication upgraded with **Continue with Google**, 6–10 digit email OTP alongside sign-in links, custom SMTP email template, and Privacy/Terms pages (`/privacy`, `/terms`).
+- Security hardening: `Content-Security-Policy` (with `frame-ancestors`), `Permissions-Policy`, raster-only `data:image/` validation, and a rate-limited `public.heartbeat()` keep-alive migration + observable Cloudflare Worker.
+- SEO foundations: Open Graph & social card (`og-image.png`), PNG favicons, JSON-LD (`WebApplication` + `FAQPage`), `sitemap.xml`, `noindex` on private/shared routes, 7 dedicated `/crear/:slug` pages and build-time static prerendering.
+
 ## v0.5.0 — Phase 5: polish for V1
 
 - Five visual themes.

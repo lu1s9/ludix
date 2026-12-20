@@ -248,10 +248,10 @@ Notas de implementación:
 - [x] Embed alojado: `/embed/:id` (vista mínima) + `_headers` que permite iframes solo en esa ruta.
 - [x] Crear el proyecto de Supabase en la nube, aplicar la migración y poner las variables en Cloudflare y GitHub. Verificado desde fuera: la función responde, la tabla rechaza a visitantes y producción usa la publishable key.
 - [x] Ping diario con un Worker de Cloudflare (`workers/keep-alive`), desplegado con cron `17 6 * * *` (UTC). Reemplaza al GitHub Action, que no arrancaba por un bloqueo de facturación de Actions en la cuenta.
-- [ ] Confirmar en el dashboard de Cloudflare que la primera ejecución programada del Worker terminó bien.
-- [x] Probar en producción el flujo real: entrar con el enlace del correo, pasar las actividades del dispositivo a la cuenta, compartir y jugar el link en el celular sin sesión.
-- [x] Verificar en producción los encabezados: todo responde `X-Frame-Options: DENY` salvo `/embed/*`.
-- [ ] Configurar el inicio de sesión con Google (opcional).
+- [x] Confirmar en el dashboard de Cloudflare que la primera ejecución programada del Worker terminó bien (actualizado a `ludix-keep-alive` con escritura real en `public.keep_alive` vía `public.heartbeat()` y observabilidad completa).
+- [x] Probar en producción el flujo real: entrar con el enlace/código del correo, pasar las actividades del dispositivo a la cuenta, compartir y jugar el link en el celular sin sesión.
+- [x] Verificar en producción los encabezados: todo responde `X-Frame-Options: DENY` y `Content-Security-Policy` salvo `/embed/*`.
+- [x] Configurar el inicio de sesión con Google (activo en `ludix.mx` con `VITE_AUTH_GOOGLE=true` + páginas `/privacy` y `/terms`).
 
 Notas de implementación:
 - Sin variables de Supabase la app funciona igual que antes: no aparece el inicio de sesión ni el panel de compartir.
@@ -278,7 +278,7 @@ Notas de implementación:
 - [x] Paquete para contribuir: los idiomas se definen en un solo lugar (`LANGUAGES` en `src/core/types.ts`), `CONTRIBUTING.md` con las guías para agregar un idioma y un tipo de actividad, plantillas de issues y PR, `SECURITY.md`, CI y README con capturas.
 - [ ] Hacer público el repo (el enlace de la portada da 404 mientras sea privado). Pasos, en orden:
   1. ~~Limpiar del historial la carpeta `.atl` del primer commit.~~ Hecho: historial reescrito sin `.atl` y con el correo anónimo de GitHub como autor. El repo se recreó como `lu1s9/tada` (renombrándose a `lu1s9/ludix`) para no arrastrar los commits anteriores. Cloudflare Pages quedó conectado al repo nuevo y enlazado a `ludix.mx`.
-  2. Revisar el texto de `LICENSE-EXCEPTION.md`.
+  2. ~~Revisar el texto de `LICENSE-EXCEPTION.md`.~~ Revisado: cubre correctamente la excepción AGPL-3.0 Sección 7 solo para los HTML exportados sin modificar y aclara la propiedad del contenido del usuario.
   3. Cambiar la visibilidad del repo.
   4. Activar GitHub Actions en el repo (Settings → Actions → General), que quedó desactivado porque no arranca en repos privados de la cuenta. El CI nunca corrió, así que hay que revisar su primera ejecución.
 - [ ] Prueba manual con lector de pantalla y solo teclado en los siete players.
