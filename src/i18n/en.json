@@ -20,6 +20,7 @@
     },
     "typesTitle": "What will you make?",
     "typesMeta": "7 formats · screen, print or offline",
+    "guidesLabel": "Explore each format:",
     "comingSoon": "Coming soon",
     "create": "Create",
     "firstTime": {
@@ -528,6 +529,19 @@
         }
       }
     }
+  },
+  "seo": {
+    "homeTitle": "Ludix — Create free interactive learning activities",
+    "homeDescription": "Ludix: where playful learning meets open knowledge. Create interactive learning activities for free with no account: multiple choice, word search, crossword, memory game and more."
+  },
+  "landing": {
+    "breadcrumb": "Breadcrumb",
+    "createNow": "Create now",
+    "allFormats": "See all formats",
+    "whatIncludes": "What is included",
+    "faqTitle": "Frequently asked questions",
+    "otherFormats": "Other formats on Ludix",
+    "viewFormat": "See how it works →"
   },
   "footer": {
     "license": "Free software under the AGPL-3.0 license.",

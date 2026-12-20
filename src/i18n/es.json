@@ -20,6 +20,7 @@
     },
     "typesTitle": "¿Qué vas a crear?",
     "typesMeta": "7 formatos · pantalla, papel o sin internet",
+    "guidesLabel": "Conoce cada formato:",
     "comingSoon": "Próximamente",
     "create": "Crear",
     "firstTime": {
@@ -528,6 +529,19 @@
         }
       }
     }
+  },
+  "seo": {
+    "homeTitle": "Ludix — Crea actividades educativas interactivas gratis",
+    "homeDescription": "Ludix: donde el aprendizaje lúdico se encuentra con el conocimiento libre. Crea actividades educativas interactivas gratis y sin cuenta: opción múltiple, sopa de letras, crucigrama, memorama y más."
+  },
+  "landing": {
+    "breadcrumb": "Ruta de navegación",
+    "createNow": "Crear ahora",
+    "allFormats": "Ver todos los formatos",
+    "whatIncludes": "Qué incluye",
+    "faqTitle": "Preguntas frecuentes",
+    "otherFormats": "Otros formatos en Ludix",
+    "viewFormat": "Ver cómo funciona →"
   },
   "footer": {
     "license": "Software libre bajo licencia AGPL-3.0.",

@@ -6,6 +6,7 @@ import { useCreateActivity } from '@/activities/createActivity'
 import { registry } from '@/activities/registry'
 import { primaryButtonClass, secondaryButtonClass } from '@/components/editorStyles'
 import TypeIcon from '@/components/TypeIcon.vue'
+import { ACTIVITY_LANDINGS } from '@/core/seo'
 import { typeIcons } from '@/core/typeIcons'
 
 const { t } = useI18n()
@@ -193,6 +194,27 @@ const cardClass =
           </li>
         </ol>
       </div>
+    </div>
+  </section>
+
+  <section
+    class="mb-6 rounded-card border border-line bg-white px-5 py-4"
+    aria-labelledby="guides-title"
+  >
+    <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+      <h2 id="guides-title" class="font-semibold text-ink">
+        {{ t('home.guidesLabel') }}
+      </h2>
+      <ul class="flex flex-wrap gap-x-4 gap-y-1.5">
+        <li v-for="entry in ACTIVITY_LANDINGS" :key="entry.slug">
+          <RouterLink
+            :to="{ name: 'activity-landing', params: { slug: entry.slug } }"
+            class="text-ink-muted underline underline-offset-4 hover:text-ink"
+          >
+            {{ t(`activityTypes.${entry.type}.label`) }}
+          </RouterLink>
+        </li>
+      </ul>
     </div>
   </section>
 
