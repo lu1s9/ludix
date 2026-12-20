@@ -14,6 +14,7 @@ import type {
   Locale,
   LocalizedText,
 } from '@/core/types'
+import AppLogo from './AppLogo.vue'
 import { iconAttrs } from './editorStyles'
 
 const props = defineProps<{
@@ -162,9 +163,7 @@ const clueHeadingClass =
         }}
       </span>
       <span class="flex flex-none items-center gap-1.5">
-        <svg v-bind="iconAttrs" stroke-width="1.8" class="size-4">
-          <path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9z" />
-        </svg>
+        <AppLogo :size="16" variant="mono" />
         {{ t('app.name') }}
       </span>
     </div>

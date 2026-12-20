@@ -7,6 +7,7 @@ import { useCreateActivity } from '@/activities/createActivity'
 import { registry } from '@/activities/registry'
 import { cloudEnabled } from '@/cloud/client'
 import ActionMenu, { type ActionMenuItem } from '@/components/ActionMenu.vue'
+import AppLogo from '@/components/AppLogo.vue'
 import ConfirmDialog from '@/components/ConfirmDialog.vue'
 import LoadError from '@/components/LoadError.vue'
 import SkeletonBlock from '@/components/SkeletonBlock.vue'
@@ -362,11 +363,9 @@ const secondaryButton =
       <span class="absolute top-6.5 left-2.5 h-21 w-17.5 -rotate-10 rounded-row bg-[#dbeafe]" />
       <span class="absolute top-6.5 left-25 h-21 w-17.5 rotate-10 rounded-row bg-[#ffedd5]" />
       <span
-        class="absolute top-2.5 left-13.75 flex h-22.5 w-17.5 items-center justify-center rounded-row border border-line bg-white shadow-[0_12px_24px_-14px_rgba(28,27,31,0.4)]"
+        class="absolute top-2.5 left-13.75 flex h-22.5 w-17.5 items-center justify-center rounded-row border border-line bg-white shadow-[0_12px_24px_-14px_rgba(17,24,39,0.35)]"
       >
-        <svg class="size-10 text-brand" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9z" />
-        </svg>
+        <AppLogo :size="38" variant="mark" />
       </span>
     </div>
     <h2 class="font-display text-[26px] leading-tight font-bold">{{ t('library.empty') }}</h2>

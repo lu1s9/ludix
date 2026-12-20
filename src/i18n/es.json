@@ -5,18 +5,21 @@
     "skipToContent": "Saltar al contenido"
   },
   "home": {
-    "badge": "Gratis · Sin cuenta · Sin límites",
+    "badge": "Gratis · Conocimiento abierto · Sin cuenta",
     "title": "Crea una actividad para tu clase en minutos.",
-    "titleAccent": "Aprender jugando.",
-    "subtitle": "Ludix: donde el aprendizaje lúdico se encuentra con el conocimiento libre. Escribe tus preguntas y conviértelas en un juego para pantalla, papel o sin internet.",
+    "subtitle": "Ludix: donde el aprendizaje lúdico se encuentra con el conocimiento libre. Escribe tus preguntas o pega desde tu hoja de cálculo; juégala en pantalla, imprímela o descárgala para usarla sin internet.",
+    "chooseActivity": "Elegir actividad",
     "demo": {
+      "barTitle": "Vista en vivo · Opción múltiple",
+      "badge": "Funciona sin internet",
       "question": "¿Cuál es el planeta más grande?",
       "a": "Marte",
       "b": "Júpiter",
       "c": "Venus",
-      "correct": "¡Correcto!"
+      "correct": "Correcta"
     },
     "typesTitle": "¿Qué vas a crear?",
+    "typesMeta": "7 formatos · pantalla, papel o sin internet",
     "comingSoon": "Próximamente",
     "create": "Crear",
     "firstTime": {
@@ -45,8 +48,8 @@
         "text": "Las actividades que exportas son archivos tuyos: úsalos, súbelos a tu sitio y compártelos como quieras."
       },
       "open": {
-        "title": "Código abierto.",
-        "text": "El proyecto es software libre bajo licencia AGPL-3.0."
+        "title": "Conocimiento abierto.",
+        "text": "El proyecto es abierto y gratuito bajo licencia libre AGPL-3.0."
       }
     },
     "repository": "Ver el código en GitHub"

@@ -5,18 +5,21 @@
     "skipToContent": "Skip to content"
   },
   "home": {
-    "badge": "Free · No account · No limits",
+    "badge": "Free · Open knowledge · No account",
     "title": "Make an activity for your class in minutes.",
-    "titleAccent": "Play to learn.",
-    "subtitle": "Ludix: where playful learning meets open knowledge. Write your questions and turn them into a game for screen, print or offline use.",
+    "subtitle": "Ludix: where playful learning meets open knowledge. Write your questions or paste from a spreadsheet; play on screen, print a worksheet or download it to use offline.",
+    "chooseActivity": "Choose an activity",
     "demo": {
+      "barTitle": "Live preview · Multiple choice",
+      "badge": "Works offline",
       "question": "Which planet is the largest?",
       "a": "Mars",
       "b": "Jupiter",
       "c": "Venus",
-      "correct": "Correct!"
+      "correct": "Correct"
     },
     "typesTitle": "What will you make?",
+    "typesMeta": "7 formats · screen, print or offline",
     "comingSoon": "Coming soon",
     "create": "Create",
     "firstTime": {
@@ -45,8 +48,8 @@
         "text": "The activities you export are your own files: use them, host them and share them however you like."
       },
       "open": {
-        "title": "Open source.",
-        "text": "The project is free software under the AGPL-3.0 license."
+        "title": "Open knowledge.",
+        "text": "The project is open and free under the AGPL-3.0 license."
       }
     },
     "repository": "See the code on GitHub"

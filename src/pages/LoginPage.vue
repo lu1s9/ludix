@@ -3,6 +3,7 @@ import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import { cloudEnabled, googleSignInEnabled } from '@/cloud/client'
+import AppLogo from '@/components/AppLogo.vue'
 import {
   fieldLabelClass,
   iconAttrs,
@@ -176,8 +177,13 @@ const benefits = [
       </div>
 
       <template v-else>
-        <h1 class="font-display text-4xl font-extrabold tracking-tight">{{ t('login.title') }}</h1>
-        <p class="mt-2.5 leading-relaxed text-ink-muted">{{ t('login.intro') }}</p>
+        <div class="flex items-center gap-3">
+          <AppLogo :size="36" />
+          <h1 class="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
+            {{ t('login.title') }}
+          </h1>
+        </div>
+        <p class="mt-3 leading-relaxed text-ink-muted">{{ t('login.intro') }}</p>
 
         <p v-if="!cloudEnabled" class="mt-6 text-ink-muted">{{ t('login.unavailable') }}</p>
 
@@ -274,17 +280,13 @@ const benefits = [
     <aside
       class="relative flex min-w-0 flex-[1_1_20rem] flex-col gap-6 overflow-hidden rounded-card bg-ink p-6 text-paper sm:p-10"
     >
-      <svg
-        viewBox="0 0 24 24"
-        class="absolute -right-12 -bottom-12 size-55 fill-brand opacity-25"
-        aria-hidden="true"
-      >
-        <path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9z" />
-      </svg>
+      <span class="pointer-events-none absolute -right-6 -bottom-6 opacity-15" aria-hidden="true">
+        <AppLogo :size="176" variant="mono" class="text-brand-bright" />
+      </span>
       <h2 class="relative font-display text-[22px] font-bold">{{ t('login.benefitsTitle') }}</h2>
       <ul class="relative flex max-w-75 flex-col gap-4.5 leading-snug">
         <li v-for="benefit in benefits" :key="benefit.key" class="flex gap-3">
-          <svg v-bind="iconAttrs" class="size-5.5 flex-none text-[#ffb4a3]">
+          <svg v-bind="iconAttrs" class="size-5.5 flex-none text-[#6ee7b7]">
             <path v-for="path in benefit.paths" :key="path" :d="path" />
           </svg>
           {{ t(`login.${benefit.key}`) }}

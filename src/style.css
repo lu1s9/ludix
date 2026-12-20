@@ -1,19 +1,22 @@
 @import 'tailwindcss';
 
-/* Design tokens of the app ("Estudio" style). The player has its own, in
+/* Design tokens of the app ("Carbón + Esmeralda"). The player has its own, in
    PlayerShell.vue, because it travels inside the exported files. */
 @theme {
   --font-display: 'Bricolage Grotesque', Inter, sans-serif;
   --font-sans: Inter, system-ui, sans-serif;
 
-  --color-paper: #faf8f5; /* page background */
-  --color-ink: #1c1b1f; /* text and main action */
-  --color-ink-muted: #5b5750; /* secondary text */
-  --color-ink-faint: #8a8378; /* numbers, hints */
-  --color-line: #ece7df; /* card borders */
-  --color-line-strong: #ded8ce; /* field borders */
-  --color-sand: #efeae2; /* fills, active state */
-  --color-brand: #e8553d; /* brand only: logo and details, never a button */
+  --color-paper: #f8faf9; /* page background */
+  --color-ink: #111827; /* text and main action */
+  --color-ink-muted: #4b5563; /* secondary text */
+  --color-ink-faint: #6b7280; /* numbers, hints */
+  --color-line: #dfe6e2; /* card borders */
+  --color-line-strong: #cbd5cf; /* field borders */
+  --color-sand: #edf3f0; /* fills, active state */
+  --color-brand: #059669; /* emerald accent on light surfaces */
+  --color-brand-ink: #047857; /* high-contrast emerald text on light surfaces */
+  --color-brand-bright: #10b981; /* emerald accent on dark surfaces (logo tile) */
+  --color-brand-soft: #d1fae5; /* soft emerald tint */
   --color-danger: #b42318;
   --color-danger-soft: #fdece8;
   --color-warn: #92400e; /* warning text */
@@ -35,6 +38,18 @@
     outline: 3px solid var(--color-ink);
     outline-offset: 2px;
   }
+}
+
+.ludix-grid {
+  background-image:
+    linear-gradient(to right, rgba(17, 24, 39, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 24, 39, 0.045) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.ludix-dots {
+  background-image: radial-gradient(circle, rgba(17, 24, 39, 0.1) 1px, transparent 1px);
+  background-size: 18px 18px;
 }
 
 @media print {
