@@ -4,15 +4,29 @@ import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
 import AppHeader from '@/components/AppHeader.vue'
 import ToastHost from '@/components/ToastHost.vue'
+import { applyPageSeo } from '@/core/seo'
 import { framed } from '@/router'
 
 const { t } = useI18n()
 const route = useRoute()
 
-// Each page names itself in the browser tab, in the language of the app.
+// Each page sets its title, canonical URL and indexing policy in the active language.
 watchEffect(() => {
+  if (route.meta.ownSeo === true) return
   const page = typeof route.meta.title === 'string' ? `${t(route.meta.title)} · ` : ''
-  document.title = page + t('app.name')
+  const title = route.name === 'home' ? t('seo.homeTitle') : page + t('app.name')
+  const description =
+    route.name === 'privacy'
+      ? t('legal.privacy.intro')
+      : route.name === 'terms'
+        ? t('legal.terms.intro')
+        : t('seo.homeDescription')
+  applyPageSeo({
+    title,
+    description,
+    path: route.path,
+    noindex: route.meta.noindex === true,
+  })
 })
 </script>
 

@@ -2,3 +2,8 @@ User-agent: *
 Allow: /
 Disallow: /edit/
 Disallow: /print/
+Disallow: /activities
+Disallow: /login
+Disallow: /embed/
+
+Sitemap: https://ludix.mx/sitemap.xml

@@ -1,0 +1,394 @@
+[
+  {
+    "slug": "opcion-multiple",
+    "type": "multiple-choice",
+    "copy": {
+      "es": {
+        "title": "Crear cuestionario de opción múltiple gratis | Ludix",
+        "description": "Crea cuestionarios de opción múltiple interactivos gratis y sin cuenta. Agrega imágenes, imprime la hoja de trabajo con respuestas o descárgala para usar sin internet.",
+        "h1": "Crea un cuestionario de opción múltiple para tu clase",
+        "lead": "Escribe preguntas con una o varias respuestas correctas, pega filas desde tu hoja de cálculo y obtén un juego listo para pantalla, papel o sin internet.",
+        "highlights": [
+          "Admite preguntas con imagen y una o varias respuestas correctas.",
+          "Incluye versión impresa en blanco y negro con hoja de respuestas aparte.",
+          "Se puede descargar como archivo independiente que funciona sin internet."
+        ],
+        "faq": [
+          {
+            "question": "¿Necesito crear una cuenta para hacer un cuestionario?",
+            "answer": "No. Puedes crear, jugar, imprimir y descargar tus cuestionarios sin registrarte. La cuenta solo es opcional si quieres guardar en la nube o compartir por enlace."
+          },
+          {
+            "question": "¿Puedo importar preguntas desde Excel o Google Sheets?",
+            "answer": "Sí. Copia tus columnas de pregunta, respuesta correcta y distractores desde cualquier hoja de cálculo o archivo CSV y pégalas directo en el editor."
+          },
+          {
+            "question": "¿Se puede imprimir con clave de respuestas?",
+            "answer": "Sí. La vista de impresión genera una hoja lista para blanco y negro con casillas y una segunda página opcional con la hoja de respuestas para el docente."
+          }
+        ]
+      },
+      "en": {
+        "title": "Create free multiple choice quizzes | Ludix",
+        "description": "Build interactive multiple choice quizzes for free without an account. Add images, print a worksheet with an answer sheet or download it to play offline.",
+        "h1": "Create a multiple choice quiz for your class",
+        "lead": "Write questions with one or more correct answers, paste rows from a spreadsheet and get an activity ready for screen, print or offline use.",
+        "highlights": [
+          "Supports images and single or multiple correct answers per question.",
+          "Includes a black-and-white printable worksheet with an optional answer sheet.",
+          "Downloadable as a standalone file that works offline with a double click."
+        ],
+        "faq": [
+          {
+            "question": "Do I need an account to create a quiz?",
+            "answer": "No. You can create, play, print and download quizzes without signing up. An account is optional for cloud sync and link sharing."
+          },
+          {
+            "question": "Can I import questions from a spreadsheet?",
+            "answer": "Yes. Paste rows from Excel, Google Sheets or a CSV file directly into the editor to add questions in seconds."
+          },
+          {
+            "question": "Can I print a worksheet with answers?",
+            "answer": "Yes. The print view creates a clean black-and-white worksheet and an optional teacher answer sheet on a separate page."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "slug": "falso-o-verdadero",
+    "type": "true-false",
+    "copy": {
+      "es": {
+        "title": "Crear juego de falso o verdadero gratis | Ludix",
+        "description": "Crea actividades de falso o verdadero gratis y sin registro. Juega en clase, imprime en blanco y negro con hoja de respuestas o descarga para usar sin internet.",
+        "h1": "Crea una actividad de falso o verdadero en minutos",
+        "lead": "Convierte afirmaciones rápidas en un repaso ágil para tu grupo. Agrega imágenes opcionales, mezcla el orden al jugar o imprímela para el aula.",
+        "highlights": [
+          "Respuesta inmediata en pantalla con bloques grandes y alto contraste.",
+          "Importación rápida desde hoja de cálculo usando V/F o verdadero/falso.",
+          "Hoja impresa en blanco y negro lista para fotocopiar con respuestas aparte."
+        ],
+        "faq": [
+          {
+            "question": "¿Cómo se juega en el aula o en celular?",
+            "answer": "Cada afirmación aparece en pantalla con dos bloques grandes de Verdadero y Falso. Al elegir, el estudiante recibe retroalimentación visual y escrita al instante."
+          },
+          {
+            "question": "¿Puedo agregar imágenes a las afirmaciones?",
+            "answer": "Sí. Cada afirmación admite una imagen con descripción accesible para lectores de pantalla, y la imagen se ajusta sola para que el archivo pese poco."
+          },
+          {
+            "question": "¿Funciona si en la escuela no hay internet?",
+            "answer": "Sí. Desde Compartir puedes descargar un único archivo que se abre con doble clic en cualquier computadora o tableta sin conexión."
+          }
+        ]
+      },
+      "en": {
+        "title": "Create free true or false activities | Ludix",
+        "description": "Create interactive true or false activities for free with no sign-up. Play on screen, print a worksheet with answers or download for offline use.",
+        "h1": "Create a true or false activity in minutes",
+        "lead": "Turn quick statements into an engaging classroom review. Add optional images, shuffle on play or print a clean worksheet.",
+        "highlights": [
+          "Instant feedback on screen with large, high-contrast touch blocks.",
+          "Fast spreadsheet import accepting T/F, true/false or yes/no.",
+          "Black-and-white printable worksheet with a separate answer sheet."
+        ],
+        "faq": [
+          {
+            "question": "How does it work on phones or projectors?",
+            "answer": "Each statement appears with two large True and False blocks and immediate icon + text feedback."
+          },
+          {
+            "question": "Can I include images in statements?",
+            "answer": "Yes. Every statement supports an optional compressed image with alternative text."
+          },
+          {
+            "question": "Does it work offline?",
+            "answer": "Yes. Download a single self-contained file that opens offline on any device."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "slug": "relacionar",
+    "type": "matching",
+    "copy": {
+      "es": {
+        "title": "Crear actividad de relacionar columnas gratis | Ludix",
+        "description": "Crea ejercicios de relacionar palabras e imágenes gratis y sin cuenta. Ideal para vocabulario, idiomas y primaria; jugable por toques, imprimible y descargable sin internet.",
+        "h1": "Crea una actividad de relacionar columnas e imágenes",
+        "lead": "Une conceptos, vocabulario o fotografías con su pareja. Sube varias imágenes de golpe, juega tocando bloques sin fricción o imprime dos columnas para el aula.",
+        "highlights": [
+          "Carga masiva de imágenes: arrastra varias fotos y crea parejas automáticamente.",
+          "Se juega tocando bloques (sin arrastres difíciles en celular o teclado).",
+          "Versión impresa en dos columnas con letras y hoja de respuestas."
+        ],
+        "faq": [
+          {
+            "question": "¿Puedo hacer actividades de relacionar imagen con palabra?",
+            "answer": "Sí. Incluso puedes arrastrar varias imágenes a la vez y Ludix usa el nombre de cada archivo como texto inicial de su pareja."
+          },
+          {
+            "question": "¿Sirve para clases bilingües o de idiomas?",
+            "answer": "Sí. Puedes activar español e inglés en la misma actividad o emparejar palabras en un idioma con su significado o imagen."
+          },
+          {
+            "question": "¿Cómo se imprime?",
+            "answer": "La hoja impresa muestra los elementos numerados con paréntesis vacío a la izquierda y las parejas con letras a la derecha, más la hoja de respuestas aparte."
+          }
+        ]
+      },
+      "en": {
+        "title": "Create free matching activities | Ludix",
+        "description": "Create interactive word and image matching games for free without an account. Bulk upload images, play by tapping, print worksheets or export offline.",
+        "h1": "Create an image and word matching activity",
+        "lead": "Pair concepts, vocabulary or photos in minutes. Drop multiple images at once, play with accessible tap controls or print a two-column worksheet.",
+        "highlights": [
+          "Bulk image upload turns multiple photos into ready-to-edit pairs.",
+          "Tap-to-match controls work smoothly on phones, tablets and keyboards.",
+          "Clean two-column printable worksheet with an optional answer key."
+        ],
+        "faq": [
+          {
+            "question": "Can I match pictures with words?",
+            "answer": "Yes. Drop several images at once and Ludix can automatically use each filename as the matching text."
+          },
+          {
+            "question": "Is it accessible without dragging?",
+            "answer": "Yes. Players simply tap one item from each column, making it easy on touchscreens and keyboards."
+          },
+          {
+            "question": "Can I print it for my classroom?",
+            "answer": "Yes. The printable view generates a two-column matching sheet and an optional answer key."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "slug": "memorama",
+    "type": "memory",
+    "copy": {
+      "es": {
+        "title": "Crear memorama personalizado con imágenes gratis | Ludix",
+        "description": "Crea tu propio memorama educativo con fotos o texto gratis y sin registro. Arrastra varias imágenes de una vez, juega en pantalla, recorta para imprimir o usa sin internet.",
+        "h1": "Crea un memorama personalizado con imágenes o texto",
+        "lead": "Haz parejas de cartas idénticas o empareja imagen con palabra. Arrastra varias fotos de tu carpeta para armar el tablero en segundos.",
+        "highlights": [
+          "Sube varias imágenes de golpe o pégalas desde el portapapeles.",
+          "Permite cartas iguales o parejas distintas (imagen ↔ palabra, operación ↔ resultado).",
+          "Versión imprimible lista para recortar las tarjetas y jugar en mesa."
+        ],
+        "faq": [
+          {
+            "question": "¿Puedo hacer un memorama de cartas iguales sin repetir cada imagen?",
+            "answer": "Sí. Si dejas la Carta 2 vacía, Ludix duplica automáticamente la Carta 1 para formar la pareja."
+          },
+          {
+            "question": "¿Se puede imprimir para recortar en clase?",
+            "answer": "Sí. La versión impresa organiza las tarjetas con bordes claros listas para imprimir en blanco y negro y recortar."
+          },
+          {
+            "question": "¿Tiene límite de uso o marcas de agua?",
+            "answer": "No. Ludix es gratuito y sin anuncios; puedes descargar tu memorama para jugarlo sin internet en cualquier dispositivo."
+          }
+        ]
+      },
+      "en": {
+        "title": "Create a custom memory matching game for free | Ludix",
+        "description": "Make custom educational memory card games with images or text for free. Bulk upload photos, play on screen, print cut-out cards or download offline.",
+        "h1": "Create a custom memory game with images or text",
+        "lead": "Build matching pairs of identical cards or pair pictures with words. Drop a folder of images to populate your deck in seconds.",
+        "highlights": [
+          "Bulk image drop or clipboard paste creates pairs automatically.",
+          "Supports identical pairs or distinct pairs (picture ↔ word, term ↔ definition).",
+          "Printable cut-out card layout ready for black-and-white classroom printing."
+        ],
+        "faq": [
+          {
+            "question": "Do I have to upload the same image twice for identical pairs?",
+            "answer": "No. Leave the second card empty and Ludix automatically creates two identical cards."
+          },
+          {
+            "question": "Can I print the cards to cut out?",
+            "answer": "Yes. The print view formats your memory cards with crisp borders for easy cutting."
+          },
+          {
+            "question": "Does it work offline?",
+            "answer": "Yes. Export a single standalone file with your images embedded to play without internet."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "slug": "agrupar",
+    "type": "grouping",
+    "copy": {
+      "es": {
+        "title": "Crear actividad de agrupar por categorías gratis | Ludix",
+        "description": "Crea juegos educativos de clasificar y agrupar elementos en categorías gratis y sin cuenta. Arrastra o toca para colocar, imprime la hoja o descarga sin internet.",
+        "h1": "Crea una actividad de agrupar por categorías",
+        "lead": "Define categorías y escribe o agrega imágenes para cada elemento. Tus estudiantes clasifican arrastrando o tocando, con corrección inmediata.",
+        "highlights": [
+          "Funciona arrastrando o tocando (ideal para celulares, tabletas y teclado).",
+          "Admite texto, imagen o ambos en cada tarjeta por clasificar.",
+          "Imprimible con columnas de categorías y hoja de respuestas opcional."
+        ],
+        "faq": [
+          {
+            "question": "¿Para qué materias funciona bien Agrupar?",
+            "answer": "Es ideal para clasificar palabras (agudas, graves, esdrújulas), seres vivos, figuras geométricas, épocas históricas o vocabulario por tema."
+          },
+          {
+            "question": "¿Se puede usar en celular sin que cueste arrastrar?",
+            "answer": "Sí. Además de arrastrar, siempre puedes tocar un elemento y luego tocar la categoría donde va."
+          },
+          {
+            "question": "¿Puedo pegar las categorías desde una hoja de cálculo?",
+            "answer": "Sí. Solo pega dos columnas (categoría y elemento) y Ludix agrupa todo automáticamente."
+          }
+        ]
+      },
+      "en": {
+        "title": "Create free category grouping activities | Ludix",
+        "description": "Build interactive sorting and grouping games for free without an account. Drag or tap to sort items, print worksheets or download to play offline.",
+        "h1": "Create a category grouping activity",
+        "lead": "Define categories and add text or image items. Students sort by dragging or tapping and check their answers right away.",
+        "highlights": [
+          "Works by dragging or tapping, making it smooth on touchscreens and keyboards.",
+          "Each item supports text, an image or both.",
+          "Printable category columns with a separate answer sheet."
+        ],
+        "faq": [
+          {
+            "question": "Does it work well on phones without tricky dragging?",
+            "answer": "Yes. Players can tap an item and then tap the target category to place it cleanly."
+          },
+          {
+            "question": "Can I import items from a spreadsheet?",
+            "answer": "Yes. Paste two columns (category and item) and Ludix builds the groups automatically."
+          },
+          {
+            "question": "Can I export it for offline classrooms?",
+            "answer": "Yes. Download one self-contained file that runs with no internet connection."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "slug": "sopa-de-letras",
+    "type": "word-search",
+    "copy": {
+      "es": {
+        "title": "Crear sopa de letras gratis para imprimir y jugar | Ludix",
+        "description": "Generador de sopas de letras gratis y sin registro. Escribe tus palabras, elige tamaño y direcciones, juega en pantalla, imprime con hoja de respuestas o descarga sin internet.",
+        "h1": "Crea una sopa de letras gratis para imprimir o jugar",
+        "lead": "Escribe tu lista de palabras y Ludix arma la cuadrícula al instante. La misma cuadrícula se guarda para jugar en pantalla, compartir o imprimir en blanco y negro.",
+        "highlights": [
+          "Generación automática con opción de diagonales y palabras al revés.",
+          "La hoja impresa coincide exactamente con el juego en pantalla y trae hoja de respuestas.",
+          "Se juega arrastrando, tocando inicio y fin, o con teclado, incluso sin internet."
+        ],
+        "faq": [
+          {
+            "question": "¿La sopa de letras impresa es igual a la que se juega en pantalla?",
+            "answer": "Sí. Ludix guarda la cuadrícula generada dentro de la actividad, así que la versión impresa y su hoja de respuestas coinciden exactamente."
+          },
+          {
+            "question": "¿Qué pasa si una palabra no cabe en la cuadrícula?",
+            "answer": "El editor te avisa de inmediato qué palabra no cupo y puedes agrandar la cuadrícula o generar una nueva disposición con un clic."
+          },
+          {
+            "question": "¿Puedo crear sopas de letras bilingües?",
+            "answer": "Sí. Activa español e inglés en Datos generales y Ludix genera y guarda una cuadrícula propia para cada idioma."
+          }
+        ]
+      },
+      "en": {
+        "title": "Free word search maker to print and play | Ludix",
+        "description": "Free online word search generator with no account required. Enter your words, customize size and directions, play on screen, print with an answer key or export offline.",
+        "h1": "Create a free word search to print or play",
+        "lead": "Type or paste your word list and Ludix builds the grid instantly. The exact same grid is saved for screen play, link sharing and printing.",
+        "highlights": [
+          "Automatic grid generator with optional diagonal and backwards words.",
+          "Printed worksheet matches the digital puzzle and includes an optional answer key.",
+          "Play by dragging, tapping start and end letters, or using the keyboard."
+        ],
+        "faq": [
+          {
+            "question": "Does the printable worksheet match the online grid?",
+            "answer": "Yes. The generated grid is saved with your activity so the printed puzzle and answer sheet always match."
+          },
+          {
+            "question": "What if a word does not fit?",
+            "answer": "The editor highlights any unplaced words right away so you can increase the grid size or regenerate."
+          },
+          {
+            "question": "Can I make bilingual word searches?",
+            "answer": "Yes. Enable both English and Spanish and Ludix stores a separate grid for each language."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "slug": "crucigrama",
+    "type": "crossword",
+    "copy": {
+      "es": {
+        "title": "Crear crucigrama gratis online y para imprimir | Ludix",
+        "description": "Generador de crucigramas educativos gratis y sin cuenta. Escribe palabras y pistas, cruza automáticamente la cuadrícula, juega en línea, imprime con respuestas o usa sin internet.",
+        "h1": "Crea un crucigrama educativo gratis para tu clase",
+        "lead": "Escribe cada palabra con su pista (o pégalas desde una hoja de cálculo) y Ludix busca automáticamente los cruces para generar el crucigrama listo para jugar o imprimir.",
+        "highlights": [
+          "Cruce automático de palabras con aviso inmediato si alguna no pudo cruzarse.",
+          "Hoja impresa en blanco y negro con horizontales, verticales y solución aparte.",
+          "Guardado automático en tu navegador y descarga para usar sin internet."
+        ],
+        "faq": [
+          {
+            "question": "¿Cómo se cruzan las palabras del crucigrama?",
+            "answer": "Ludix busca intersecciones válidas automáticamente cada vez que agregas palabras y guarda el diseño para que nunca cambie al imprimir o compartir."
+          },
+          {
+            "question": "¿Puedo pegar palabras y pistas desde Excel?",
+            "answer": "Sí. Copia dos columnas (respuesta y pista) desde tu hoja de cálculo y pégalas en el editor para armar el crucigrama en segundos."
+          },
+          {
+            "question": "¿La hoja de respuestas muestra la cuadrícula resuelta?",
+            "answer": "Sí. Al activar la hoja de respuestas en Imprimir, aparece la cuadrícula llena junto con la lista de palabras por pista."
+          }
+        ]
+      },
+      "en": {
+        "title": "Free online & printable crossword maker | Ludix",
+        "description": "Free crossword generator for teachers and students with no sign-up. Enter words and clues, auto-build intersections, play on screen, print with answers or play offline.",
+        "h1": "Create a free educational crossword for your class",
+        "lead": "Enter each answer and clue (or paste from a spreadsheet) and Ludix automatically builds a clean crossword ready to play, print or use offline.",
+        "highlights": [
+          "Automatic intersection layout with clear feedback if a word could not cross.",
+          "Black-and-white printable sheet with Across/Down clues and a solved answer sheet.",
+          "Auto-saved in your browser and downloadable for offline classrooms."
+        ],
+        "faq": [
+          {
+            "question": "Does the crossword stay the same when printed?",
+            "answer": "Yes. Ludix saves the generated layout inside the activity so screen play and printouts always match."
+          },
+          {
+            "question": "Can I paste clues from a spreadsheet?",
+            "answer": "Yes. Paste two columns (answer and clue) from Excel, Google Sheets or CSV."
+          },
+          {
+            "question": "Is an answer key included?",
+            "answer": "Yes. Toggle the answer sheet on the print page to get both the solved grid and the clue list."
+          }
+        ]
+      }
+    }
+  }
+]

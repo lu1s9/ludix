@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "dev": "pnpm build:player && vite",
-    "build": "vue-tsc -b && pnpm build:player && vite build",
+    "build": "vue-tsc -b && pnpm build:player && vite build && node scripts/prerender.mjs",
     "build:player": "node scripts/build-players.mjs",
     "preview": "vite preview",
     "test": "vitest run",

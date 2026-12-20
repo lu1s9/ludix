@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import ActivityLandingPage from './pages/ActivityLandingPage.vue'
 import EditorPage from './pages/EditorPage.vue'
 import HomePage from './pages/HomePage.vue'
 import LegalPage from './pages/LegalPage.vue'
@@ -15,24 +16,31 @@ export const router = createRouter({
   routes: [
     { path: '/', name: 'home', component: HomePage },
     {
+      path: '/crear/:slug',
+      name: 'activity-landing',
+      component: ActivityLandingPage,
+      props: true,
+      meta: { ownSeo: true },
+    },
+    {
       path: '/activities',
       name: 'library',
       component: LibraryPage,
-      meta: { title: 'library.title' },
+      meta: { title: 'library.title', noindex: true },
     },
     {
       path: '/edit/:id',
       name: 'edit',
       component: EditorPage,
       props: true,
-      meta: { title: 'common.edit', wide: true },
+      meta: { title: 'common.edit', wide: true, noindex: true },
     },
     {
       path: '/play/:id',
       name: 'play',
       component: PlayPage,
       props: true,
-      meta: { title: 'common.play' },
+      meta: { title: 'common.play', noindex: true },
     },
     // The same player with nothing around it, to be shown inside other sites.
     {
@@ -40,16 +48,21 @@ export const router = createRouter({
       name: 'embed',
       component: PlayPage,
       props: (route) => ({ id: route.params.id, bare: true }),
-      meta: { bare: true },
+      meta: { bare: true, noindex: true },
     },
     {
       path: '/print/:id',
       name: 'print',
       component: PrintPage,
       props: true,
-      meta: { title: 'print.print' },
+      meta: { title: 'print.print', noindex: true },
     },
-    { path: '/login', name: 'login', component: LoginPage, meta: { title: 'login.title' } },
+    {
+      path: '/login',
+      name: 'login',
+      component: LoginPage,
+      meta: { title: 'login.title', noindex: true },
+    },
     {
       path: '/privacy',
       name: 'privacy',
