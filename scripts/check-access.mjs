@@ -56,11 +56,19 @@ const activity = (id = randomUUID()) => ({
   updatedAt: new Date().toISOString(),
 })
 const row = (ownerId, data = activity()) => ({ id: data.id, owner_id: ownerId, data })
-const jpeg = (bytes = 64) => new Blob([new Uint8Array(bytes)], { type: 'image/jpeg' })
+const jpeg = (bytes = 64) => {
+  const buf = new Uint8Array(Math.max(bytes, 4))
+  buf[0] = 0xff
+  buf[1] = 0xd8
+  buf[2] = 0xff
+  buf[3] = 0xe0
+  return new Blob([buf], { type: 'image/jpeg' })
+}
 
 const alice = await account('alice')
 const bob = await account('bob')
 const carol = await account('carol')
+const dave = await account('dave')
 
 try {
   // --- activities: owners
@@ -240,6 +248,23 @@ try {
   )
   check('rejects images over 1 MB', Boolean(tooBig.error))
 
+  const badExt = await images(alice.client).upload(`${alice.id}/${randomUUID()}.txt`, jpeg(), {
+    contentType: 'image/jpeg',
+  })
+  check('rejects non-.jpg filenames even with image/jpeg MIME', Boolean(badExt.error))
+
+  const nested = await images(alice.client).upload(
+    `${alice.id}/nested/${randomUUID()}.jpg`,
+    jpeg(),
+    {
+      contentType: 'image/jpeg',
+    },
+  )
+  check('rejects nested subdirectories inside a user folder', Boolean(nested.error))
+
+  const canUploadAnon = await anon.rpc('can_upload_image')
+  check('a visitor cannot call can_upload_image()', Boolean(canUploadAnon.error))
+
   const publicUrl = images(anon).getPublicUrl(path).data.publicUrl
   const fetched = await fetch(publicUrl)
   check(
@@ -261,6 +286,44 @@ try {
   const bobSees = await images(bob.client).list(alice.id)
   check("another account cannot list someone's folder", (bobSees.data?.length ?? 0) === 0)
 
+  // --- orphan image detection
+  const unrefAnon = await anon.rpc('unreferenced_image_paths', { candidate_paths: [path] })
+  check('a visitor cannot call unreferenced_image_paths()', Boolean(unrefAnon.error))
+
+  const bobFakePath = `${bob.id}/${randomUUID()}.jpg`
+  const unrefBefore = await alice.client.rpc('unreferenced_image_paths', {
+    candidate_paths: [path, bobFakePath],
+  })
+  check(
+    'unreferenced_image_paths returns only the caller’s unused paths',
+    !unrefBefore.error &&
+      Array.isArray(unrefBefore.data) &&
+      unrefBefore.data.length === 1 &&
+      unrefBefore.data[0] === path,
+    JSON.stringify(unrefBefore.data),
+  )
+
+  await alice.client
+    .from('activities')
+    .update({
+      data: {
+        ...mine.data,
+        content: {
+          statements: [{ id: 's1', text: { en: 'Img' }, image: publicUrl, correct: true }],
+          shuffle: false,
+        },
+      },
+    })
+    .eq('id', mine.id)
+  const unrefWhileUsed = await alice.client.rpc('unreferenced_image_paths', {
+    candidate_paths: [path],
+  })
+  check(
+    'unreferenced_image_paths keeps paths still referenced by an activity',
+    !unrefWhileUsed.error && Array.isArray(unrefWhileUsed.data) && unrefWhileUsed.data.length === 0,
+    JSON.stringify(unrefWhileUsed.data),
+  )
+
   const removed = await images(alice.client).remove([path])
   check('owner can delete their image', !removed.error && removed.data?.length === 1)
 
@@ -279,13 +342,49 @@ try {
 
   const beat = await anon.rpc('heartbeat')
   check('a visitor can invoke heartbeat()', !beat.error, beat.error?.message)
+
+  // --- self-service account deletion (ARCO / GDPR / Google Play)
+  const anonDeleteAccount = await anon.rpc('delete_my_account')
+  check('a visitor cannot call delete_my_account()', Boolean(anonDeleteAccount.error))
+
+  const daveActivity = row(dave.id)
+  await dave.client.from('activities').insert(daveActivity)
+  const daveImg = `${dave.id}/${randomUUID()}.jpg`
+  await images(dave.client).upload(daveImg, jpeg(), { contentType: 'image/jpeg' })
+  await images(dave.client).remove([daveImg])
+
+  const selfDeleted = await dave.client.rpc('delete_my_account')
+  check(
+    'an authenticated user can delete their own account',
+    !selfDeleted.error,
+    selfDeleted.error?.message,
+  )
+
+  const daveRowsAfter = await admin
+    .from('activities')
+    .select('id', { count: 'exact', head: true })
+    .eq('owner_id', dave.id)
+  check('deleting an account removes all of its activities', daveRowsAfter.count === 0)
+
+  const daveUserAfter = await admin.auth.admin.getUserById(dave.id)
+  check('deleting an account removes the auth user record', Boolean(daveUserAfter.error))
+
+  const aliceStillExists = await admin
+    .from('activities')
+    .select('id')
+    .eq('id', mine.id)
+    .maybeSingle()
+  check(
+    'deleting one account does not affect other accounts',
+    aliceStillExists.data?.id === mine.id,
+  )
 } finally {
   // Deleting the accounts removes their activities too.
-  for (const { id } of [alice, bob, carol]) {
+  for (const { id } of [alice, bob, carol, dave]) {
     const { data } = await admin.storage.from('activity-images').list(id)
     if (data?.length)
       await admin.storage.from('activity-images').remove(data.map((file) => `${id}/${file.name}`))
-    await admin.auth.admin.deleteUser(id)
+    await admin.auth.admin.deleteUser(id).catch(() => undefined)
   }
 }
 

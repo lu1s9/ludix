@@ -1,5 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { isDataImage, keepImages, mapImages } from '@/core/imageRefs'
+import { collectImages, isDataImage, keepImages, mapImages } from '@/core/imageRefs'
+import { isValidJpegBlob } from '@/core/images'
 import type { ActivityStorage } from '@/core/storage'
 import type { Activity } from '@/core/types'
 import { validateActivity } from '@/core/validate'
@@ -11,6 +12,8 @@ const BUCKET = 'activity-images'
 export interface CloudStorage extends ActivityStorage {
   isShared(id: string): Promise<boolean>
   setShared(id: string, shared: boolean): Promise<void>
+  /** Deletes every image stored under the signed-in user's folder in Storage. */
+  deleteAllImages(): Promise<void>
 }
 
 /**
@@ -32,6 +35,37 @@ async function sha256(blob: Blob): Promise<string> {
 
 export function createCloudStorage(client: SupabaseClient, userId: string): CloudStorage {
   const uploaded = new Map<string, string>()
+  const knownImages = new Map<string, string[]>()
+  const baseUrl = client.storage.from(BUCKET).getPublicUrl('').data.publicUrl
+  const userPrefix = `${userId}/`
+
+  /** Extracts `<userId>/<file>.jpg` from a public Storage URL belonging to this user. */
+  function ownStoragePaths(activity: Activity): string[] {
+    const paths: string[] = []
+    for (const url of collectImages(activity)) {
+      if (!url.startsWith(baseUrl)) continue
+      const rel = url.slice(baseUrl.length).split('?')[0] ?? ''
+      if (rel.startsWith(userPrefix)) paths.push(rel)
+    }
+    return paths
+  }
+
+  /** Best-effort removal of Storage images no longer referenced by any of this user's activities. */
+  async function pruneUnreferenced(candidatePaths: string[]): Promise<void> {
+    if (candidatePaths.length === 0) return
+    try {
+      const { data, error } = await client.rpc('unreferenced_image_paths', {
+        candidate_paths: candidatePaths,
+      })
+      if (error || !Array.isArray(data) || data.length === 0) return
+      const orphans = data.filter(
+        (p): p is string => typeof p === 'string' && p.startsWith(userPrefix),
+      )
+      if (orphans.length > 0) await client.storage.from(BUCKET).remove(orphans)
+    } catch {
+      // Cleanup is best-effort and must never fail saving or deleting an activity.
+    }
+  }
 
   /**
    * Moves an embedded image to cloud storage and returns its URL. Files are
@@ -44,6 +78,7 @@ export function createCloudStorage(client: SupabaseClient, userId: string): Clou
     if (known) return known
 
     const blob = await (await fetch(image)).blob()
+    if (!(await isValidJpegBlob(blob))) throw new Error('Invalid JPEG image header')
     const path = `${userId}/${await sha256(blob)}.jpg`
     const { error } = await client.storage
       .from(BUCKET)
@@ -65,9 +100,11 @@ export function createCloudStorage(client: SupabaseClient, userId: string): Clou
         .eq('owner_id', userId)
         .order('updated_at', { ascending: false })
       if (error) throw error
-      return data
+      const activities = data
         .map((row) => readable(client, row.data))
         .filter((activity) => activity !== undefined)
+      for (const activity of activities) knownImages.set(activity.id, ownStoragePaths(activity))
+      return activities
     },
     async get(id) {
       const { data, error } = await client
@@ -77,9 +114,12 @@ export function createCloudStorage(client: SupabaseClient, userId: string): Clou
         .eq('owner_id', userId)
         .maybeSingle()
       if (error) throw error
-      return readable(client, data?.data)
+      const activity = readable(client, data?.data)
+      if (activity) knownImages.set(activity.id, ownStoragePaths(activity))
+      return activity
     },
     async save(activity, options) {
+      const previous = knownImages.get(activity.id) ?? []
       const data = await mapImages(activity, upload)
       // A save given up on must not write the row later, over a newer one.
       options?.signal?.throwIfAborted()
@@ -88,8 +128,13 @@ export function createCloudStorage(client: SupabaseClient, userId: string): Clou
       if (options?.signal) request = request.abortSignal(options.signal)
       const { error } = await request
       if (error) throw error
+      const next = ownStoragePaths(data)
+      knownImages.set(activity.id, next)
+      const removed = previous.filter((p) => !next.includes(p))
+      void pruneUnreferenced(removed)
     },
     async update(activity, options) {
+      const previous = knownImages.get(activity.id) ?? []
       const data = await mapImages(activity, upload)
       options?.signal?.throwIfAborted()
       // An update, never an upsert: with no row left, the database writes nothing.
@@ -102,7 +147,13 @@ export function createCloudStorage(client: SupabaseClient, userId: string): Clou
       if (options?.signal) request = request.abortSignal(options.signal)
       const { data: rows, error } = await request
       if (error) throw error
-      if (rows.length > 0) return true
+      if (rows.length > 0) {
+        const next = ownStoragePaths(data)
+        knownImages.set(activity.id, next)
+        const removed = previous.filter((p) => !next.includes(p))
+        void pruneUnreferenced(removed)
+        return true
+      }
       // No row matched. That is also what the database answers when the
       // session now belongs to another account, so "deleted" is said only
       // while this account is still the one signed in.
@@ -111,8 +162,21 @@ export function createCloudStorage(client: SupabaseClient, userId: string): Clou
       return false
     },
     async remove(id) {
+      let candidates = knownImages.get(id)
+      if (!candidates) {
+        const { data } = await client
+          .from(TABLE)
+          .select('data')
+          .eq('id', id)
+          .eq('owner_id', userId)
+          .maybeSingle()
+        const current = readable(client, data?.data)
+        candidates = current ? ownStoragePaths(current) : []
+      }
       const { error } = await client.from(TABLE).delete().eq('id', id).eq('owner_id', userId)
       if (error) throw error
+      knownImages.delete(id)
+      void pruneUnreferenced(candidates)
     },
     async isShared(id) {
       const { data, error } = await client
@@ -131,6 +195,20 @@ export function createCloudStorage(client: SupabaseClient, userId: string): Clou
         .eq('id', id)
         .eq('owner_id', userId)
       if (error) throw error
+    },
+    async deleteAllImages() {
+      const bucket = client.storage.from(BUCKET)
+      while (true) {
+        const { data, error } = await bucket.list(userId, { limit: 100 })
+        if (error) throw error
+        if (!data || data.length === 0) break
+        const paths = data.map((file) => `${userId}/${file.name}`)
+        const removed = await bucket.remove(paths)
+        if (removed.error) throw removed.error
+        if (data.length < 100) break
+      }
+      uploaded.clear()
+      knownImages.clear()
     },
   }
 }

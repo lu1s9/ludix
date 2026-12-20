@@ -113,4 +113,36 @@ export async function signOut(): Promise<void> {
   await client.auth.signOut()
 }
 
+/**
+ * Permanently deletes the signed-in user's account and all associated data:
+ * uploaded images in Storage, saved activities, local pending edits, and the
+ * authentication record (`delete_my_account` RPC).
+ */
+export async function deleteAccount(): Promise<void> {
+  await sessionReady
+  const current = user.value
+  const cloud = cloudStorage.value
+  if (!current || !cloud) throw new Error('Not signed in')
+
+  const client = await getClient()
+  // Remove Storage files via the Storage API before removing auth.users so
+  // underlying object-storage blobs do not become orphaned.
+  await cloud.deleteAllImages()
+
+  const { error } = await client.rpc('delete_my_account')
+  if (error) throw error
+
+  // Best-effort cleanup of local unsynced copies belonging to this account.
+  const pending = pendingStorage.value
+  if (pending) {
+    const items = await pending.list().catch(() => [])
+    await Promise.all(items.map((item) => pending.remove(item.id).catch(() => undefined)))
+  }
+
+  await client.auth.signOut({ scope: 'local' }).catch(() => undefined)
+  user.value = undefined
+  cloudStorage.value = undefined
+  pendingStorage.value = undefined
+}
+
 export { deviceStorage }

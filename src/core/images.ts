@@ -1,6 +1,18 @@
 const MAX_SIDE = 1024
 const JPEG_QUALITY = 0.8
 
+/** Checks JPEG magic bytes (SOI marker FF D8 followed by a marker byte FF). */
+export function isJpegBytes(bytes: Uint8Array): boolean {
+  return bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff
+}
+
+/** Verifies that a Blob genuinely begins with JPEG magic bytes, not just a declared MIME type. */
+export async function isValidJpegBlob(blob: Blob): Promise<boolean> {
+  if (blob.size < 3) return false
+  const header = new Uint8Array(await blob.slice(0, 3).arrayBuffer())
+  return isJpegBytes(header)
+}
+
 /** Scales a size down to fit a square of `maxSide`, keeping the aspect ratio. Never scales up. */
 export function fitWithin(
   width: number,

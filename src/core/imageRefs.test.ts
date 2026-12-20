@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { isDataImage, isRemoteImage, keepImages, mapImages } from './imageRefs'
+import { collectImages, isDataImage, isRemoteImage, keepImages, mapImages } from './imageRefs'
 
 const upper = async (image: string) => image.toUpperCase()
 
@@ -108,5 +108,20 @@ describe('keepImages', () => {
         { image: '', imageAlt },
       ],
     })
+  })
+})
+
+describe('collectImages', () => {
+  it('collects unique non-empty image strings at any depth', () => {
+    const input = {
+      title: 'https://example.org/not-an-image.jpg',
+      items: [
+        { image: 'https://example.org/1.jpg' },
+        { image: '' },
+        { nested: { image: 'https://example.org/1.jpg' } },
+        { nested: { image: 'https://example.org/2.jpg' } },
+      ],
+    }
+    expect(collectImages(input)).toEqual(['https://example.org/1.jpg', 'https://example.org/2.jpg'])
   })
 })

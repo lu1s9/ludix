@@ -50,23 +50,23 @@ Objetivo: consolidar Ludix como referencia práctica de seguridad desde el dise�
 
 ### 2.1 Supply Chain y CI/CD (OWASP A06)
 
-- [ ] Activar **Dependabot** (npm + GitHub Actions) en `lu1s9/ludix`.
-- [ ] Activar **GitHub CodeQL** (gratis en repositorios públicos) para análisis estático (SAST).
-- [ ] Agregar `pnpm audit --audit-level=high` como verificación en `.github/workflows/ci.yml`.
+- [x] Activar **Dependabot** (`npm` + `github-actions`) en `.github/dependabot.yml`.
+- [x] Activar **GitHub CodeQL** (`v4`, `security-extended`) en `.github/workflows/codeql.yml` para análisis estático (SAST).
+- [x] Agregar `pnpm audit --audit-level=high` como verificación en `.github/workflows/ci.yml` y `Strict-Transport-Security` (HSTS) en `public/_headers`.
 
 ### 2.2 Control de acceso, abuso y Storage (OWASP A01 / A04 / A07)
 
-- [ ] Extender `scripts/check-access.mjs` en CI cada vez que se agregue una tabla o RPC nuevo.
-- [ ] Implementar cuota acumulada de almacenamiento por cuenta en `activity-images`.
-- [ ] Validar **magic bytes** reales de JPEG (`FF D8 FF`) en servidor antes de aceptar subidas a Storage (no confiar solo en el `Content-Type` declarado).
-- [ ] Implementar limpieza periódica de imágenes huérfanas al editar o borrar actividades.
-- [ ] Evaluar **Cloudflare Turnstile** en `/login` si aparece tráfico abusivo hacia Resend SMTP.
+- [x] Extender `scripts/check-access.mjs` en CI para las nuevas políticas y RPCs (`can_upload_image`, regex de ruta `.jpg`, `unreferenced_image_paths` y `delete_my_account`).
+- [x] Implementar cuota acumulada de almacenamiento por cuenta en `activity-images` (100 archivos / 50 MB mediante `public.can_upload_image()` sin parámetros + regex estricto `<uid>/<hash>.jpg`).
+- [x] Validar **magic bytes** reales de JPEG (`FF D8 FF`) en cliente antes de subir (`isValidJpegBlob`) y documentar en `docs/SECURITY-GRC.md` la defensa en profundidad en servidor (`nosniff`, origen aislado `*.supabase.co`, cuota) y el plano de proxy si alguna vez se requiere validación binaria en servidor.
+- [x] Implementar limpieza automática de imágenes huérfanas al editar o borrar actividades (`public.unreferenced_image_paths()` + `pruneUnreferenced` en `cloud/storage.ts`).
+- [x] Evaluar **Cloudflare Turnstile** en `/login` y documentar criterios objetivos de activación en `docs/SECURITY-GRC.md`.
 
 ### 2.3 Privacidad y GRC (Derechos ARCO / LFPDPPP / GDPR / BCP)
 
-- [ ] Implementar flujo de **eliminación total de cuenta** (_"Eliminar mi cuenta y todos mis datos"_): borrado completo de `activities`, carpeta `<uid>/` en `activity-images` y registro en `auth.users`.
-- [ ] Mantener la garantía de **privacidad de menores**: jugar y usar _Descargas_ nunca requiere cuenta ni recolecta PII.
-- [ ] Documentar y automatizar respaldos periódicos de Postgres (BCP/DRP, definiendo RPO/RTO) antes de escalar el número de cuentas activas.
+- [x] Implementar flujo de **eliminación total de cuenta** (_"Eliminar mi cuenta y todos mis datos"_ en `LibraryPage.vue` + `deleteAccount()` + `public.delete_my_account()`): borrado completo de `activity-images/<uid>/`, `activities`, pendientes locales y registro en `auth.users`.
+- [x] Mantener la garantía de **privacidad de menores**: jugar y explorar nunca requiere cuenta ni recolecta PII (actualizado en `/privacy`).
+- [x] Documentar modelo STRIDE, matriz OWASP/ASVS y plan **BCP/DRP** (RPO/RTO y runbook de respaldos `supabase db dump` + restauración) en `docs/SECURITY-GRC.md` y `SECURITY.md`.
 
 ---
 

@@ -41,6 +41,25 @@ export async function mapImages<T>(
 }
 
 /**
+ * Collects every non-empty `image` string found anywhere inside `value`,
+ * preserving first-seen order without duplicates.
+ */
+export function collectImages(value: unknown): string[] {
+  const seen = new Set<string>()
+  const walk = (node: unknown, property?: string) => {
+    if (typeof node === 'string') {
+      if (property === 'image' && node) seen.add(node)
+    } else if (Array.isArray(node)) {
+      for (const item of node) walk(item)
+    } else if (node && typeof node === 'object') {
+      for (const [key, item] of Object.entries(node)) walk(item, key)
+    }
+  }
+  walk(value)
+  return [...seen]
+}
+
+/**
  * Returns a deep copy of `value` where every `image` string that `keep`
  * rejects has been emptied. Used on activities that come from someone else.
  */

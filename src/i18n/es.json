@@ -103,7 +103,17 @@
     "deleteNote": "Si quieres conservar una copia, descárgala antes desde el Editor.",
     "deleteConfirm": "Sí, borrar",
     "deleteCancel": "Cancelar",
-    "deleteError": "No se pudo borrar. La actividad sigue en tu lista; inténtalo de nuevo."
+    "deleteError": "No se pudo borrar. La actividad sigue en tu lista; inténtalo de nuevo.",
+    "accountTitle": "Cuenta y privacidad",
+    "accountDescription": "Sesión iniciada como {email}. Puedes eliminar tu cuenta, tus actividades guardadas y tus imágenes en cualquier momento.",
+    "deleteAccount": "Eliminar mi cuenta",
+    "deleteAccountTitle": "¿Eliminar tu cuenta y todos tus datos?",
+    "deleteAccountWarning": "Se borrarán permanentemente tu cuenta, todas tus actividades en la nube, sus enlaces compartidos y las imágenes subidas. Esta acción no se puede deshacer.",
+    "deleteAccountPrompt": "Escribe tu correo ({email}) para confirmar:",
+    "deleteAccountConfirm": "Eliminar todo",
+    "deletingAccount": "Eliminando…",
+    "deleteAccountError": "No se pudo eliminar tu cuenta. Revisa tu conexión e inténtalo de nuevo.",
+    "accountDeleted": "Tu cuenta y todos tus datos fueron eliminados."
   },
   "editor": {
     "title": "Título",
@@ -504,7 +514,7 @@
         },
         "deletion": {
           "title": "Control y eliminación",
-          "body": "Puedes descargar una copia editable de tus actividades o borrarlas en cualquier momento desde «Mis actividades»."
+          "body": "Puedes descargar una copia editable de tus actividades, borrarlas individualmente o eliminar por completo tu cuenta, actividades e imágenes en cualquier momento desde «Mis actividades → Eliminar mi cuenta»."
         }
       }
     },

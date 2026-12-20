@@ -103,7 +103,17 @@
     "deleteNote": "To keep a copy, download it from the Editor first.",
     "deleteConfirm": "Yes, delete",
     "deleteCancel": "Cancel",
-    "deleteError": "It could not be deleted. The activity is still in your list; try again."
+    "deleteError": "It could not be deleted. The activity is still in your list; try again.",
+    "accountTitle": "Account and privacy",
+    "accountDescription": "Signed in as {email}. You can delete your account, saved activities and uploaded images at any time.",
+    "deleteAccount": "Delete my account",
+    "deleteAccountTitle": "Delete your account and all data?",
+    "deleteAccountWarning": "Your account, all cloud activities, shared links and uploaded images will be permanently removed. This cannot be undone.",
+    "deleteAccountPrompt": "Type your email ({email}) to confirm:",
+    "deleteAccountConfirm": "Delete everything",
+    "deletingAccount": "Deleting…",
+    "deleteAccountError": "Your account could not be deleted. Check your connection and try again.",
+    "accountDeleted": "Your account and all data have been deleted."
   },
   "editor": {
     "title": "Title",
@@ -504,7 +514,7 @@
         },
         "deletion": {
           "title": "Control and deletion",
-          "body": "You can download an editable copy of your activities or delete them at any time from My activities."
+          "body": "You can download an editable copy of your activities, delete them individually or permanently remove your account, activities and uploaded images at any time from My activities → Delete my account."
         }
       }
     },

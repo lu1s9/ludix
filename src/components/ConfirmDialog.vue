@@ -12,6 +12,8 @@ const props = defineProps<{
   cancelLabel: string
   /** The action is running: both buttons wait. */
   busy?: boolean
+  /** Disables only the confirm button (for example, until a phrase is typed). */
+  confirmDisabled?: boolean
 }>()
 
 const emit = defineEmits<{ confirm: []; cancel: [] }>()
@@ -95,8 +97,8 @@ onBeforeUnmount(() => dialog.value?.close())
         </button>
         <button
           type="button"
-          class="min-h-11 cursor-pointer rounded-btn bg-danger px-4 text-[15px] font-semibold text-white disabled:cursor-wait disabled:opacity-60"
-          :disabled="busy"
+          class="min-h-11 cursor-pointer rounded-btn bg-danger px-4 text-[15px] font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"
+          :disabled="busy || confirmDisabled"
           @click="emit('confirm')"
         >
           {{ confirmLabel }}

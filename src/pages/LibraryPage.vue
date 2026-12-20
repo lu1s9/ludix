@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { nextTick, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import { activityCatalog } from '@/activities/catalog'
@@ -18,7 +18,14 @@ import { resolveText } from '@/core/activity'
 import { importActivityJson } from '@/core/importJson'
 import { saveUnlessOlder, uploadAllPending } from '@/core/pendingSync'
 import type { Activity, Locale } from '@/core/types'
-import { activeStorage, cloudStorage, deviceStorage, pendingStorage, user } from '@/session'
+import {
+  activeStorage,
+  cloudStorage,
+  deleteAccount,
+  deviceStorage,
+  pendingStorage,
+  user,
+} from '@/session'
 
 const { t, locale } = useI18n()
 const router = useRouter()
@@ -182,6 +189,37 @@ async function importFile(event: Event) {
 
 function formatDate(iso: string): string {
   return new Date(iso).toLocaleDateString(locale.value, { dateStyle: 'medium' })
+}
+
+const deletingAccount = ref(false)
+const accountDeleteState = ref<'idle' | 'working' | 'error'>('idle')
+const accountEmailInput = ref('')
+const canConfirmAccountDelete = computed(
+  () =>
+    Boolean(user.value?.email) &&
+    accountEmailInput.value.trim().toLowerCase() === user.value?.email.trim().toLowerCase(),
+)
+
+function askDeleteAccount() {
+  accountDeleteState.value = 'idle'
+  accountEmailInput.value = ''
+  deletingAccount.value = true
+}
+
+async function confirmDeleteAccount() {
+  if (!canConfirmAccountDelete.value || accountDeleteState.value === 'working') return
+  accountDeleteState.value = 'working'
+  try {
+    await deleteAccount()
+  } catch {
+    accountDeleteState.value = 'error'
+    return
+  }
+  deletingAccount.value = false
+  accountDeleteState.value = 'idle'
+  accountEmailInput.value = ''
+  toasts.success(t('library.accountDeleted'))
+  await router.push({ name: 'home' })
 }
 
 // Signing in or out switches between the device and the account.
@@ -436,6 +474,27 @@ const secondaryButton =
     </li>
   </ul>
 
+  <section
+    v-if="user"
+    class="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-card border border-line bg-white px-5 py-4"
+  >
+    <div class="min-w-0 flex-1 space-y-1">
+      <h2 class="font-display text-base font-bold text-ink">
+        {{ t('library.accountTitle') }}
+      </h2>
+      <p class="text-sm text-ink-muted">
+        {{ t('library.accountDescription', { email: user.email }) }}
+      </p>
+    </div>
+    <button
+      type="button"
+      class="min-h-11 cursor-pointer rounded-btn border border-danger/30 bg-white px-4 text-sm font-semibold text-danger hover:border-danger hover:bg-danger-soft"
+      @click="askDeleteAccount"
+    >
+      {{ t('library.deleteAccount') }}
+    </button>
+  </section>
+
   <ConfirmDialog
     :open="deleting !== undefined"
     :title="deleting ? t('library.confirmDelete', { title: titleOf(deleting) }) : ''"
@@ -448,6 +507,37 @@ const secondaryButton =
     <p>{{ t('library.deleteWarning') }} {{ t('library.deleteNote') }}</p>
     <p v-if="deleteState === 'error'" class="mt-2 font-medium text-danger" role="alert">
       {{ t('library.deleteError') }}
+    </p>
+  </ConfirmDialog>
+
+  <ConfirmDialog
+    :open="deletingAccount"
+    :title="t('library.deleteAccountTitle')"
+    :confirm-label="
+      accountDeleteState === 'working'
+        ? t('library.deletingAccount')
+        : t('library.deleteAccountConfirm')
+    "
+    :cancel-label="t('library.deleteCancel')"
+    :busy="accountDeleteState === 'working'"
+    :confirm-disabled="!canConfirmAccountDelete"
+    @confirm="confirmDeleteAccount"
+    @cancel="deletingAccount = false"
+  >
+    <p>{{ t('library.deleteAccountWarning') }}</p>
+    <label class="mt-3 block space-y-1.5 text-sm font-medium text-ink">
+      <span>{{ t('library.deleteAccountPrompt', { email: user?.email ?? '' }) }}</span>
+      <input
+        v-model="accountEmailInput"
+        type="email"
+        autocomplete="off"
+        spellcheck="false"
+        :placeholder="user?.email"
+        class="w-full rounded-btn border border-line-strong bg-white px-3 py-2 text-[15px] text-ink focus:border-ink focus:outline-none"
+      />
+    </label>
+    <p v-if="accountDeleteState === 'error'" class="mt-2 font-medium text-danger" role="alert">
+      {{ t('library.deleteAccountError') }}
     </p>
   </ConfirmDialog>
 </template>
