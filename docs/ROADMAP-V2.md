@@ -87,9 +87,9 @@ Objetivo: llevar Ludix a Google Play Store con valor móvil real y soporte **100
 
 ### 4.1 Empaquetado y experiencia móvil
 
-- [ ] Integrar **Capacitor** sobre el build web existente (objetivo inicial: **Android / Google Play Store**).
-- [ ] Ajustes táctiles, _safe areas_, ícono adaptativo (`L+X` Carbón + Esmeralda) y _splash screen_.
-- [ ] Compartir nativo con `@capacitor/share` y soporte de **Android App Links / Deep Links** hacia `/play/:id` (publicando `https://ludix.mx/.well-known/assetlinks.json`).
+- [x] Integrar **Capacitor** sobre el build web existente (`mx.ludix.app`, objetivo inicial: **Android / Google Play Store**).
+- [x] Ajustes táctiles, _safe areas_ (`viewport-fit=cover` + `env(safe-area-inset-*)`), ícono adaptativo (`L+X` Carbón + Esmeralda), _splash screen_ y manejo del botón atrás físico de Android.
+- [x] Compartir nativo con `@capacitor/share` (`src/core/platform.ts`) y soporte de **Android App Links / Deep Links** hacia `/play/:id` y `/explorar/:slug` (`AndroidManifest.xml`, `src/core/nativeApp.ts` y base `public/.well-known/assetlinks.json`).
 
 ### 4.2 Sección "Descargas" (offline en la app y en web)
 
@@ -102,7 +102,8 @@ Objetivo: llevar Ludix a Google Play Store con valor móvil real y soporte **100
 
 ### 4.3 Seguridad móvil (OWASP MASVS) y publicación en Google Play
 
-- [ ] Verificar almacenamiento seguro de sesión en Android, desactivar `allowBackup` y _debugging_ en builds de release, y mantener CSP estricta en el WebView.
-- [ ] Preparar ficha de tienda, política de privacidad (`https://ludix.mx/privacy`), declaración de seguridad de datos (_Data Safety_) y eliminación de cuenta (requisito obligatorio de Google Play para apps con cuentas).
+- [x] Endurecer build Android: `allowBackup="false"`, `fullBackupContent="false"`, `usesCleartextTraffic="false"`, `network_security_config.xml`, `webContentsDebuggingEnabled: false`, `minifyEnabled` + `shrinkResources`, validación de origen en _App Links_ y ocultamiento de Google OAuth embebido en WebView (evita `403 disallowed_useragent`, manteniendo Email OTP).
+- [x] Documentar guía paso a paso de build firmado `.aab`, _Data Safety_, `assetlinks.json` (SHA-256) y publicación en `docs/ANDROID-PLAY.md`.
+- [ ] Probar en emulador/dispositivo desde Android Studio, firmar el `.aab`, completar la ficha en Google Play Console y pegar el `SHA-256` de Play App Signing en `public/.well-known/assetlinks.json`.
 - [ ] Completar la **prueba cerrada** obligatoria de Google Play (mínimo 12 testers durante 14 días continuos) antes de pasar a producción.
 - [ ] _(Si más adelante se suma iOS / App Store)_: agregar _Sign in with Apple_ junto a Google Sign-In.

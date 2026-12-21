@@ -12,6 +12,7 @@ import {
   secondaryButtonClass,
 } from '@/components/editorStyles'
 import { createCountdown } from '@/composables/useCountdown'
+import { isNativeApp, publicOrigin } from '@/core/platform'
 import { signInWithEmail, signInWithGoogle, user, verifyEmailCode } from '@/session'
 
 const { t } = useI18n()
@@ -27,7 +28,9 @@ const RESEND_WAIT_S = 60
 const { seconds: waitSeconds, start: startWait } = createCountdown()
 
 /** Where the sign-in link brings the person back to. */
-const returnTo = `${window.location.origin}/activities`
+const returnTo = `${publicOrigin()}/activities`
+/** Google blocks OAuth inside Android WebViews; mobile app users sign in with the email OTP code. */
+const showGoogleSignIn = googleSignInEnabled && !isNativeApp()
 
 const normalizedCode = computed(() => code.value.replace(/\D/g, '').slice(0, 10))
 const sentView = computed(() => state.value === 'sent' || state.value === 'verifying')
@@ -188,7 +191,7 @@ const benefits = [
         <p v-if="!cloudEnabled" class="mt-6 text-ink-muted">{{ t('login.unavailable') }}</p>
 
         <template v-else>
-          <div v-if="googleSignInEnabled" class="mt-6 flex flex-col gap-5">
+          <div v-if="showGoogleSignIn" class="mt-6 flex flex-col gap-5">
             <button
               type="button"
               :class="[secondaryButtonClass, 'min-h-13 w-full gap-3 text-base font-semibold']"
@@ -225,7 +228,7 @@ const benefits = [
 
           <form
             class="flex flex-col gap-4"
-            :class="googleSignInEnabled ? 'mt-5' : 'mt-6'"
+            :class="showGoogleSignIn ? 'mt-5' : 'mt-6'"
             @submit.prevent="sendLink"
           >
             <div class="flex flex-col gap-1.5">

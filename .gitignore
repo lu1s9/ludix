@@ -32,3 +32,13 @@ public/players
 
 # Wrangler local state
 .wrangler
+
+# Android build outputs & signing secrets (never commit keystores!)
+android/.gradle/
+android/app/build/
+android/build/
+android/local.properties
+android/app/release/
+*.jks
+*.keystore
+keystore.properties

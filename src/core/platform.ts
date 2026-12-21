@@ -1,36 +1,19 @@
 // Runtime platform helpers so web links, native sharing, and Capacitor Android
 // work seamlessly from the same codebase.
+import { Capacitor } from '@capacitor/core'
+import { Share } from '@capacitor/share'
 
 const CANONICAL_ORIGIN = 'https://ludix.mx'
 
-interface CapacitorRuntime {
-  isNativePlatform?: () => boolean
-  Plugins?: {
-    Share?: {
-      share: (options: {
-        title?: string
-        text?: string
-        url?: string
-        dialogTitle?: string
-      }) => Promise<unknown>
-    }
-  }
-}
-
-function capacitorGlobal(): CapacitorRuntime | undefined {
-  if (typeof window === 'undefined') return undefined
-  return (window as unknown as { Capacitor?: CapacitorRuntime }).Capacitor
-}
-
 /** True when running inside the packaged Capacitor Android/iOS app. */
 export function isNativeApp(): boolean {
-  return Boolean(capacitorGlobal()?.isNativePlatform?.())
+  return Capacitor.isNativePlatform()
 }
 
 /**
  * Origin used when building public share links (`/play/:id`, `/embed/:id`).
- * Inside Capacitor WebView the local origin is `https://localhost`, so public
- * links must always point to the canonical domain (`https://ludix.mx`).
+ * Inside Capacitor WebView the local origin is `https://app.ludix.mx`, so
+ * public links must always point to the canonical domain (`https://ludix.mx`).
  */
 export function publicOrigin(): string {
   if (typeof window === 'undefined' || isNativeApp()) return CANONICAL_ORIGIN
@@ -39,7 +22,7 @@ export function publicOrigin(): string {
 
 /** True when the current device offers a native share sheet (Capacitor or Web Share API). */
 export function canNativeShare(): boolean {
-  if (capacitorGlobal()?.Plugins?.Share?.share) return true
+  if (isNativeApp()) return true
   return typeof navigator !== 'undefined' && typeof navigator.share === 'function'
 }
 
@@ -53,10 +36,9 @@ export async function nativeShare(options: {
   text?: string
   url: string
 }): Promise<'shared' | 'cancelled' | 'unsupported'> {
-  const capShare = capacitorGlobal()?.Plugins?.Share
-  if (capShare?.share) {
+  if (isNativeApp()) {
     try {
-      await capShare.share({ ...options, dialogTitle: options.title })
+      await Share.share({ ...options, dialogTitle: options.title })
       return 'shared'
     } catch (error) {
       if (error instanceof Error && /cancel/i.test(error.message)) return 'cancelled'
