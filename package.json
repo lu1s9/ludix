@@ -24,7 +24,7 @@
     "@supabase/supabase-js": "^2.120.1",
     "idb-keyval": "^6.3.0",
     "valibot": "^1.6.0",
-    "vue": "^3.5.47",
+    "vue": "^3.5.48",
     "vue-i18n": "^11.5.2",
     "vue-router": "^5.7.5"
   },
@@ -34,7 +34,7 @@
     "@eslint/js": "^10.0.1",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^24.19.2",
-    "@vitejs/plugin-vue": "^6.1.1",
+    "@vitejs/plugin-vue": "^6.1.2",
     "@vue/tsconfig": "^0.9.1",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
