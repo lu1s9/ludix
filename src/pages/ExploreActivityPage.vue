@@ -7,6 +7,7 @@ import { primaryButtonClass, secondaryButtonClass } from '@/components/editorSty
 import LoadError from '@/components/LoadError.vue'
 import SkeletonBlock from '@/components/SkeletonBlock.vue'
 import TypeIcon from '@/components/TypeIcon.vue'
+import { useDownloads } from '@/composables/useDownloads'
 import { useRequest } from '@/composables/useRequest'
 import { toasts } from '@/composables/useToasts'
 import { preferredLocale, resolveText } from '@/core/activity'
@@ -16,7 +17,9 @@ import {
   findCuratedBySlug,
   loadCuratedActivity,
 } from '@/core/catalog'
+import { downloadsStorage } from '@/core/downloads'
 import { buildActivityHtml, exportFileName, fetchPlayerAssets } from '@/core/export'
+import { canNativeShare, nativeShare, publicOrigin } from '@/core/platform'
 import { applyPageSeo } from '@/core/seo'
 import type { Activity, Locale } from '@/core/types'
 import PlayerShell from '@/player/PlayerShell.vue'
@@ -25,16 +28,31 @@ import { activeStorage } from '@/session'
 const props = defineProps<{ slug: string }>()
 const { t, locale } = useI18n()
 const router = useRouter()
+const { isDownloaded, isSaving, saveForOffline, removeDownload } = useDownloads()
 
 const currentLocale = computed<Locale>(() => (locale.value === 'en' ? 'en' : 'es'))
 const meta = computed(() => findCuratedBySlug(props.slug))
 const activity = ref<Activity>()
 const cloning = ref(false)
 const downloading = ref(false)
+const showNativeShare = canNativeShare()
 
 const request = useRequest(async () => {
-  const loaded = await loadCuratedActivity(props.slug)
-  activity.value = loaded
+  try {
+    const loaded = await loadCuratedActivity(props.slug)
+    if (loaded) {
+      activity.value = loaded
+      return
+    }
+  } catch {
+    // Fall back to locally downloaded copy when offline.
+  }
+  const offline = await downloadsStorage.get(props.slug).catch(() => undefined)
+  if (offline) {
+    activity.value = offline.activity
+    return
+  }
+  throw new Error('Could not load activity')
 })
 
 watch(
@@ -91,6 +109,43 @@ async function useAsTemplate() {
   }
 }
 
+async function toggleOffline() {
+  if (!meta.value || isSaving(meta.value.slug)) return
+  if (isDownloaded(meta.value.slug)) {
+    try {
+      await removeDownload(meta.value.slug)
+      toasts.success(t('downloads.removed', { title: title.value }))
+    } catch {
+      toasts.error(t('downloads.removeError'))
+    }
+    return
+  }
+  try {
+    await saveForOffline(meta.value, activity.value)
+    toasts.success(t('downloads.savedToast', { title: title.value }))
+  } catch {
+    toasts.error(t('downloads.saveError'), () => void toggleOffline())
+  }
+}
+
+async function shareCurated() {
+  if (!meta.value) return
+  const url = `${publicOrigin()}/explorar/${meta.value.slug}`
+  try {
+    const result = await nativeShare({
+      title: title.value,
+      text: summary.value,
+      url,
+    })
+    if (result === 'unsupported') {
+      await navigator.clipboard.writeText(url)
+      toasts.success(t('export.copied'))
+    }
+  } catch {
+    // User dismissed or share unavailable.
+  }
+}
+
 async function downloadOffline() {
   if (!activity.value || downloading.value) return
   downloading.value = true
@@ -123,6 +178,34 @@ async function downloadOffline() {
       </RouterLink>
 
       <div class="flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          class="inline-flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-btn border px-4 text-sm font-semibold transition-colors disabled:opacity-60"
+          :class="
+            isDownloaded(meta.slug)
+              ? 'border-brand/30 bg-brand-soft text-brand-ink hover:border-brand'
+              : 'border-line-strong bg-white text-ink hover:border-ink'
+          "
+          :disabled="!activity || isSaving(meta.slug)"
+          :aria-busy="isSaving(meta.slug)"
+          @click="toggleOffline"
+        >
+          {{
+            isSaving(meta.slug)
+              ? t('downloads.saving')
+              : isDownloaded(meta.slug)
+                ? t('downloads.savedOffline')
+                : t('downloads.saveOffline')
+          }}
+        </button>
+        <button
+          v-if="showNativeShare"
+          type="button"
+          :class="secondaryButtonClass"
+          @click="shareCurated"
+        >
+          {{ t('share.nativeShare') }}
+        </button>
         <button
           type="button"
           :class="secondaryButtonClass"

@@ -1,5 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import ActivityLandingPage from './pages/ActivityLandingPage.vue'
+import DownloadPlayPage from './pages/DownloadPlayPage.vue'
+import DownloadsPage from './pages/DownloadsPage.vue'
 import EditorPage from './pages/EditorPage.vue'
 import ExploreActivityPage from './pages/ExploreActivityPage.vue'
 import ExplorePage from './pages/ExplorePage.vue'
@@ -36,6 +38,19 @@ export const router = createRouter({
       component: ExploreActivityPage,
       props: true,
       meta: { ownSeo: true },
+    },
+    {
+      path: '/descargas',
+      name: 'downloads',
+      component: DownloadsPage,
+      meta: { title: 'downloads.title', noindex: true },
+    },
+    {
+      path: '/descargas/:slug',
+      name: 'download-play',
+      component: DownloadPlayPage,
+      props: true,
+      meta: { title: 'downloads.title', noindex: true },
     },
     {
       path: '/activities',

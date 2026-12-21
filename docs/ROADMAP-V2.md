@@ -91,14 +91,14 @@ Objetivo: llevar Ludix a Google Play Store con valor móvil real y soporte **100
 - [ ] Ajustes táctiles, _safe areas_, ícono adaptativo (`L+X` Carbón + Esmeralda) y _splash screen_.
 - [ ] Compartir nativo con `@capacitor/share` y soporte de **Android App Links / Deep Links** hacia `/play/:id` (publicando `https://ludix.mx/.well-known/assetlinks.json`).
 
-### 4.2 Sección "Descargas" (offline en la app)
+### 4.2 Sección "Descargas" (offline en la app y en web)
 
-- [ ] Conectar la pestaña **Explorar** con la Galería curada para descargar actividades completas (JSON + imágenes) al dispositivo.
-- [ ] Crear la sección **Descargas** para gestionar actividades guardadas offline:
-  - Listar y buscar actividades descargadas + indicador de espacio ocupado.
-  - **Jugar sin internet** al instante.
+- [x] Conectar la pestaña **Explorar** (`/explorar` y `/explorar/:slug`) con la Galería curada para guardar actividades completas en IndexedDB (`ludix-downloads`) sin cuenta y con _fallback_ automático al modo offline.
+- [x] Crear la sección **Descargas** (`/descargas` y `/descargas/:slug`) para gestionar actividades guardadas offline:
+  - Listar, filtrar y buscar actividades descargadas + indicador de espacio ocupado (`formatBytes`).
+  - **Jugar sin internet** al instante (cero peticiones de red).
   - **Clonar al Editor** para personalizarla.
-  - **Eliminar** descargas para liberar almacenamiento.
+  - **Eliminar** descargas (individual o todas) para liberar almacenamiento.
 
 ### 4.3 Seguridad móvil (OWASP MASVS) y publicación en Google Play
 

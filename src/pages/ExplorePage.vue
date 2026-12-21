@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import { inputClass, primaryButtonClass, secondaryButtonClass } from '@/components/editorStyles'
 import TypeIcon from '@/components/TypeIcon.vue'
+import { useDownloads } from '@/composables/useDownloads'
 import { toasts } from '@/composables/useToasts'
 import { resolveText } from '@/core/activity'
 import {
@@ -19,6 +20,7 @@ import { activeStorage } from '@/session'
 
 const { t, locale } = useI18n()
 const router = useRouter()
+const { isDownloaded, isSaving, saveForOffline, removeDownload } = useDownloads()
 
 const currentLocale = computed<Locale>(() => (locale.value === 'en' ? 'en' : 'es'))
 const selectedType = ref<ActivityType | 'all'>('all')
@@ -66,6 +68,25 @@ async function useAsTemplate(slug: string) {
     toasts.error(t('explore.cloneError'), () => void useAsTemplate(slug))
   } finally {
     cloningSlug.value = undefined
+  }
+}
+
+async function toggleOffline(item: CuratedActivityMeta) {
+  if (isSaving(item.slug)) return
+  if (isDownloaded(item.slug)) {
+    try {
+      await removeDownload(item.slug)
+      toasts.success(t('downloads.removed', { title: itemTitle(item) }))
+    } catch {
+      toasts.error(t('downloads.removeError'))
+    }
+    return
+  }
+  try {
+    await saveForOffline(item)
+    toasts.success(t('downloads.savedToast', { title: itemTitle(item) }))
+  } catch {
+    toasts.error(t('downloads.saveError'), () => void toggleOffline(item))
   }
 }
 
@@ -182,21 +203,56 @@ function resetFilters() {
           </p>
         </div>
 
-        <div class="mt-auto flex flex-wrap gap-2 pt-2">
-          <RouterLink
-            :to="{ name: 'explore-activity', params: { slug: item.slug } }"
-            :class="[primaryButtonClass, 'flex-1']"
-          >
-            {{ t('common.play') }}
-          </RouterLink>
+        <div class="mt-auto space-y-2 pt-2">
+          <div class="flex flex-wrap gap-2">
+            <RouterLink
+              :to="{ name: 'explore-activity', params: { slug: item.slug } }"
+              :class="[primaryButtonClass, 'flex-1']"
+            >
+              {{ t('common.play') }}
+            </RouterLink>
+            <button
+              type="button"
+              :class="[secondaryButtonClass, 'flex-1']"
+              :disabled="cloningSlug !== undefined"
+              :aria-busy="cloningSlug === item.slug"
+              @click="useAsTemplate(item.slug)"
+            >
+              {{ cloningSlug === item.slug ? t('explore.cloning') : t('explore.useTemplate') }}
+            </button>
+          </div>
           <button
             type="button"
-            :class="[secondaryButtonClass, 'flex-1']"
-            :disabled="cloningSlug !== undefined"
-            :aria-busy="cloningSlug === item.slug"
-            @click="useAsTemplate(item.slug)"
+            class="inline-flex min-h-10 w-full cursor-pointer items-center justify-center gap-1.5 rounded-btn border px-3 text-sm font-semibold transition-colors disabled:opacity-60"
+            :class="
+              isDownloaded(item.slug)
+                ? 'border-brand/30 bg-brand-soft text-brand-ink hover:border-brand'
+                : 'border-line bg-paper text-ink-muted hover:border-ink hover:text-ink'
+            "
+            :disabled="isSaving(item.slug)"
+            :aria-busy="isSaving(item.slug)"
+            @click="toggleOffline(item)"
           >
-            {{ cloningSlug === item.slug ? t('explore.cloning') : t('explore.useTemplate') }}
+            <svg
+              class="size-4 flex-none"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path v-if="isDownloaded(item.slug)" d="M5 13l4 4L19 7" />
+              <path v-else d="M12 3v12M7 10l5 5 5-5M5 19h14" />
+            </svg>
+            {{
+              isSaving(item.slug)
+                ? t('downloads.saving')
+                : isDownloaded(item.slug)
+                  ? t('downloads.savedOffline')
+                  : t('downloads.saveOffline')
+            }}
           </button>
         </div>
       </li>

@@ -6,6 +6,7 @@ import { cloudEnabled } from '@/cloud/client'
 import { useRequest } from '@/composables/useRequest'
 import { resolveText } from '@/core/activity'
 import { buildEmbedCode } from '@/core/export'
+import { canNativeShare, nativeShare, publicOrigin } from '@/core/platform'
 import type { Activity } from '@/core/types'
 import { cloudStorage } from '@/session'
 import {
@@ -24,7 +25,8 @@ const shared = ref(false)
 const toggleState = ref<'idle' | 'saving' | 'error'>('idle')
 const copied = ref<'link' | 'embed'>()
 
-const origin = window.location.origin
+const origin = publicOrigin()
+const showNativeShare = canNativeShare()
 const link = computed(() => `${origin}/play/${props.activity.id}`)
 const embedCode = computed(() =>
   buildEmbedCode(
@@ -68,6 +70,16 @@ async function copy(what: 'link' | 'embed') {
     setTimeout(() => (copied.value = undefined), 2000)
   } catch {
     // Clipboard access can be denied; the text stays selectable.
+  }
+}
+
+async function shareViaSystem() {
+  try {
+    const title = resolveText(props.activity.title, props.activity.locales[0]) || t('app.name')
+    const result = await nativeShare({ title, url: link.value })
+    if (result === 'unsupported') await copy('link')
+  } catch {
+    // Share sheet dismissed or unavailable.
   }
 }
 
@@ -124,9 +136,19 @@ watch(cloudStorage, load, { immediate: true })
             :value="link"
             @focus="select"
           />
-          <button type="button" :class="linkButtonClass" @click="copy('link')">
-            {{ copied === 'link' ? t('export.copied') : t('share.copyLink') }}
-          </button>
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" :class="linkButtonClass" @click="copy('link')">
+              {{ copied === 'link' ? t('export.copied') : t('share.copyLink') }}
+            </button>
+            <button
+              v-if="showNativeShare"
+              type="button"
+              :class="linkButtonClass"
+              @click="shareViaSystem"
+            >
+              {{ t('share.nativeShare') }}
+            </button>
+          </div>
         </div>
         <div>
           <label for="share-embed" :class="fieldLabelClass">{{ t('share.embed') }}</label>

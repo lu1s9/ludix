@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import { useRouter } from 'vue-router'
 import { cloudEnabled } from '@/cloud/client'
+import { useDownloads } from '@/composables/useDownloads'
 import { signOut, user } from '@/session'
 import AppLogo from './AppLogo.vue'
 import LocaleSwitcher from './LocaleSwitcher.vue'
 
 const router = useRouter()
+const { count: downloadsCount } = useDownloads()
 
 async function leave() {
   await signOut()
@@ -36,6 +38,19 @@ const linkClass =
       <nav class="flex flex-wrap items-center gap-2" :aria-label="$t('nav.main')">
         <RouterLink :to="{ name: 'explore' }" :class="linkClass" active-class="bg-sand">
           {{ $t('nav.explore') }}
+        </RouterLink>
+        <RouterLink
+          :to="{ name: 'downloads' }"
+          :class="[linkClass, 'gap-1.5']"
+          active-class="bg-sand"
+        >
+          <span>{{ $t('nav.downloads') }}</span>
+          <span
+            v-if="downloadsCount > 0"
+            class="inline-flex min-w-5 items-center justify-center rounded-full bg-brand-soft px-1.5 py-0.5 text-xs font-bold text-brand-ink"
+          >
+            {{ downloadsCount }}
+          </span>
         </RouterLink>
         <RouterLink :to="{ name: 'library' }" :class="linkClass" active-class="bg-sand">
           {{ $t('nav.myActivities') }}
